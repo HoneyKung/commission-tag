@@ -417,13 +417,17 @@ function displayResults(email) {
 }
 
 function cancelTag(encodedEmail, encodedProductName) {
-    if (!confirm('ต้องการลบฝากแทครายการนี้?')) return;
+    if (!confirm('ระบบจะส่งลิงก์ยืนยันไปที่อีเมลนี้ ต้องกดลิงก์ในอีเมลภายใน 1 ชั่วโมงจึงจะยกเลิกจริง ดำเนินการต่อไหม')) return;
     const email = decodeURIComponent(encodedEmail);
     const productName = decodeURIComponent(encodedProductName);
     postToRegistrationBackend({ action: 'deleteReg', email: email, productName: productName })
         .then(res => {
             if (!res || res.success !== true) throw new Error((res && res.error) || 'ลบไม่สำเร็จ');
-            showToast('ยกเลิกฝากแทคสำเร็จ (ระบบจะส่งอีเมลยืนยันให้คุณ)', 'info');
+            if (res.pending === true) {
+                showToast('ส่งลิงก์ยืนยันไปที่อีเมลแล้ว กดลิงก์ในอีเมลเพื่อยกเลิก', 'info');
+                return;
+            }
+            showToast('ยกเลิกฝากแทคสำเร็จ', 'info');
             return displayResults(email);
         })
         .catch(err => showToast(err.message || 'ยกเลิกไม่สำเร็จ กรุณาลองใหม่', 'error'));

@@ -1,10 +1,11 @@
 (function () {
     'use strict';
 
-    /* ผู้เขียนสั่ง 3 ต.ค.  เลื่อนแล้วหยุด เมนูกางเองทุกครั้ง  เลื่อนอีกก็เก็บ หรือคนกดเก็บเอง
-       นับเฉพาะการเลื่อนที่คนทำเอง  หลักเดียวกับ figma.js ของหน้าแรก */
+    /* ผู้เขียนสั่ง 28 ต.ค.  เลื่อนแล้วหยุด เมนูกางเองครั้งเดียวต่อ session รวมทุกหน้า
+       เลื่อนอีกก็เก็บ หรือคนกดเปิด/เก็บเองได้  นับเฉพาะการเลื่อนที่คนทำเอง */
     var AUTO_DELAY_MS = 250;   /* ผู้เขียนว่า 800 หน่วงเกิน 3 ต.ค. */
     var INPUT_WINDOW_MS = 1000;
+    var AUTO_OPENED_KEY = 'mfDockAutoOpened';
     var dock = null;
     var toggle = null;
     var menu = null;
@@ -21,6 +22,23 @@
     }
 
     function noteInput() { lastInput = Date.now(); }
+
+    function hasAutoOpened() {
+        try {
+            return window.sessionStorage.getItem(AUTO_OPENED_KEY) !== null;
+        } catch (error) {
+            return true;
+        }
+    }
+
+    function markAutoOpened() {
+        try {
+            window.sessionStorage.setItem(AUTO_OPENED_KEY, '1');
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
 
     function setFit() {
         if (!dock) return;
@@ -82,10 +100,11 @@
             if (Date.now() - lastInput < INPUT_WINDOW_MS) userScrolling = true;
             if (autoOpen) { autoOpen = false; setOpen(false); }
             clearTimeout(autoTimer);
-            if (!userScrolling) return;
+            if (!userScrolling || hasAutoOpened()) return;
             autoTimer = setTimeout(function () {
                 userScrolling = false;
                 if (dock.classList.contains('is-open')) return;
+                if (!markAutoOpened()) return;
                 autoOpen = true;
                 setOpen(true);
             }, AUTO_DELAY_MS);

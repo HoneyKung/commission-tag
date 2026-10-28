@@ -67,17 +67,35 @@
     }
 
     /* ---------- ปุ่มดาว: เมนูลอยติดจอ ----------
-       ผู้เขียนสั่ง 3 ต.ค.  เลื่อนลงแล้วหยุด เมนูกางเองให้เห็นว่าเป็นปุ่ม  เลื่อนอีกก็เก็บ หรือคนกดเก็บเอง
-       กางเองได้ทุกครั้งที่เลื่อนแล้วหยุด ไม่จำกัดครั้งเดียว
+       ผู้เขียนสั่ง 28 ต.ค.  เลื่อนลงแล้วหยุด เมนูกางเองครั้งเดียวต่อ session รวมทุกหน้า
+       เลื่อนอีกก็เก็บ หรือคนกดเปิด/เก็บเองได้
        นับเฉพาะการเลื่อนที่คนทำเอง ล้อเมาส์ นิ้ว คีย์ แถบเลื่อน
        ไม่นับตอนกดลิงก์ในเมนูแล้วหน้าเลื่อนไปเอง  ระหว่างนิ้วปล่อยแล้วหน้ายังไหลต่อ ยังนับเป็นการเลื่อนรอบเดียวกัน */
     var star = document.getElementById('menuStar');
     var AUTO_DELAY_MS = 250;      /* หยุดเลื่อนนานเท่านี้แล้วกาง  ผู้เขียนว่า 800 หน่วงเกิน 3 ต.ค. */
     var INPUT_WINDOW_MS = 1000;   /* เลื่อนห่างจากอินพุตของคนเกินนี้ ไม่นับว่าคนเลื่อนเอง */
+    var AUTO_OPENED_KEY = 'mfDockAutoOpened';
     var autoTimer = 0;
     var autoOpen = false;         /* true เมื่อเมนูที่เปิดอยู่เกิดจากการกางเอง  เลื่อนต่อจึงเก็บ */
     var userScrolling = false;
     var lastInput = 0;
+
+    function hasAutoOpened() {
+        try {
+            return window.sessionStorage.getItem(AUTO_OPENED_KEY) !== null;
+        } catch (error) {
+            return true;
+        }
+    }
+
+    function markAutoOpened() {
+        try {
+            window.sessionStorage.setItem(AUTO_OPENED_KEY, '1');
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
 
     function setOpen(open) {
         if (!dock) return;
@@ -131,10 +149,11 @@
         if (Date.now() - lastInput < INPUT_WINDOW_MS) userScrolling = true;
         if (autoOpen) { autoOpen = false; setOpen(false); }
         clearTimeout(autoTimer);
-        if (!userScrolling) return;
+        if (!userScrolling || hasAutoOpened()) return;
         autoTimer = setTimeout(function () {
             userScrolling = false;
             if (!dock || dock.hidden || dock.classList.contains('is-open')) return;
+            if (!markAutoOpened()) return;
             autoOpen = true;
             setOpen(true);
         }, AUTO_DELAY_MS);

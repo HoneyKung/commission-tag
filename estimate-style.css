@@ -973,7 +973,6 @@ body.est {
 }
 
 .est-foot-policy {
-    color: var(--brand);
     text-decoration: underline;
     text-underline-offset: 3px;
 }

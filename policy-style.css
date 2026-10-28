@@ -1,0 +1,75 @@
+.policy-main {
+    width: var(--wrap);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 0 72px;
+}
+
+.policy-section {
+    margin: 0;
+    padding: 0 0 22px;
+}
+
+.policy-section + .policy-section {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-soft);
+}
+
+.policy-section h2 {
+    margin: 0 0 8px;
+    color: var(--brand);
+    font-size: 21px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.policy-section p {
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 300;
+    overflow-wrap: anywhere;
+}
+
+.policy-page a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.policy-page a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+.policy-page .est-foot {
+    background: #ffffff;
+}
+
+.policy-page .est-foot__art {
+    opacity: .52;
+}
+
+@media (max-width: 760px) {
+    .policy-main {
+        padding: 24px 0 56px;
+    }
+
+    .policy-section {
+        padding-bottom: 18px;
+    }
+
+    .policy-section + .policy-section {
+        padding-top: 16px;
+    }
+
+    .policy-section h2 {
+        font-size: 19px;
+    }
+
+    .policy-section p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+}

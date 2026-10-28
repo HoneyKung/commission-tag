@@ -972,6 +972,17 @@ body.est {
     text-align: right;
 }
 
+.est-foot-policy {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.est-foot-policy:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
 /* ============================================================
    แถบราคาลอยติดขอบล่างจอ — ขึ้นทุกขนาดจอ
 

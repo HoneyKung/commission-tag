@@ -17,7 +17,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&family=IBM+Plex+Serif:wght@700&family=Cantora+One&family=Montserrat:wght@900&family=Piazzolla:wght@900&display=swap">
 
-    <link rel="stylesheet" href="figma.css?v=28">
+    <link rel="stylesheet" href="figma.css?v=30">
     <link rel="stylesheet" href="figma-text.css?v=5">
     <link rel="stylesheet" href="figma-scene.css?v=10">
     <!-- มาสคอต A/B — แยกออกมาจาก style.css เพราะหน้านี้ใช้คนละธีม
@@ -1901,6 +1901,7 @@
                         <div class="form-fld" id="fldEmail">
                             <label class="sr" for="regEmail">อีเมล</label>
                             <input type="email" id="regEmail" placeholder="example@email.com">
+                            <span class="policy-form-note">ข้อมูลของคุณใช้ตาม <a href="policy.html">นโยบายข้อมูลส่วนตัว</a></span>
                         </div>
 
                         <span class="tx" data-t="เลือกสินค้าที่ต้องการฝากแทค-form"><span>เลือกสินค้าที่ต้องการฝากแทค</span></span>
@@ -3227,6 +3228,7 @@
                         <span class="sr">จำ Email ไม่ได้ ?</span>
                     </button>
                     <span class="tx" data-t="จำ-Email-ไม่ได้--lookup"><span>จำ Email ไม่ได้ ?</span></span>
+                    <span class="policy-lookup-note">ข้อมูลของคุณใช้ตาม <a href="policy.html">นโยบายข้อมูลส่วนตัว</a></span>
                 </div>
 
                 <!-- เส้นทางลืมอีเมล — โผล่เมื่อกดลิงก์ข้างบน (toggleForgotEmail ของโค้ดเดิม) -->
@@ -3334,8 +3336,11 @@
                  วางไว้ที่ขอบบนของเซกชัน (y 1040 · ซีนเมนู 1272) ไม่ใช่ท้ายหน้า
                  ไม่งั้นกดแล้วเลื่อนไปจนสุดหน้าเห็นพื้นขาว -->
             <span id="products" class="anchor shift">สินค้าที่เปิดรับฝากแทค</span>
+
         </div>
     </div><!-- /.fit -->
+
+    <p class="policy-tail"><a class="policy-tail-link" href="policy.html">นโยบายข้อมูลส่วนตัว</a></p>
 
     <!-- ============================================================
          เมนูลอยติดหน้าจอ (figma-layout-spec ข้อ 5.5)

@@ -31,3 +31,5 @@ index.html.bak-old-hero
 __pycache__/
 .claude/
 .codex/
+tools/api-researcher/usage-log.csv
+tools/api-researcher/.venv/

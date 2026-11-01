@@ -39,7 +39,7 @@ function initData() {
 
     if (!localStorage.getItem(STORAGE_KEYS.products)) {
         localStorage.setItem(STORAGE_KEYS.products, JSON.stringify([
-            { id: FIXED_PRODUCT_ID, name: 'Cotton Doll ตุ๊กตาไอดอล', artist: 'Nytan.Cha', status: 'open', image: 'images/Cottondoll.png', createdAt: new Date().toISOString() },
+            { id: FIXED_PRODUCT_ID, name: 'Cotton Doll ตุ๊กตาไอดอล', artist: 'Nytan.Cha', status: 'open', image: 'images/Cottondoll.jpg', createdAt: new Date().toISOString() },
             { id: FIXED_COOKIE3D_ID, name: 'Cookie 3D Print', artist: 'CNP', status: 'open', image: 'images/Cookie3DPrint.jpg', createdAt: new Date().toISOString() }
         ]));
     } else {
@@ -52,8 +52,8 @@ function initData() {
                 p.id = FIXED_PRODUCT_ID;
                 changed = true;
             }
-            if (p.name.includes('Doll') && (!p.image || p.image === 'images/Cotton doll.png' || p.image === '')) {
-                p.image = 'images/Cottondoll.png';
+            if (p.name.includes('Doll') && (!p.image || p.image === 'images/Cotton doll.png' || p.image === '' || p.image === 'images/Cottondoll.png')) {
+                p.image = 'images/Cottondoll.jpg';
                 p.name = 'Cotton Doll ตุ๊กตาไอดอล';
                 changed = true;
             }
@@ -250,8 +250,8 @@ function renderProducts() {
         const statusClass = product.status === 'open' ? 'status-open' : 'status-closed';
         const statusText = product.status === 'open' ? 'เปิดรับ' : 'ปิดรับ';
         const imageHTML = product.image
-            ? `<div class="product-card-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></div>`
-            : `<div class="product-card-image"><img src="logo/Logo.png" alt="" class="placeholder-img"></div>`;
+            ? `<div class="product-card-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async"></div>`
+            : `<div class="product-card-image"><img src="logo/Logo.png" alt="" class="placeholder-img" loading="lazy" decoding="async"></div>`;
         return `
             <div class="product-card animate-on-scroll">
                 ${imageHTML}

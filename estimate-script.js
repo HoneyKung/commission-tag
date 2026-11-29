@@ -9,6 +9,8 @@
     const detailWrap = document.getElementById('hairDetailChoices');
     const backWrap = document.getElementById('backHairChoices');
     const patchWrap = document.getElementById('patchworkChoices');
+    const bangWrap = document.getElementById('bangAttachWrap');
+    const bangChoices = document.getElementById('bangAttachChoices');
 
     function esc(value) {
         return String(value).replace(/[&<>'"]/g, char => ({
@@ -51,6 +53,12 @@
             <input type="radio" name="backHair" id="back-${esc(item.id)}" value="${esc(item.id)}" ${index === 0 ? 'checked' : ''}>
             <label for="back-${esc(item.id)}"><span>${esc(item.title)}</span><em>${item.price ? '+' + item.price : item.customPrice ? 'กรอกราคา' : 'รวมแล้ว'}</em></label>${priceFieldMarkup(item, 'backHair')}
         </div>`).join('');
+    // เย็บติด/2.5D ใช้หน้าตา .opt เดิม ตัวแรก (เย็บติด) เป็นค่าตั้งต้น ราคาแสดงจาก config ไม่ฝังเลข
+    bangChoices.innerHTML = config.bangAttach.map((item, index) => `
+        <div class="opt">
+            <input type="radio" name="bangAttach" id="bang-${esc(item.id)}" value="${esc(item.id)}" ${index === 0 ? 'checked' : ''}>
+            <label for="bang-${esc(item.id)}"><span>${esc(item.title)}</span><em>${item.price ? '+' + item.price : 'ตามราคาทรง'}</em></label>
+        </div>`).join('');
     patchWrap.innerHTML = config.patchwork.map((item, index) => `
         <div class="opt">
             <input type="radio" name="patchwork" id="patch-${esc(item.id)}" value="${esc(item.id)}" ${index === 0 ? 'checked' : ''}>
@@ -85,6 +93,16 @@
         const back = byId(config.backHair, checkedValue('backHair')) || config.backHair[0];
         const patch = byId(config.patchwork, checkedValue('patchwork')) || config.patchwork[0];
 
+        /* สถานะแสดงผลของเย็บติด/2.5D ปรับจากค่าในฟอร์มทุกครั้งที่คำนวณ
+           จึงถูกต้องหลัง form.reset() และตอนสลับ 'ไม่มีหน้าม้า' โดยไม่ต้องจำสถานะแยก */
+        const noBang = front.id === 'bald';
+        bangWrap.hidden = noBang;
+
+        /* เย็บติด/2.5D: ราคาบวกเพิ่มมาจาก config.bangAttach ใช้เมื่อมีหน้าม้าเท่านั้น
+           บวกแยกจาก tier จึงไม่หายตอนขั้น 4 มาแทนขั้นหน้าม้า */
+        const bangItem = byId(config.bangAttach, checkedValue('bangAttach')) || config.bangAttach[0];
+        const bangPrice = noBang ? 0 : (bangItem.price || 0);
+
         const detailPrice = id => customPriceOf('hairDetail-' + id);
         const backPrice = back.customPrice ? customPriceOf('backHair-' + back.id) : (back.price || 0);
         const patchPrice = patch.customPrice ? customPriceOf('patchwork-' + patch.id) : (patch.price || 0);
@@ -98,27 +116,28 @@
         const patchOpen = Boolean(patch.customPrice) && !patchPrice;
         let tier = Math.max(front.tier, backOpen ? back.tier : 0, ...openSpecials.map(item => item.tier), 0);
 
-        let exactAdd = backPrice;
-        const selections = [front.title];
+        let exactAdd = backPrice + bangPrice;
+        const frontLabel = noBang ? front.title : `${front.title} · ${bangItem.title}`;
+        const selections = [frontLabel + (bangPrice ? ` +${bangPrice} บาท` : '')];
         const reasons = front.publicDescription ? [front.publicDescription] : [];
         /* การ์ดใบใหม่แบ่งลิสต์เป็นสองฝั่งตามดีไซน์ Frame 3 — ฝั่งผมมีคำอธิบายใต้ชื่อ
            ฝั่งเพิ่มเติมมีราคาต่อแถว และแต่ละฝั่งมียอดรวมของตัวเอง
-           hairTotal + extraTotal ต้องเท่ากับ exactAdd เสมอ ตรรกะราคาไม่ได้เปลี่ยน */
+           hairTotal + extraTotal + artistAdd ต้องเท่ากับ band.min + exactAdd เสมอ */
         /* คำบรรยายบนการ์ดมีที่แค่บรรทัดเดียว (กว้าง 265 px) จึงมี cardDescription แยกไว้ใน
            pricing-data.js — สั้นกว่า publicDescription ที่ใช้ในลิสต์ "ทำไมราคานี้" บนหน้าเว็บ */
         const cardText = item => item.cardDescription || item.publicDescription || item.description || '';
 
         const hairDetails = [{
-            title: front.title,
+            title: frontLabel,
             description: cardText(front)
         }];
         const extraDetails = [];
         /* เงินบนการ์ดถูกแบ่งเป็นสามก้อนที่ไม่ทับกัน แล้วยอดรวมค่อยบวกทั้งสามก้อนกับตัวเปล่า
-             hairTotal  = ยอดรวมฝั่งลิสต์ผม   (ราคา tier หน้าม้า + ราคาเหมามิติทรงผม + ผมหลังราคาตายตัว)
+             hairTotal  = ยอดรวมฝั่งลิสต์ผม   (ราคา tier หน้าม้า + 2.5D บวกเพิ่มของหน้าม้า + ราคาเหมามิติทรงผม + ผมหลังราคาตายตัว)
              extraTotal = ยอดรวมฝั่งลิสต์เพิ่มเติม (สีผิว · ต่อลาย · ของเสริม · แม่เหล็ก ที่ราคาตายตัว)
              artistAdd  = "ราคาประเมินเพิ่มเติม" = ทุกรายการที่ศิลปินกรอกราคาเองในฟอร์ม
-           รวมกันแล้วต้องเท่ากับ band.min + exactAdd เป๊ะ ตรรกะคิดเงินจึงไม่ได้เปลี่ยนเลย */
-        let hairTotal = 0;
+           รวมกันแล้วต้องเท่ากับ band.min + exactAdd เป๊ะ และ min = basePrice + band.min + exactAdd */
+        let hairTotal = bangPrice;
         let extraTotal = 0;
         let artistAdd = 0;
 
@@ -229,6 +248,7 @@
             patchId: patch.id,
             skinCount,
             magnetPoints,
+            bangAttachId: noBang ? '' : bangItem.id,
             detailIds: details.map(item => item.id)
         };
     }

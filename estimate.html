@@ -21,7 +21,7 @@
          ส่วน Figma บอก 77.54 → opsz 30 คือตัวที่ถูก และ canvas ตั้ง optical size เองไม่ได้ ต้องปักมาจาก URL -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Kanit:wght@200;300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;800;900&family=Piazzolla:opsz,wght@30,800&display=swap">
-    <link rel="stylesheet" href="estimate-style.css?v=15">
+    <link rel="stylesheet" href="estimate-style.css?v=16">
     <link rel="stylesheet" href="mf-dock.css?v=3">
 </head>
 
@@ -51,7 +51,7 @@
             <div class="est-head">
                 <p class="est-eyebrow">Cotton Doll · Long Body 20 cm</p>
                 <h1>ลองประกอบ<em>ราคาตุ๊กตา</em></h1>
-                <p>เลือกทรงผมและรายละเอียดที่ใกล้เคียงกับตัวละคร เพื่อดูช่วงราคาและสรุปแบบเบื้องต้น</p>
+                <p>เลือกทรงผมและรายละเอียดที่ใกล้เคียงกับตัวละคร เพื่อดูช่วงราคาและสรุปแบบเบื้องต้น เราขายตุ๊กตาผม 2.5D เป็นหลัก แบบมีหน้าม้า 2.5D เริ่ม 2,000 บาท ส่วนแบบไม่มีหน้าม้าเริ่ม 1,800 บาท</p>
 
                 <div class="est-base tk">
                     <div class="tk__in">
@@ -71,6 +71,11 @@
                     <legend><b>01</b> เลือกหน้าม้า</legend>
                     <p class="est-help">เลือกแบบที่ใกล้เคียงที่สุดก่อน รายละเอียดจริงจะดูจากภาพอ้างอิงอีกครั้ง</p>
                     <div class="pick-grid pick-grid--lg" id="frontHairChoices"></div>
+                    <!-- เย็บติด/2.5D — ซ่อนทั้งชุดเมื่อเลือก 'ไม่มีหน้าม้า' (สคริปต์สลับ hidden ตามฟอร์มทุกครั้งที่คำนวณ) -->
+                    <div class="est-sub" id="bangAttachWrap">
+                        <p class="est-help">หน้าม้าส่วนที่ไม่เลยแก้ม เลือกเย็บติดหรือ 2.5D (หน้าม้าลอย) ซึ่งปักตาได้เต็มและเล่นแสงเงาสวย เหมือนผม BJD</p>
+                        <div class="row-grid" id="bangAttachChoices"></div>
+                    </div>
                 </fieldset>
 
                 <fieldset class="est-card">
@@ -203,8 +208,8 @@
         </div>
     </div>
 
-    <script src="pricing-data.js?v=9"></script>
-    <script src="estimate-script.js?v=21"></script>
+    <script src="pricing-data.js?v=10"></script>
+    <script src="estimate-script.js?v=22"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>
 

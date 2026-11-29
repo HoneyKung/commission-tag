@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Kanit:wght@200;300;400;500;600;700&display=swap">
     <!-- แถบหัว ท้องฟ้า และท้ายหน้า ใช้ชุดเดียวกับหน้าประเมินราคา  ส่วนของหน้านี้อยู่ใน fabrics-style.css -->
     <link rel="stylesheet" href="estimate-style.css?v=16">
-    <link rel="stylesheet" href="fabrics-style.css?v=1">
+    <link rel="stylesheet" href="fabrics-style.css?v=2">
     <link rel="stylesheet" href="mf-dock.css?v=3">
 </head>
 
@@ -54,6 +54,10 @@
                 aria-selected="true" aria-controls="panelSkin">สีผิว</button>
             <button type="button" class="fab-tab" role="tab" id="tabHair" data-group="hair"
                 aria-selected="false" aria-controls="panelHair">สีผม</button>
+            <button type="button" class="fab-tab" role="tab" id="tabMochiFur" data-group="mochiFur"
+                aria-selected="false" aria-controls="panelMochiFur">ผ้าขนนุ่มพิเศษ</button>
+            <button type="button" class="fab-tab" role="tab" id="tabRibbon" data-group="ribbon"
+                aria-selected="false" aria-controls="panelRibbon">ริบบิ้นกรอสเกรน</button>
         </div>
 
         <p class="est-help fab-note">สีบนจออาจต่างจากผ้าจริงเล็กน้อย ถ้าไม่แน่ใจ ส่งรูปตัวละครมาให้ช่วยเลือกได้</p>
@@ -63,6 +67,12 @@
         </section>
         <section class="fab-panel" id="panelHair" role="tabpanel" aria-labelledby="tabHair" hidden>
             <div class="fab-grid" id="gridHair"></div>
+        </section>
+        <section class="fab-panel" id="panelMochiFur" role="tabpanel" aria-labelledby="tabMochiFur" hidden>
+            <div class="fab-grid" id="gridMochiFur"></div>
+        </section>
+        <section class="fab-panel" id="panelRibbon" role="tabpanel" aria-labelledby="tabRibbon" hidden>
+            <div class="fab-grid" id="gridRibbon"></div>
         </section>
 
         <p class="fab-more">
@@ -99,6 +109,8 @@
         <div class="fab-tray__rows">
             <p class="fab-tray__row"><b>สีผิว</b><span id="traySkin">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__row"><b>สีผม</b><span id="trayHair">ยังไม่ได้เลือก</span></p>
+            <p class="fab-tray__row" id="rowMochiFur" hidden><b>ผ้าขนนุ่มพิเศษ</b><span id="trayMochiFur">ยังไม่ได้เลือก</span></p>
+            <p class="fab-tray__row" id="rowRibbon" hidden><b>ริบบิ้นกรอสเกรน</b><span id="trayRibbon">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__hint" id="trayHint" hidden></p>
         </div>
         <div class="fab-tray__actions">
@@ -111,8 +123,8 @@
             aria-label="ข้อความบรีฟสีผ้า กดค้างเพื่อคัดลอก"></textarea>
     </aside>
 
-    <script src="fabric-data.js"></script>
-    <script src="fabrics-script.js?v=1"></script>
+    <script src="fabric-data.js?v=1"></script>
+    <script src="fabrics-script.js?v=2"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>
 

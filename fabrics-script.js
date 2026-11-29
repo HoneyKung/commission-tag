@@ -1,6 +1,6 @@
 /* ========================================
    MOFYCH  หน้าเลือกสีผ้าสำหรับลูกค้า
-   อ่าน FABRIC_SKIN กับ FABRIC_HAIR จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
+   อ่าน FABRIC_SKIN FABRIC_HAIR FABRIC_MOCHI_FUR FABRIC_RIBBON จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
    หน้านี้ไม่มีรหัสแอดมิน เพราะข้อมูลสีผ้าเสิร์ฟสาธารณะอยู่แล้ว
    ======================================== */
 (function () {
@@ -10,9 +10,14 @@
     var EXTRA_HAIR_PRICE = 100;
     var EXTRA_SKIN_PRICE = 50;
 
+    // ลำดับของ GROUP_KEYS คือลำดับแท็บ แถบสรุป และข้อความคัดลอก  suffix ใช้ประกอบ id ใน fabrics.html
+    // ผ้าขนนุ่มพิเศษกับริบบิ้นกรอสเกรนไม่มีผลกับราคาในหน้านี้
+    var GROUP_KEYS = ['skin', 'hair', 'mochiFur', 'ribbon'];
     var groups = {
-        skin: { label: 'สีผิว', list: typeof FABRIC_SKIN !== 'undefined' ? FABRIC_SKIN : [], picked: [] },
-        hair: { label: 'สีผม', list: typeof FABRIC_HAIR !== 'undefined' ? FABRIC_HAIR : [], picked: [] }
+        skin: { label: 'สีผิว', suffix: 'Skin', list: typeof FABRIC_SKIN !== 'undefined' ? FABRIC_SKIN : [], picked: [] },
+        hair: { label: 'สีผม', suffix: 'Hair', list: typeof FABRIC_HAIR !== 'undefined' ? FABRIC_HAIR : [], picked: [] },
+        mochiFur: { label: 'ผ้าขนนุ่มพิเศษ', suffix: 'MochiFur', list: typeof FABRIC_MOCHI_FUR !== 'undefined' ? FABRIC_MOCHI_FUR : [], picked: [] },
+        ribbon: { label: 'ริบบิ้นกรอสเกรน', suffix: 'Ribbon', list: typeof FABRIC_RIBBON !== 'undefined' ? FABRIC_RIBBON : [], picked: [] }
     };
 
     function byCode(group, code) {
@@ -37,7 +42,7 @@
     }
 
     function renderGrid(group) {
-        var grid = document.getElementById(group === 'skin' ? 'gridSkin' : 'gridHair');
+        var grid = document.getElementById('grid' + groups[group].suffix);
         grid.textContent = '';
         ordered(groups[group].list).forEach(function (f) {
             var picked = groups[group].picked.indexOf(f.code) >= 0;
@@ -89,11 +94,11 @@
     }
 
     function briefText() {
-        var skin = pickedLabels('skin');
-        var hair = pickedLabels('hair');
         var lines = [];
-        if (skin.length) lines.push('สีผิว : ' + skin.join(', '));
-        if (hair.length) lines.push('สีผม : ' + hair.join(', '));
+        GROUP_KEYS.forEach(function (g) {
+            var labels = pickedLabels(g);
+            if (labels.length) lines.push(groups[g].label + ' : ' + labels.join(', '));
+        });
         return lines.join('\n');
     }
 
@@ -106,15 +111,19 @@
     }
 
     function renderTray() {
-        var skin = pickedLabels('skin');
-        var hair = pickedLabels('hair');
-        document.getElementById('traySkin').textContent = skin.length ? skin.join(', ') : 'ยังไม่ได้เลือก';
-        document.getElementById('trayHair').textContent = hair.length ? hair.join(', ') : 'ยังไม่ได้เลือก';
+        var count = 0;
+        GROUP_KEYS.forEach(function (g) {
+            var labels = pickedLabels(g);
+            count += labels.length;
+            document.getElementById('tray' + groups[g].suffix).textContent = labels.length ? labels.join(', ') : 'ยังไม่ได้เลือก';
+            // แถวผิวกับผมแสดงเสมอ  แถวของสองกลุ่มโมจิซ่อนจนกว่าจะเลือกสี
+            if (g === 'mochiFur' || g === 'ribbon') document.getElementById('row' + groups[g].suffix).hidden = !labels.length;
+        });
         var hint = hintText();
         var hintEl = document.getElementById('trayHint');
         hintEl.textContent = hint;
         hintEl.hidden = !hint;
-        var any = skin.length + hair.length > 0;
+        var any = count > 0;
         document.getElementById('trayCopy').disabled = !any;
         document.getElementById('trayClear').disabled = !any;
     }
@@ -169,9 +178,9 @@
     }
 
     function selectGroup(group) {
-        ['skin', 'hair'].forEach(function (g) {
-            var tab = document.getElementById(g === 'skin' ? 'tabSkin' : 'tabHair');
-            var panel = document.getElementById(g === 'skin' ? 'panelSkin' : 'panelHair');
+        GROUP_KEYS.forEach(function (g) {
+            var tab = document.getElementById('tab' + groups[g].suffix);
+            var panel = document.getElementById('panel' + groups[g].suffix);
             var on = g === group;
             tab.setAttribute('aria-selected', on ? 'true' : 'false');
             tab.classList.toggle('is-on', on);
@@ -183,14 +192,15 @@
         if (typeof FABRIC_DATA_IS_SAMPLE !== 'undefined' && FABRIC_DATA_IS_SAMPLE) {
             document.getElementById('fabSample').hidden = false;
         }
-        document.getElementById('tabSkin').addEventListener('click', function () { selectGroup('skin'); });
-        document.getElementById('tabHair').addEventListener('click', function () { selectGroup('hair'); });
+        GROUP_KEYS.forEach(function (g) {
+            document.getElementById('tab' + groups[g].suffix).addEventListener('click', function () { selectGroup(g); });
+        });
         document.getElementById('trayClear').addEventListener('click', function () {
-            groups.skin.picked = [];
-            groups.hair.picked = [];
+            GROUP_KEYS.forEach(function (g) {
+                groups[g].picked = [];
+                renderGrid(g);
+            });
             document.getElementById('trayManual').hidden = true;
-            renderGrid('skin');
-            renderGrid('hair');
             renderTray();
         });
         document.getElementById('trayCopy').addEventListener('click', function () {
@@ -209,8 +219,7 @@
             });
         });
         selectGroup('skin');
-        renderGrid('skin');
-        renderGrid('hair');
+        GROUP_KEYS.forEach(renderGrid);
         renderTray();
     }
 

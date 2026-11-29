@@ -1,13 +1,14 @@
 /* ========================================
    MOFYCH Fabric Color Database
    สีผ้าสำหรับ commission ตุ๊กตา
-   แยกหมวด: สีผิว (skin) / สีผม (hair)
+   แยกหมวด: สีผิว (skin) / สีผม (hair) / ผ้าขนนุ่มพิเศษ (mochi fur) / ริบบิ้นกรอสเกรน (ribbon)
    ======================================== */
 
 // ข้อมูลชุดนี้ยังไม่ใช่สีผ้าจริงของร้าน  รหัส ชื่อ และ hex ใส่ไว้ชั่วคราว  28 ก.ย. 2569
 // หน้า fabrics.html ขึ้นป้ายข้อมูลตัวอย่างเมื่อค่านี้เป็น true  ใส่สีจริงแล้วเปลี่ยนเป็น false
 // แต่ละสีใส่ photo เป็นพาธรูปผ้าจริงได้  หน้า fabrics.html ใช้รูปก่อน hex
 const FABRIC_DATA_IS_SAMPLE = true;
+// FABRIC_MOCHI_FUR กับ FABRIC_RIBBON เป็นสีตัวอย่างชั่วคราวเช่นกัน  เจ้าของจะทยอยใส่สีจริงทีหลัง  29 พ.ย. 2569
 
 const FABRIC_SKIN = [
     { code: "SK-01", name: "สีขาว", hex: "#FFFFFF", available: true },
@@ -47,4 +48,26 @@ const FABRIC_HAIR = [
     { code: "HR-20", name: "สีน้ำตาล", hex: "#6D4C41", available: true },
     { code: "HR-21", name: "สีน้ำตาลเข้ม", hex: "#3E2723", available: true },
     { code: "HR-22", name: "สีดำ", hex: "#1A1A1A", available: true },
+];
+
+const FABRIC_MOCHI_FUR = [
+    { code: "MF-01", name: "สีขาว", hex: "#FFFFFF", available: true },
+    { code: "MF-02", name: "สีครีม", hex: "#FFF3DC", available: true },
+    { code: "MF-03", name: "สีเหลืองอ่อน", hex: "#FFE082", available: true },
+    { code: "MF-04", name: "สีส้ม", hex: "#FF8A3D", available: true },
+    { code: "MF-05", name: "สีชมพู", hex: "#F48FB1", available: true },
+    { code: "MF-06", name: "สีน้ำตาลอ่อน", hex: "#C68E5B", available: true },
+    { code: "MF-07", name: "สีน้ำตาล", hex: "#8B5A2B", available: true },
+    { code: "MF-08", name: "สีน้ำตาลเข้ม", hex: "#5D3A1A", available: true },
+];
+
+const FABRIC_RIBBON = [
+    { code: "RB-01", name: "สีขาว", hex: "#FFFFFF", available: true },
+    { code: "RB-02", name: "สีชมพู", hex: "#F06292", available: true },
+    { code: "RB-03", name: "สีแดง", hex: "#D32F2F", available: true },
+    { code: "RB-04", name: "สีส้ม", hex: "#FF8A3D", available: true },
+    { code: "RB-05", name: "สีเหลือง", hex: "#FDD835", available: true },
+    { code: "RB-06", name: "สีเขียว", hex: "#2E7D32", available: true },
+    { code: "RB-07", name: "สีน้ำเงินเข้ม", hex: "#0E00A8", available: true },
+    { code: "RB-08", name: "สีม่วง", hex: "#7B1FA2", available: true },
 ];

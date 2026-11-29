@@ -1,12 +1,12 @@
 (function () {
     'use strict';
 
-    /* ข้อมูลหน้า mochi.html — ราคาส่วนเพิ่มของพวงกุญแจสัตว์โมจิ
+    /* ข้อมูลหน้า mochi.html — ราคาส่วนเพิ่มของก้อนขนโมจิ
        โครงเดียวกับ pricing-data.js เฉพาะค่าที่ estimate-script.js ใช้
        ห้ามมีข้อมูลแอดมิน (targetMargin, wageComparisons, internalNote) และแอดมินไม่โหลดไฟล์นี้ */
     window.MOFYCH_PRICING = {
         version: 'mochi-addons-v1',
-        modelName: 'สัตว์โมจิ',
+        modelName: 'ก้อนขนโมจิ',
         basePrice: 0,
         // หน้านี้แสดงเฉพาะส่วนเพิ่ม: ขั้นต่ำ 0 + ยังประเมินไม่จบ = "รอประเมินราคา"
         addOnOnly: true,

@@ -257,6 +257,13 @@
 
         const magnetInput = document.getElementById('magnetPoints');
         const magnetPoints = magnetInput ? Math.max(0, Number(magnetInput.value) || 0) : 0;
+        // ช่อง "ใส่ตรงไหน" โผล่เฉพาะตอนมีจุดแม่เหล็ก (หน้าที่ไม่มี element นี้ข้ามไปเอง)
+        const magnetNoteWrap = document.getElementById('magnetNoteWrap');
+        if (magnetNoteWrap) magnetNoteWrap.hidden = !magnetPoints;
+        const magnetNoteInput = document.getElementById('magnetNote');
+        const magnetNote = (magnetPoints && magnetNoteInput)
+            ? magnetNoteInput.value.replace(/\s+/g, ' ').trim()
+            : '';
         if (magnetPoints) {
             exactAdd += magnetPoints * 20;
             selections.push(`แม่เหล็กเพิ่มเติม ${magnetPoints} จุด +${magnetPoints * 20} บาท`);
@@ -264,7 +271,8 @@
             extraDetails.push({
                 title: `แม่เหล็กเพิ่มเติม ${magnetPoints} จุด`,
                 priceLabel: `+${magnetPoints * 20} บาท`,
-                description: 'เพิ่มจุดยึดแม่เหล็กตามตำแหน่งที่ต้องการ'
+                description: 'เพิ่มจุดยึดแม่เหล็กตามตำแหน่งที่ต้องการ',
+                note: magnetNote
             });
         }
 
@@ -404,7 +412,9 @@
         step: 60,
         numberX: 600, numberY: 929.313,
         textX: 665.45, titleY: 927.897,
-        priceRight: 1125
+        priceRight: 1125,
+        // ระยะจากเส้นฐานชื่อถึงเส้นฐานบรรทัดเล็ก = 421.711 - 393.897 ของลิสต์ผม (descY - titleY)
+        noteDrop: 27.814
     };
 
     /* การ์ดแยกชื่อรุ่นกับขนาดคนละบรรทัด («Cotton Doll» / «Type 20 cm») แต่ต้นทางมีสายเดียว
@@ -516,12 +526,18 @@
        (ใช้กับลิสต์เพิ่มเติมอย่างเดียว ลิสต์ผมไม่ยุบ) */
     function fitRows(items, quota) {
         if (items.length <= quota) return items;
-        const rest = items.slice(quota - 1);
-        return items.slice(0, quota - 1).concat({
+        /* รายการที่มี note (ตำแหน่งแม่เหล็ก) ต้องได้แถวของตัวเองท้ายสุด ไม่ถูกยุบเข้าบรรทัดสรุป
+           ที่เหลือยุบให้พอดีแถวที่เหลือ ไม่มี note = เหมือนเดิมทุกตัว */
+        const noted = items.find(item => item.note);
+        const rows = noted ? items.filter(item => item !== noted) : items;
+        const room = noted ? quota - 1 : quota;
+        const rest = rows.slice(room - 1);
+        const out = rows.slice(0, room - 1).concat({
             title: `เพิ่มเติมอีก ${rest.length} รายการ`,
             description: rest.map(item => item.title).join(' · '),
             priceLabel: ''
         });
+        return noted ? out.concat(noted) : out;
     }
 
     /* ทรงกรอบภาพจริงจาก path «dollframe» ใน Frame 3.svg — สี่เหลี่ยมที่มุมเว้าเป็นวงโค้งทั้ง 4 มุม
@@ -658,6 +674,13 @@
             ctx.fillStyle = '#000000';
             const room = EXTRA_ROWS.priceRight - EXTRA_ROWS.textX - (priceWidth ? priceWidth + 24 : 0);
             drawFitted(ctx, item.title, EXTRA_ROWS.textX, y, room, 400, 28.05, MONT, 17);
+
+            // ตำแหน่งแม่เหล็ก — บรรทัดเล็กใต้ชื่อ สไตล์เดียวกับคำอธิบายในลิสต์ผม ย่อให้พอดีไม่ล้นกรอบ
+            if (item.note) {
+                ctx.fillStyle = MUTED;
+                drawFitted(ctx, item.note, EXTRA_ROWS.textX, y + EXTRA_ROWS.noteDrop,
+                    EXTRA_ROWS.priceRight - EXTRA_ROWS.textX, 400, 18.7, MONT, 8);
+            }
         });
 
         // ยอดรวมฝั่งเพิ่มเติม — กึ่งกลางที่ x 849.5 (กล่อง Figma 681..1018)

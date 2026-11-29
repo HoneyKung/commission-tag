@@ -634,7 +634,8 @@ body.est {
 
 /* ช่องพิมพ์ของ hero: ไม่มีกล่อง มีแค่เส้นใต้หมึก */
 .field input[type="number"],
-.addon--num input {
+.addon--num input,
+.addon__num input {
     width: 100%;
     height: 42px;
     padding: 0 2px;
@@ -647,7 +648,8 @@ body.est {
 }
 
 .field input[type="number"]:focus,
-.addon--num input:focus {
+.addon--num input:focus,
+.addon__num input:focus {
     border-bottom-width: 2px;
 }
 
@@ -749,7 +751,8 @@ body.est {
 }
 
 .choice-price > span,
-.addon__price > span {
+.addon__price > span,
+.addon__note > span {
     display: block;
     flex: 0 0 auto;
     color: var(--gray);
@@ -759,7 +762,8 @@ body.est {
 }
 
 .choice-price input,
-.addon__price input {
+.addon__price input,
+.addon__note input {
     flex: 1;
     min-width: 0;
     height: 34px;
@@ -773,7 +777,8 @@ body.est {
 }
 
 .choice-price input:focus,
-.addon__price input:focus {
+.addon__price input:focus,
+.addon__note input:focus {
     border-bottom-width: 2px;
 }
 
@@ -797,6 +802,44 @@ body.est {
 
 .addon__price {
     padding: 0 13px 11px;
+}
+
+/* แม่เหล็กเพิ่มเติม — จำนวนกับตำแหน่งอยู่คนละ label ใช้แนวเดียวกับ .addon--price
+   padding อยู่ที่ label ข้างใน กล่องตอนจำนวนเป็น 0 จึงเหมือนเดิม */
+.addon--magnet {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    cursor: default;
+}
+
+.addon__num {
+    min-height: 52px;
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.addon__note {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0 13px 11px;
+    cursor: text;
+}
+
+.addon__note[hidden] {
+    display: none;
+}
+
+.addon__note input {
+    flex: 0 0 auto;
+    width: 100%;
 }
 
 /* ============================================================

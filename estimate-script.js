@@ -11,6 +11,9 @@
     const patchWrap = document.getElementById('patchworkChoices');
     const bangWrap = document.getElementById('bangAttachWrap');
     const bangChoices = document.getElementById('bangAttachChoices');
+    // หน้าที่ไม่มีเย็บติด/2.5D (หน้าโมจิ) ไม่ส่ง config.bangAttach หรือไม่มี element → ไม่สร้างตัวเลือก ไม่บวกราคา
+    const hasBang = Array.isArray(config.bangAttach) && config.bangAttach.length > 0
+        && Boolean(bangWrap) && Boolean(bangChoices);
 
     function esc(value) {
         return String(value).replace(/[&<>'"]/g, char => ({
@@ -54,7 +57,7 @@
             <label for="back-${esc(item.id)}"><span>${esc(item.title)}</span><em>${item.price ? '+' + item.price : item.customPrice ? 'กรอกราคา' : 'รวมแล้ว'}</em></label>${priceFieldMarkup(item, 'backHair')}
         </div>`).join('');
     // เย็บติด/2.5D ใช้หน้าตา .opt เดิม ตัวแรก (เย็บติด) เป็นค่าตั้งต้น ราคาแสดงจาก config ไม่ฝังเลข
-    bangChoices.innerHTML = config.bangAttach.map((item, index) => `
+    if (hasBang) bangChoices.innerHTML = config.bangAttach.map((item, index) => `
         <div class="opt">
             <input type="radio" name="bangAttach" id="bang-${esc(item.id)}" value="${esc(item.id)}" ${index === 0 ? 'checked' : ''}>
             <label for="bang-${esc(item.id)}"><span>${esc(item.title)}</span><em>${item.price ? '+' + item.price : 'ตามราคาทรง'}</em></label>
@@ -77,6 +80,13 @@
         return form.querySelector(`[name="${name}"]:checked`)?.value || '';
     }
 
+    /* จำนวนของช่อง data-count-extra: ปัดเป็นจำนวนเต็ม ไม่ติดลบ และไม่เกิน max ของช่อง */
+    function countOf(input) {
+        const max = input.max === '' ? Infinity : Number(input.max);
+        const value = Math.round(Number(input.value) || 0);
+        return Math.max(0, Number.isFinite(max) ? Math.min(value, max) : value);
+    }
+
     /* อ่านราคาที่กรอกเอง — ต่ำกว่าขั้นต่ำให้ดันขึ้นเป็นขั้นต่ำ (ปักนอกใบหน้าขั้นต่ำ 50)
        คืน 0 เมื่อยังไม่กรอก = ยังไม่ตกลงราคา รายการนั้นจะดันผลไปเป็นช่วง "เริ่ม ..." เหมือนเดิม */
     function customPriceOf(key) {
@@ -96,12 +106,14 @@
         /* สถานะแสดงผลของเย็บติด/2.5D ปรับจากค่าในฟอร์มทุกครั้งที่คำนวณ
            จึงถูกต้องหลัง form.reset() และตอนสลับ 'ไม่มีหน้าม้า' โดยไม่ต้องจำสถานะแยก */
         const noBang = front.id === 'bald';
-        bangWrap.hidden = noBang;
+        if (hasBang) bangWrap.hidden = noBang;
 
         /* เย็บติด/2.5D: ราคาบวกเพิ่มมาจาก config.bangAttach ใช้เมื่อมีหน้าม้าเท่านั้น
            บวกแยกจาก tier จึงไม่หายตอนขั้น 4 มาแทนขั้นหน้าม้า */
-        const bangItem = byId(config.bangAttach, checkedValue('bangAttach')) || config.bangAttach[0];
-        const bangPrice = noBang ? 0 : (bangItem.price || 0);
+        const bangItem = hasBang
+            ? (byId(config.bangAttach, checkedValue('bangAttach')) || config.bangAttach[0])
+            : null;
+        const bangPrice = (noBang || !bangItem) ? 0 : (bangItem.price || 0);
 
         const detailPrice = id => customPriceOf('hairDetail-' + id);
         const backPrice = back.customPrice ? customPriceOf('backHair-' + back.id) : (back.price || 0);
@@ -117,12 +129,13 @@
         let tier = Math.max(front.tier, backOpen ? back.tier : 0, ...openSpecials.map(item => item.tier), 0);
 
         let exactAdd = backPrice + bangPrice;
-        const frontLabel = noBang ? front.title : `${front.title} · ${bangItem.title}`;
+        const frontLabel = (noBang || !bangItem) ? front.title : `${front.title} · ${bangItem.title}`;
         const selections = [frontLabel + (bangPrice ? ` +${bangPrice} บาท` : '')];
         const reasons = front.publicDescription ? [front.publicDescription] : [];
         /* การ์ดใบใหม่แบ่งลิสต์เป็นสองฝั่งตามดีไซน์ Frame 3 — ฝั่งผมมีคำอธิบายใต้ชื่อ
            ฝั่งเพิ่มเติมมีราคาต่อแถว และแต่ละฝั่งมียอดรวมของตัวเอง
-           hairTotal + extraTotal + artistAdd ต้องเท่ากับ band.min + exactAdd เสมอ */
+           hairTotal + extraTotal + artistAdd ต้องเท่ากับ band.min + exactAdd เสมอ (ทั้งหน้า 1 และหน้าโมจิ)
+           รายการที่ยังประเมินไม่จบไม่บวกเงินเข้าก้อนใดเลย จึงไม่กระทบสมการ */
         /* คำบรรยายบนการ์ดมีที่แค่บรรทัดเดียว (กว้าง 265 px) จึงมี cardDescription แยกไว้ใน
            pricing-data.js — สั้นกว่า publicDescription ที่ใช้ในลิสต์ "ทำไมราคานี้" บนหน้าเว็บ */
         const cardText = item => item.cardDescription || item.publicDescription || item.description || '';
@@ -134,12 +147,14 @@
         const extraDetails = [];
         /* เงินบนการ์ดถูกแบ่งเป็นสามก้อนที่ไม่ทับกัน แล้วยอดรวมค่อยบวกทั้งสามก้อนกับตัวเปล่า
              hairTotal  = ยอดรวมฝั่งลิสต์ผม   (ราคา tier หน้าม้า + 2.5D บวกเพิ่มของหน้าม้า + ราคาเหมามิติทรงผม + ผมหลังราคาตายตัว)
-             extraTotal = ยอดรวมฝั่งลิสต์เพิ่มเติม (สีผิว · ต่อลาย · ของเสริม · แม่เหล็ก ที่ราคาตายตัว)
+             extraTotal = ยอดรวมฝั่งลิสต์เพิ่มเติม (สีผิว · ต่อลาย · ของเสริม · ของเสริมแบบนับจำนวน · แม่เหล็ก ที่ราคาตายตัว)
              artistAdd  = "ราคาประเมินเพิ่มเติม" = ทุกรายการที่ศิลปินกรอกราคาเองในฟอร์ม
            รวมกันแล้วต้องเท่ากับ band.min + exactAdd เป๊ะ และ min = basePrice + band.min + exactAdd */
         let hairTotal = bangPrice;
         let extraTotal = 0;
         let artistAdd = 0;
+        // ของเสริมที่ customPrice แต่ยังไม่มีราคา (ปีก) = ยังประเมินไม่จบ ยอดต้องเป็นแบบ "เริ่ม"
+        let extraOpen = false;
 
         details.forEach(item => {
             const price = item.customPrice ? detailPrice(item.id) : 0;
@@ -207,18 +222,41 @@
             const price = extra.customPrice
                 ? (customPriceOf('extra-' + input.dataset.extra) || extra.price)
                 : extra.price;
+            // customPrice ที่ยังไม่มีราคาเลย (ปีก) ไม่บวกเงิน ไม่ขึ้น "+0 บาท"
+            const open = Boolean(extra.customPrice) && !price;
+            if (open) extraOpen = true;
             exactAdd += price;
-            selections.push(`${extra.label} +${price} บาท`);
+            selections.push(open ? extra.label : `${extra.label} +${price} บาท`);
             if (extra.customPrice) artistAdd += price;
             else extraTotal += price;
             extraDetails.push({
                 title: extra.label,
+                priceLabel: open ? '' : `+${price} บาท`,
+                description: extra.publicDescription || ''
+            });
+        });
+
+        // ของเสริมแบบนับจำนวน (หูเกิน เขา หางเกิน) ใช้เมื่อมีทั้งข้อมูลใน config.countExtras และช่อง data-count-extra
+        Object.keys(config.countExtras || {}).forEach(key => {
+            const extra = config.countExtras[key];
+            const input = form.querySelector(`[data-count-extra="${key}"]`);
+            if (!extra || !input) return;
+            const count = countOf(input);
+            if (!count) return;
+            const price = count * extra.price;
+            const countLabel = `${extra.label} ${count}${extra.unit ? ' ' + extra.unit : ''}`;
+            exactAdd += price;
+            selections.push(`${countLabel} +${price} บาท`);
+            extraTotal += price;
+            extraDetails.push({
+                title: countLabel,
                 priceLabel: `+${price} บาท`,
                 description: extra.publicDescription || ''
             });
         });
 
-        const magnetPoints = Math.max(0, Number(document.getElementById('magnetPoints').value) || 0);
+        const magnetInput = document.getElementById('magnetPoints');
+        const magnetPoints = magnetInput ? Math.max(0, Number(magnetInput.value) || 0) : 0;
         if (magnetPoints) {
             exactAdd += magnetPoints * 20;
             selections.push(`แม่เหล็กเพิ่มเติม ${magnetPoints} จุด +${magnetPoints * 20} บาท`);
@@ -230,15 +268,15 @@
             });
         }
 
-        const custom = tier >= 4 || patchOpen;
+        // รายการที่ยังประเมินไม่จบทำให้ยอดเป็น "เริ่ม" แม้ tier ของรายการนั้นเป็น 0 (หน้าโมจิ)
+        // หน้า 1 ไม่เปลี่ยน: ผมพิเศษกับผมยาวจากผ้าเป็น tier 4 อยู่แล้ว ส่วนปักนอกใบหน้ามีขั้นต่ำ 50 เสมอ
+        const custom = tier >= 4 || patchOpen || backOpen || extraOpen || openSpecials.length > 0;
         const band = config.hairBands[tier];
         hairTotal += band.min;
         const min = config.basePrice + band.min + exactAdd;
         const max = custom || band.max === null ? null : config.basePrice + band.max + exactAdd;
 
-        if (min === max) resultPrice.textContent = `${min.toLocaleString('th-TH')} บาท`;
-        else if (max === null) resultPrice.textContent = `เริ่ม ${min.toLocaleString('th-TH')} บาท`;
-        else resultPrice.textContent = `${min.toLocaleString('th-TH')}–${max.toLocaleString('th-TH')} บาท`;
+        resultPrice.textContent = totalPriceText({ min, max });
 
         latestEstimate = {
             min, max, custom, tierLabel: band.label, selections, reasons,
@@ -248,7 +286,7 @@
             patchId: patch.id,
             skinCount,
             magnetPoints,
-            bangAttachId: noBang ? '' : bangItem.id,
+            bangAttachId: (noBang || !bangItem) ? '' : bangItem.id,
             detailIds: details.map(item => item.id)
         };
     }
@@ -465,7 +503,10 @@
         return `${Number(amount || 0).toLocaleString('th-TH')} บาท`;
     }
 
+    /* ใช้ร่วมกันทั้งแถบราคาและการ์ด — หน้าส่วนเพิ่ม (addOnOnly) ที่ขั้นต่ำ 0 แต่ยังประเมินไม่จบ
+       ห้ามขึ้น "เริ่ม 0 บาท" ให้ขึ้น "รอประเมินราคา" แทน */
     function totalPriceText(estimate) {
+        if (config.addOnOnly && estimate.min === 0 && estimate.max === null) return 'รอประเมินราคา';
         if (estimate.max === null) return `เริ่ม ${estimate.min.toLocaleString('th-TH')} บาท`;
         if (estimate.min === estimate.max) return `${estimate.min.toLocaleString('th-TH')} บาท`;
         return `${estimate.min.toLocaleString('th-TH')}–${estimate.max.toLocaleString('th-TH')} บาท`;
@@ -536,7 +577,8 @@
         // ---------- ฝั่งซ้าย: ชื่อสินค้าและราคา ----------
         ctx.fillStyle = MUTED;
         ctx.font = `400 32px ${KANIT}`;
-        ctx.fillText(PRODUCT_SIZE ? `Type ${PRODUCT_SIZE} cm` : 'Type', 88, 945.085);
+        ctx.fillText(config.cardTypeLabel ? String(config.cardTypeLabel)
+            : (PRODUCT_SIZE ? `Type ${PRODUCT_SIZE} cm` : 'Type'), 88, 945.085);
 
         ctx.fillStyle = INK;
         drawFitted(ctx, PRODUCT_NAME, 88, 996.384, 431, 500, 53, KANIT, 30);
@@ -548,8 +590,12 @@
         drawFitted(ctx, bahtText(data.artistAdd), 88, 1089.01, 431, 800, 48, PIAZ, 30);
 
         ctx.fillStyle = MUTED;
-        ctx.font = `400 35px ${MONT}`;
-        ctx.fillText('ราคาประเมินรวมทั้งหมด', 88, 1184.35);
+        if (config.addOnOnly) {
+            drawFitted(ctx, 'ส่วนเพิ่ม ยังไม่รวมราคาตัว', 88, 1184.35, 431, 400, 35, MONT, 20);
+        } else {
+            ctx.font = `400 35px ${MONT}`;
+            ctx.fillText('ราคาประเมินรวมทั้งหมด', 88, 1184.35);
+        }
         ctx.fillStyle = PLUM;
         drawFitted(ctx, totalPriceText(data), 88, 1269.41, 431, 800, 99, PIAZ, 46);
 
@@ -647,7 +693,14 @@
        ทำตอน change (ออกจากช่อง) ไม่ใช่ตอน input ไม่งั้นพิมพ์ 5 ระหว่างจะพิมพ์ 500 แล้วโดนเด้งเป็น 50 */
     form.addEventListener('change', event => {
         const input = event.target;
-        if (!input.matches || !input.matches('[data-price-for]')) return;
+        if (!input.matches) return;
+        if (input.matches('[data-count-extra]')) {
+            // ช่องจำนวนแสดงตัวเลขที่ใช้คิดจริง (เฉพาะช่องที่มีข้อมูลใน config.countExtras)
+            const key = input.getAttribute('data-count-extra');
+            if (config.countExtras && config.countExtras[key]) input.value = String(countOf(input));
+            return;
+        }
+        if (!input.matches('[data-price-for]')) return;
         const min = Number(input.min) || 0;
         const value = Math.round(Number(input.value) || 0);
         if (value > 0 && value < min) input.value = String(min);

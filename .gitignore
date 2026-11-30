@@ -33,3 +33,6 @@ __pycache__/
 .codex/
 tools/api-researcher/usage-log.csv
 tools/api-researcher/.venv/
+
+# รูปต้นฉบับของการ์ดหน้าแรก เก็บในเครื่องเท่านั้น ใช้รูปที่ลบข้อมูลแล้วใน images/cards/loop/
+/Loop/

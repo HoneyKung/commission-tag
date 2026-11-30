@@ -293,7 +293,7 @@
     }
 
     function paintTickets() {
-        var products = (typeof getProducts === 'function') ? getProducts() : [];
+        var products = (typeof getCustomerProducts === 'function') ? getCustomerProducts() : [];
         ['tkNormal1', 'tkSelected1', 'tkNormal2', 'tkSelected2',
             'tkNormal1m', 'tkSelected1m', 'tkNormal2m', 'tkSelected2m'].forEach(function (id) {
                 var el = document.getElementById(id);
@@ -318,8 +318,8 @@
        ดีไซน์เขียน "ฝากแทคแล้ว xx คน" — xx คือช่องที่ต้องเติมตัวเลขจริง
        ตัวซ้าย (Group 74) ชิดขวา · ตัวขวา (Group 75) ชิดซ้าย */
     function paintCounters() {
-        if (typeof getProducts !== 'function') return;
-        var products = getProducts();
+        if (typeof getCustomerProducts !== 'function') return;
+        var products = getCustomerProducts();
         var countFor = (typeof getRegistrationCount === 'function') ? getRegistrationCount : function () { return 0; };
         [['countLeft', 0, true], ['countRight', 1, false]].forEach(function (row) {
             var span = document.getElementById(row[0]);

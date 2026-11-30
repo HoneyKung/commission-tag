@@ -76,21 +76,16 @@
                        ขอบเขตของแต่ละโซนถอดมาจากตำแหน่งดาวในสองไฟล์นั้น -->
                 <div class="pc" id="pcProdStar1" aria-hidden="true"></div>
                 <div class="pc" id="pcProdStar2" aria-hidden="true"></div>
-                <!-- ชื่อสินค้า = งานอาร์ต · Cookie ใช้ฟอนต์ Bachelorette ที่ไม่มีบนเว็บ → ไฟล์ outline
-                     Cotton Doll (Cantora One) / 3D Print (Montserrat) มีบนเว็บ → ฝัง SVG ให้ฟอนต์ทำงาน -->
-                <img class="ly" id="lyWordCookie" src="images/figma/outline/Cookie.svg" alt="Cookie" loading="lazy" decoding="async">
+                <!-- ชื่อสินค้า: Cotton Doll (Cantora One) ฝัง SVG · OC โมจิ ใช้ข้อความจริง (Kanit) -->
                 <div class="pc" id="pcWordCotton">
                     <!--@ images/figma/parts/product/Cotton-Doll.svg -->
                 </div>
-                <div class="pc" id="pcWord3D">
-                    <!--@ images/figma/parts/product/3D-Print.svg -->
+                <div class="pc" id="pcWordOcMochi">
+                    <svg class="ly" xmlns="http://www.w3.org/2000/svg" width="1920" height="2879" viewBox="0 0 1920 2879" fill="none"><text x="1360" y="1640" text-anchor="middle" fill="#0E00A8" font-family="Kanit" font-size="150" font-weight="600">OC โมจิ</text></svg>
                 </div>
-                <!-- รูปสินค้า 3 ใบ — ต้องฝังลงหน้า ใช้ <img> ไม่ได้
+                <!-- รูปสินค้า 2 ใบ — ต้องฝังลงหน้า ใช้ <img> ไม่ได้
                      เพราะ SVG ที่โหลดผ่าน <img> เบราว์เซอร์ห้ามไปดึงไฟล์ข้างนอก
                      (รูปถูกแยกออกไปเป็น .webp แล้วเพื่อไม่ให้ HTML บวม) -->
-                <div class="pc" id="pcPhoto1">
-                    <!--@ images/figma/parts/product/IMG_20260610_181948-1.svg -->
-                </div>
                 <div class="pc" id="pcPhoto2">
                     <!--@ images/figma/parts/product/IMG_20250810_194129-1.svg -->
                 </div>
@@ -383,18 +378,6 @@
                             
                                 <span class="tkspark" aria-hidden="true"><svg viewBox="0 0 72 113" fill="none"><path d="M36 0C36 0 38.2449 31.7844 46.3562 44.5145C54.4674 57.2447 72 56.5 72 56.5C72 56.5 54.4674 55.7553 46.3562 68.4855C38.2449 81.2156 36 113 36 113C36 113 33.7551 81.2156 25.6438 68.4855C17.5326 55.7553 0 56.5 0 56.5C0 56.5 17.5326 57.2447 25.6438 44.5145C33.7551 31.7844 36 0 36 0Z" fill="currentColor" /></svg></span></span>
                         </div>
-                        <div class="tk" id="tkNormal2">
-                            <span class="tilt">
-                                <!--@ images/figma/parts/form/normal-product.svg | 1154 460 492 159 -->
-                            
-                                <span class="tkspark" aria-hidden="true"><svg viewBox="0 0 72 113" fill="none"><path d="M36 0C36 0 38.2449 31.7844 46.3562 44.5145C54.4674 57.2447 72 56.5 72 56.5C72 56.5 54.4674 55.7553 46.3562 68.4855C38.2449 81.2156 36 113 36 113C36 113 33.7551 81.2156 25.6438 68.4855C17.5326 55.7553 0 56.5 0 56.5C0 56.5 17.5326 57.2447 25.6438 44.5145C33.7551 31.7844 36 0 36 0Z" fill="currentColor" /></svg></span></span>
-                        </div>
-                        <div class="tk" id="tkSelected2" hidden>
-                            <span class="tilt">
-                                <!--@ images/figma/parts/form/selected-product.svg | 1147.3 332.15 492 159 -->
-                            
-                                <span class="tkspark" aria-hidden="true"><svg viewBox="0 0 72 113" fill="none"><path d="M36 0C36 0 38.2449 31.7844 46.3562 44.5145C54.4674 57.2447 72 56.5 72 56.5C72 56.5 54.4674 55.7553 46.3562 68.4855C38.2449 81.2156 36 113 36 113C36 113 33.7551 81.2156 25.6438 68.4855C17.5326 55.7553 0 56.5 0 56.5C0 56.5 17.5326 57.2447 25.6438 44.5145C33.7551 31.7844 36 0 36 0Z" fill="currentColor" /></svg></span></span>
-                        </div>
                         <!-- ตั๋วแบ่งเป็นสามส่วน (เจ้าของงานยืนยัน 2026-08-04)
                              1. ช่อง SELECT  = จุดที่กดเลือกสินค้า -> #productSelectList ของโค้ดเดิม
                              2. กลุ่มเนื้อหา = ไม่มีปุ่ม ไม่ต้องกด
@@ -402,9 +385,6 @@
                              โครงส่วนที่ 1 renderProductSelect() ในโค้ดเดิมเป็นคนสร้าง CSS จับมาวางทับ -->
                         <div class="product-select-list" id="productSelectList"></div>
                         <a class="hit tk-arrow" id="tkArrow1" href="#products">
-                            <span class="sr">ดูสินค้าใบนี้ข้างล่าง</span>
-                        </a>
-                        <a class="hit tk-arrow" id="tkArrow2" href="#products">
                             <span class="sr">ดูสินค้าใบนี้ข้างล่าง</span>
                         </a>
                         <span class="hf-error" id="productError" style="display:none;">กรุณาเลือกสินค้าอย่างน้อย 1
@@ -556,10 +536,6 @@
             <div class="pc shift" id="pcCount1">
                 <!--@ images/figma/main-web/layers/29_Group-74.svg @notext -->
                 <span class="tx" data-t="ฝาคแทคแล้ว-xx-คน-main"><span id="countLeft">ฝากแทคแล้ว 0 คน</span></span>
-            </div>
-            <div class="pc shift" id="pcCount2">
-                <!--@ images/figma/main-web/layers/30_Group-75.svg @notext -->
-                <span class="tx" data-t="ฝาคแทคแล้ว-xx-คน_2-main"><span id="countRight">ฝากแทคแล้ว 0 คน</span></span>
             </div>
 
             <!-- ==================== บล็อกค้นหา / แก้ไขฝากแทค ====================
@@ -734,8 +710,8 @@
         <div class="wanderer-tooltip">Drag Me!</div>
     </div>
 
-    <script src="script.js?v=40"></script>
-    <script src="figma.js?v=18"></script>
+    <script src="script.js?v=41"></script>
+    <script src="figma.js?v=19"></script>
     <script src="figma-anim.js?v=50"></script>
 </body>
 

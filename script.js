@@ -81,6 +81,9 @@ function initData() {
 }
 
 function getProducts() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || '[]'); }
+// รายการสินค้าที่ซ่อนจากหน้าลูกค้า (หน้าแอดมินต้องใช้ getProducts() เพื่อดูครบทุกตัว)
+const CUSTOMER_HIDDEN_PRODUCT_IDS = Object.freeze(['cookie3dprint01']);
+function getCustomerProducts() { return getProducts().filter(p => !CUSTOMER_HIDDEN_PRODUCT_IDS.includes(p.id)); }
 function getSettings() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{}'); }
 function generateId() { return Date.now().toString(36) + Math.random().toString(36).substring(2, 7); }
 
@@ -267,7 +270,7 @@ function renderProducts() {
 }
 
 function renderProductSelect() {
-    const products = getProducts();
+    const products = getCustomerProducts();
     const list = document.getElementById('productSelectList');
     if (!list) return;
     if (products.length === 0) { list.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">ยังไม่มีสินค้าในขณะนี้</p>'; return; }

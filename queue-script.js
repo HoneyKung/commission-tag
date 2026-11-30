@@ -236,6 +236,12 @@ function initQueueDemoData() {
     saveWorkTypes(pid, ['ร่างดาว', '20cm', '15cm']);
 }
 
+// ============ Customer/Admin Product List ============
+function getQueuePageProducts() {
+    if (document.getElementById('adminLayout')) return getProducts();
+    return typeof getCustomerProducts === 'function' ? getCustomerProducts() : getProducts();
+}
+
 // ============ Current State ============
 let currentProductId = null;
 let liveQueueCache = {}; // productId → queues array from API
@@ -246,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Restore last viewed product (remember page on refresh)
     const lastProduct = sessionStorage.getItem('mofych_queue_product');
-    if (lastProduct && getProducts().find(p => p.id === lastProduct)) {
+    if (lastProduct && getQueuePageProducts().find(p => p.id === lastProduct)) {
         selectProduct(lastProduct);
     } else {
         renderProductSelector();
@@ -280,7 +286,7 @@ async function fetchQueuesFromAPI(productId) {
 // ============ Fetch Queue Counts for All Products (เรียลไทม์) ============
 // ดึงจำนวนคิวจาก API ทุก product แล้ว render การ์ดใหม่ — เหมือน fetchRegistrations() ของระบบฝากแทค
 async function fetchAllQueueCounts() {
-    const products = getProducts();
+    const products = getQueuePageProducts();
     const promises = products.map(product =>
         fetchQueuesFromAPI(product.id).catch(() => [])
     );
@@ -290,7 +296,7 @@ async function fetchAllQueueCounts() {
 
 // ============ Product Selector ============
 function renderProductSelector() {
-    const products = getProducts();
+    const products = getQueuePageProducts();
     const grid = document.getElementById('productSelectorGrid');
     if (!grid) return;
 
@@ -334,7 +340,7 @@ function renderProductSelector() {
 // ============ Select Product → Show Queue ============
 async function selectProduct(productId) {
     currentProductId = productId;
-    const product = getProducts().find(p => p.id === productId);
+    const product = getQueuePageProducts().find(p => p.id === productId);
     if (!product) return;
 
     // Remember selected product for page refresh

@@ -10,7 +10,7 @@ const EMAIL_TEMPLATES = [
         subject: '✦ MOFYCH — เปิดรับ "{product}" รอบใหม่เร็วๆ นี้!',
         body: `สวัสดีค่ะ คุณ {name}
 
-อีก 2 วันจะเปิดรับ "{product}" รอบใหม่แล้ว!
+จะเปิดรับ "{product}" รอบใหม่วันที่ {date}
 
 เตรียมตัวไว้ได้เลย จะเปิดรับเร็วๆ นี้
 ติดตามรายละเอียดเพิ่มเติมได้ที่เฟสบุ๊ค MOFYCH ในกลุ่มคอมมิชชั่น
@@ -90,6 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // Load default template
     selectTemplate(0);
+    // Track owner's draft edits when not locked by an active campaign
+    ['emailSubject', 'emailBody', 'notifyOpenDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', syncNotifyDraftFromInputs);
+            el.addEventListener('change', syncNotifyDraftFromInputs);
+        }
+    });
 });
 
 async function handleLogin(e) {
@@ -191,6 +199,14 @@ async function selectProductForQueue(productId) {
 function showNotifySelector() {
     document.getElementById('notifyProductSelector').style.display = 'block';
     document.getElementById('notifyContentArea').style.display = 'none';
+    notifyBroadcastState.selectedProductId = '';
+    notifyBroadcastState.requestSeq += 1;
+    notifyBroadcastState.loading = false;
+    notifyBroadcastState.status = null;
+    notifyBroadcastState.notice = null;
+    notifyBroadcastState.runResult = null;
+    notifyBroadcastState.unknownAction = false;
+    unlockNotifyCampaignMessage();
     renderSelectorGrid('notifySelectorGrid', 'selectProductForNotify');
 }
 
@@ -202,6 +218,9 @@ function selectProductForNotify(productId) {
     populateNotifyProductSelect();
     const select = document.getElementById('notifyProductSelect');
     if (select) select.value = productId;
+    notifyBroadcastState.selectedProductId = productId || '';
+    notifyBroadcastState.notice = null;
+    notifyBroadcastState.runResult = null;
     updateNotifyCount();
 }
 
@@ -392,7 +411,28 @@ function adminDeleteReg(id) {
         });
 }
 
-// ============ Email Notifications (Per-Product) ============
+// ============ Email Notifications (Per-Product Batch Broadcast) ============
+const BROADCAST_RESERVE_FALLBACK = 10;
+const BROADCAST_TIME_RISK_THRESHOLD = 20;
+const THAI_MONTH_NAMES = [
+    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+];
+
+const notifyDraft = { subject: '', body: '', openDate: '' };
+const notifyBroadcastState = {
+    selectedProductId: '',
+    requestSeq: 0,
+    loading: false,
+    inFlight: false,
+    inFlightProductId: '',
+    inFlightProductName: '',
+    messageLocked: false,
+    unknownAction: false,
+    status: null,
+    notice: null,
+    runResult: null
+};
 
 function populateNotifyProductSelect() {
     const select = document.getElementById('notifyProductSelect');
@@ -406,97 +446,821 @@ function populateNotifyProductSelect() {
     }
 }
 
+function formatThaiOpenDate(isoDateStr) {
+    const match = String(isoDateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return '';
+    const year = Number(match[1]);
+    const monthIndex = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const dt = new Date(year, monthIndex, day);
+    if (isNaN(dt.getTime()) || dt.getFullYear() !== year || dt.getMonth() !== monthIndex || dt.getDate() !== day) {
+        return '';
+    }
+    return `${dt.getDate()} ${THAI_MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear() + 543}`;
+}
+
+function replaceNotifyPlaceholders(text, values) {
+    return String(text || '')
+        .replace(/{name}/g, () => values.name)
+        .replace(/{product}/g, () => values.product)
+        .replace(/{date}/g, () => values.date);
+}
+
+function syncNotifyDraftFromInputs() {
+    if (notifyBroadcastState.messageLocked) return;
+    const subjectEl = document.getElementById('emailSubject');
+    const bodyEl = document.getElementById('emailBody');
+    const dateEl = document.getElementById('notifyOpenDate');
+    if (subjectEl) notifyDraft.subject = subjectEl.value;
+    if (bodyEl) notifyDraft.body = bodyEl.value;
+    if (dateEl) notifyDraft.openDate = dateEl.value;
+    refreshNotifyPreviewIfOpen();
+}
+
+function lockNotifyCampaignMessage(subject, body) {
+    const subjectEl = document.getElementById('emailSubject');
+    const bodyEl = document.getElementById('emailBody');
+    const dateEl = document.getElementById('notifyOpenDate');
+    if (!notifyBroadcastState.messageLocked) {
+        if (subjectEl) notifyDraft.subject = subjectEl.value;
+        if (bodyEl) notifyDraft.body = bodyEl.value;
+        if (dateEl) notifyDraft.openDate = dateEl.value;
+        notifyBroadcastState.messageLocked = true;
+    }
+    if (subjectEl) {
+        subjectEl.value = subject || '';
+        subjectEl.readOnly = true;
+    }
+    if (bodyEl) {
+        bodyEl.value = body || '';
+        bodyEl.readOnly = true;
+    }
+}
+
+function unlockNotifyCampaignMessage() {
+    const subjectEl = document.getElementById('emailSubject');
+    const bodyEl = document.getElementById('emailBody');
+    const dateEl = document.getElementById('notifyOpenDate');
+    if (notifyBroadcastState.messageLocked) {
+        if (subjectEl) subjectEl.value = notifyDraft.subject;
+        if (bodyEl) bodyEl.value = notifyDraft.body;
+        if (dateEl) dateEl.value = notifyDraft.openDate;
+        notifyBroadcastState.messageLocked = false;
+    }
+    if (subjectEl) subjectEl.readOnly = false;
+    if (bodyEl) bodyEl.readOnly = false;
+}
+
 function selectTemplate(index) {
+    if (notifyBroadcastState.messageLocked || notifyBroadcastState.inFlight) return;
     const tpl = EMAIL_TEMPLATES[index];
+    if (!tpl) return;
     document.getElementById('emailSubject').value = tpl.subject;
     document.getElementById('emailBody').value = tpl.body;
     document.querySelectorAll('.template-tab').forEach((t, i) => {
         t.classList.toggle('active', i === index);
     });
+    syncNotifyDraftFromInputs();
+}
+
+function refreshNotifyPreviewIfOpen() {
+    const prev = document.getElementById('emailPreview');
+    if (!prev || prev.style.display === 'none') return;
+    const select = document.getElementById('notifyProductSelect');
+    const selectedProduct = select?.options[select.selectedIndex]?.text || 'สินค้าตัวอย่าง';
+    const dateText = formatThaiOpenDate(document.getElementById('notifyOpenDate')?.value) || '(ยังไม่ได้เลือกวันที่)';
+    const values = { name: 'ชื่อลูกค้าตัวอย่าง', product: selectedProduct, date: dateText };
+    const subject = replaceNotifyPlaceholders(document.getElementById('emailSubject')?.value, values);
+    const body = replaceNotifyPlaceholders(document.getElementById('emailBody')?.value, values);
+    prev.textContent = `หัวเรื่อง: ${subject}\n\n${body}`;
 }
 
 function togglePreview() {
     const prev = document.getElementById('emailPreview');
-    const select = document.getElementById('notifyProductSelect');
-    const selectedProduct = select?.options[select.selectedIndex]?.text || 'สินค้าตัวอย่าง';
-
+    if (!prev) return;
     if (prev.style.display === 'none') {
-        const body = document.getElementById('emailBody').value;
-        prev.textContent = body.replace(/{name}/g, 'ชื่อลูกค้าตัวอย่าง').replace(/{product}/g, selectedProduct);
         prev.style.display = 'block';
+        refreshNotifyPreviewIfOpen();
     } else {
         prev.style.display = 'none';
     }
 }
 
-function updateNotifyCount() {
+function isNotifyProductSelected() {
+    const contentArea = document.getElementById('notifyContentArea');
     const select = document.getElementById('notifyProductSelect');
-    if (!select || !select.value) { document.getElementById('notifyCount').textContent = '0'; return; }
+    return Boolean(
+        sessionStorage.getItem('mofych_admin_key') &&
+        contentArea &&
+        contentArea.style.display !== 'none' &&
+        select &&
+        select.value
+    );
+}
 
-    const selectedProductId = select.value;
-    const regs = getRegistrations().filter(r => r.productId === selectedProductId);
-    const uniqueEmails = new Set(regs.map(r => r.email));
-    document.getElementById('notifyCount').textContent = uniqueEmails.size;
+function getSelectedCanonicalProductName() {
+    const select = document.getElementById('notifyProductSelect');
+    if (!select || !select.value) return '';
+    const selectedLabel = select.options[select.selectedIndex]?.text || '';
+    return getCanonicalRegistrationProductName(select.value) || selectedLabel;
+}
+
+function ensureStatusMatchesSelectedProduct() {
+    const status = notifyBroadcastState.status;
+    const expectedProductName = getSelectedCanonicalProductName();
+    if (!status || !expectedProductName || status.productName !== expectedProductName) {
+        notifyBroadcastState.notice = {
+            text: 'ข้อมูลสถานะไม่ตรงกับสินค้าที่เลือก กำลังโหลดสถานะใหม่',
+            tone: 'warning'
+        };
+        loadNotifyBroadcastStatus({ preserveFeedback: true });
+        return false;
+    }
+    return true;
+}
+
+function getNotifyBatchProjection(status) {
+    const quotaLeft = Math.max(0, Number(status.quotaLeft) || 0);
+    const reserve = typeof status.reserve === 'number' ? status.reserve : BROADCAST_RESERVE_FALLBACK;
+    const sendable = typeof status.sendable === 'number'
+        ? Math.max(0, status.sendable)
+        : Math.max(0, quotaLeft - reserve);
+    const campaign = status.lastCampaign;
+    const isActive = Boolean(campaign && campaign.state === 'active');
+    const targetCount = isActive
+        ? Math.max(0, Number(campaign.remaining) || 0)
+        : Math.max(0, Number(status.total) || 0);
+    const batchCount = Math.max(0, Math.min(targetCount, sendable));
+    const remainAfter = Math.max(0, targetCount - batchCount);
+    const mayHitTimeLimit = batchCount >= BROADCAST_TIME_RISK_THRESHOLD;
+    const sendPart = mayHitTimeLimit ? `สูงสุด ${batchCount} คน` : `${batchCount} คน`;
+    const remainPart = mayHitTimeLimit && remainAfter > 0
+        ? `อย่างน้อย ${remainAfter} คน`
+        : `${remainAfter} คน`;
+    return {
+        quotaLeft,
+        reserve,
+        sendable,
+        isActive,
+        targetCount,
+        batchCount,
+        remainAfter,
+        quotaLine: `โควตาเหลือ ${quotaLeft} คน (กันไว้ ${reserve} คนสำหรับเมลฝากแทคและยกเลิก)`,
+        batchLine: `รอบนี้ส่งได้ ${sendPart} · จะเหลืออีก ${remainPart}`
+    };
+}
+
+function translateBroadcastError(errorCode) {
+    const code = String(errorCode || '').trim();
+    const map = {
+        'Unknown action': 'ต้องอัปเดต Apps Script ก่อนส่งเมล',
+        'BUSY': 'ระบบกำลังส่งเมลชุดอื่นอยู่ กรุณารอสักครู่แล้วกดเช็กสถานะ',
+        'STATE_CHANGED': 'สถานะรอบส่งเมลมีการเปลี่ยนแปลงแล้ว กรุณาตรวจสอบสถานะล่าสุด',
+        'ACTIVE_EXISTS': 'มีรอบส่งเมลที่ยังไม่จบอยู่แล้ว กรุณาส่งต่อหรือจบรอบเดิมก่อน',
+        'NOT_FOUND': 'ไม่พบข้อมูลรอบส่งเมลหรือรายชื่อที่เลือก กรุณาเช็กสถานะล่าสุด',
+        'NOT_ACTIVE': 'รอบส่งเมลนี้จบหรือถูกปิดไปแล้ว กรุณาเช็กสถานะล่าสุด',
+        'NO_RECIPIENTS': 'ไม่มีรายชื่อผู้รับสำหรับสินค้านี้ใน Google Sheets',
+        'NO_QUOTA': 'โควตาส่งเมลไม่เพียงพอ กรุณารอโควตากลับมา หลังเริ่มใช้ครบ 24 ชั่วโมง',
+        'INVALID_MESSAGE': 'หัวเรื่องหรือเนื้อหาไม่ถูกต้อง (ห้ามว่าง หัวเรื่องห้ามขึ้นบรรทัดใหม่/เกิน 250 ตัวอักษร และต้องไม่มี {date} ค้างอยู่)',
+        'INVALID_DECISION': 'คำสั่งจัดการรายชื่อไม่ถูกต้อง กรุณาเลือกใหม่อีกครั้ง',
+        'UNKNOWN_PRODUCT': 'ระบบไม่รู้จักสินค้านี้ กรุณาเลือกสินค้าใหม่อีกครั้ง',
+        'REFRESH_REQUIRED': 'คำสั่งส่งแบบเดิมถูกปิดแล้ว กรุณาเช็กสถานะและส่งผ่านระบบใหม่'
+    };
+    return map[code] || (code ? `ไม่สามารถดำเนินการได้ (${code}) กรุณาเช็กสถานะล่าสุด` : 'ไม่สามารถดำเนินการได้ กรุณาเช็กสถานะล่าสุด');
+}
+
+function buildRunResultFeedback(run, status) {
+    const sentThisRun = Math.max(0, Number(run && run.sent) || 0);
+    const needsCheckThisRun = Math.max(0, Number(run && run.needsCheck) || 0);
+    const stopReason = String((run && run.stopReason) || '');
+    const reasonTextMap = {
+        complete: 'ส่งเมลรอบนี้ครบทุกคนแล้ว',
+        needsCheck: 'ส่งรายชื่อที่ส่งได้หมดแล้ว แต่ยังมีรายชื่อที่ต้องเช็ก',
+        quota: 'หยุดชั่วคราวเนื่องจากโควตาเมลถึงขีดจำกัด กรุณารอโควตากลับมา หลังเริ่มใช้ครบ 24 ชั่วโมงแล้วกด "ส่งต่อ"',
+        time: 'หยุดชั่วคราวเนื่องจากใกล้ครบเวลาทำงานของเซิร์ฟเวอร์ กด "ส่งต่อ" เพื่อส่งชุดถัดไป',
+        errors: 'หยุดชั่วคราวเนื่องจากพบข้อผิดพลาดระหว่างส่งหรือบันทึก กรุณาตรวจสอบรายการที่ต้องเช็กก่อนกด "ส่งต่อ"'
+    };
+    const reasonText = reasonTextMap[stopReason] || 'ดำเนินการส่งชุดนี้เสร็จสิ้น';
+    let detailText = '';
+    if (status && status.lastCampaign) {
+        const remaining = Math.max(0, Number(status.lastCampaign.remaining) || 0);
+        const totalNeedsCheck = Array.isArray(status.lastCampaign.needsCheck)
+            ? status.lastCampaign.needsCheck.length
+            : needsCheckThisRun;
+        detailText = `ส่งครั้งนี้ ${sentThisRun} คน · ยังไม่ส่ง ${remaining} คน · ต้องเช็ก ${totalNeedsCheck} คน`;
+    } else {
+        detailText = `ส่งครั้งนี้ ${sentThisRun} คน · ต้องเช็กครั้งนี้ ${needsCheckThisRun} คน`;
+    }
+    const tone = stopReason === 'complete' ? 'success' : (stopReason === 'errors' ? 'error' : 'partial');
+    return { text: `${reasonText} (${detailText})`, tone };
+}
+
+function renderNotifyNeedsCheckList(campaignId, needsCheck, controlsLocked) {
+    const box = document.getElementById('notifyNeedsCheckBox');
+    const listEl = document.getElementById('notifyNeedsCheckList');
+    if (!box || !listEl) return;
+    listEl.textContent = '';
+
+    if (!Array.isArray(needsCheck) || needsCheck.length === 0) {
+        box.hidden = true;
+        return;
+    }
+
+    box.hidden = false;
+    needsCheck.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'notify-check-item';
+
+        const person = document.createElement('div');
+        person.className = 'notify-check-person';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'notify-check-name';
+        nameEl.textContent = item.name ? String(item.name) : '(ไม่ระบุชื่อ)';
+
+        const emailEl = document.createElement('div');
+        emailEl.className = 'notify-check-email';
+        emailEl.textContent = item.email ? String(item.email) : '';
+
+        person.appendChild(nameEl);
+        person.appendChild(emailEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'notify-check-actions';
+
+        const skipBtn = document.createElement('button');
+        skipBtn.type = 'button';
+        skipBtn.className = 'btn btn-outline btn-sm';
+        skipBtn.textContent = 'ไม่ต้องส่งซ้ำ';
+        skipBtn.disabled = controlsLocked;
+        skipBtn.addEventListener('click', () => resolveNotifyRecipient(campaignId, item.key, 'skip', item));
+
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn btn-outline btn-sm';
+        retryBtn.textContent = 'ส่งใหม่';
+        retryBtn.disabled = controlsLocked;
+        retryBtn.addEventListener('click', () => resolveNotifyRecipient(campaignId, item.key, 'retry', item));
+
+        actions.appendChild(skipBtn);
+        actions.appendChild(retryBtn);
+
+        row.appendChild(person);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+    });
+}
+
+function renderNotifyState() {
+    const countEl = document.getElementById('notifyCount');
+    const quotaEl = document.getElementById('notifyQuotaInfo');
+    const batchEl = document.getElementById('notifyBatchInfo');
+    const summaryEl = document.getElementById('notifyLastCampaignSummary');
+    const activePanel = document.getElementById('notifyActivePanel');
+    const activeStats = document.getElementById('notifyActiveStats');
+    const noticeEl = document.getElementById('notifyStatusNotice');
+    const runResultEl = document.getElementById('notifyRunResult');
+    const statusActionsEl = document.getElementById('notifyStatusActions');
+    const checkStatusBtn = document.getElementById('notifyCheckStatusBtn');
+    const closeBtn = document.getElementById('closeCampaignBtn');
+    const sendBtn = document.getElementById('sendNotifyBtn');
+    const selectEl = document.getElementById('notifyProductSelect');
+    const dateEl = document.getElementById('notifyOpenDate');
+    const subjectEl = document.getElementById('emailSubject');
+    const bodyEl = document.getElementById('emailBody');
+    const previewBtn = document.getElementById('notifyPreviewBtn');
+    const templateBtns = document.querySelectorAll('.template-tab');
+
+    const status = notifyBroadcastState.status;
+    const isBusy = notifyBroadcastState.inFlight;
+    const isLoading = notifyBroadcastState.loading;
+    const isRunning = Boolean(status && status.running);
+    const campaign = status && status.lastCampaign ? status.lastCampaign : null;
+    const isActive = Boolean(campaign && campaign.state === 'active');
+
+    if (countEl) {
+        if (status) countEl.textContent = String(status.total);
+        else if (isLoading) countEl.textContent = '...';
+        else countEl.textContent = isNotifyProductSelected() ? '-' : '0';
+    }
+
+    if (isActive) {
+        lockNotifyCampaignMessage(campaign.subject, campaign.body);
+    } else {
+        unlockNotifyCampaignMessage();
+    }
+
+    if (selectEl) selectEl.disabled = isBusy;
+    if (previewBtn) previewBtn.disabled = isBusy;
+    if (subjectEl) subjectEl.disabled = isBusy;
+    if (bodyEl) bodyEl.disabled = isBusy;
+    if (dateEl) dateEl.disabled = isBusy || isActive;
+    templateBtns.forEach(btn => { btn.disabled = isBusy || isActive; });
+
+    let canSend = false;
+    let effectiveNotice = notifyBroadcastState.notice;
+    const proj = status ? getNotifyBatchProjection(status) : null;
+
+    if (proj) {
+        if (proj.sendable <= 0 && !effectiveNotice) {
+            effectiveNotice = {
+                text: 'ส่งรอบนี้ได้ 0 คน กรุณารอโควตากลับมา หลังเริ่มใช้ครบ 24 ชั่วโมง',
+                tone: 'warning'
+            };
+        }
+        canSend = Boolean(!isBusy && !isLoading && !notifyBroadcastState.unknownAction && !isRunning && proj.sendable > 0 && proj.targetCount > 0);
+    }
+
+    if (quotaEl && batchEl) {
+        if (isLoading && !status) {
+            quotaEl.textContent = 'กำลังเช็กโควตาและสถานะจากเซิร์ฟเวอร์...';
+            quotaEl.hidden = false;
+            batchEl.hidden = true;
+        } else if (proj) {
+            quotaEl.textContent = proj.quotaLine;
+            quotaEl.hidden = false;
+            batchEl.textContent = proj.batchLine;
+            batchEl.hidden = false;
+        } else {
+            quotaEl.hidden = true;
+            batchEl.hidden = true;
+        }
+    }
+
+    if (summaryEl) {
+        if (campaign && (campaign.state === 'done' || campaign.state === 'closed')) {
+            const dateLabel = campaign.createdAt ? formatThaiDate(campaign.createdAt) : '-';
+            const stateLabel = campaign.state === 'done' ? 'ส่งครบแล้ว' : 'จบรอบแล้ว';
+            const skippedPart = campaign.skipped > 0 ? ` · ข้าม ${campaign.skipped} คน` : '';
+            summaryEl.textContent = `รอบล่าสุด (${dateLabel}) · ${campaign.subject} · ส่งแล้ว ${campaign.sent} คน${skippedPart} · สถานะ: ${stateLabel}`;
+            summaryEl.hidden = false;
+        } else {
+            summaryEl.hidden = true;
+            summaryEl.textContent = '';
+        }
+    }
+
+    if (activePanel && activeStats) {
+        if (isActive && campaign) {
+            const needsCheckList = Array.isArray(campaign.needsCheck) ? campaign.needsCheck : [];
+            const skippedPart = campaign.skipped > 0 ? ` · ข้าม ${campaign.skipped} คน` : '';
+            activeStats.textContent = `ส่งแล้ว ${campaign.sent} คน · ยังไม่ส่ง ${campaign.remaining} คน · ต้องเช็ก ${needsCheckList.length} คน${skippedPart}`;
+            activePanel.hidden = false;
+            renderNotifyNeedsCheckList(campaign.id, isRunning ? [] : needsCheckList, isBusy || isLoading || isRunning);
+        } else {
+            activePanel.hidden = true;
+            activeStats.textContent = '';
+            renderNotifyNeedsCheckList('', [], true);
+        }
+    }
+
+    if (isRunning) {
+        effectiveNotice = {
+            text: 'ระบบกำลังส่งอยู่ รอสักครู่แล้วกดเช็กสถานะ',
+            tone: 'info'
+        };
+    }
+
+    if (noticeEl) {
+        if (effectiveNotice && effectiveNotice.text) {
+            noticeEl.textContent = effectiveNotice.text;
+            noticeEl.className = `notify-alert is-${effectiveNotice.tone || 'info'}`;
+            noticeEl.hidden = false;
+        } else {
+            noticeEl.hidden = true;
+            noticeEl.textContent = '';
+        }
+    }
+
+    if (runResultEl) {
+        const runRes = notifyBroadcastState.runResult;
+        if (runRes && runRes.text) {
+            runResultEl.textContent = runRes.text;
+            runResultEl.className = runRes.tone === 'success'
+                ? 'notify-run-result'
+                : `notify-run-result is-${runRes.tone}`;
+            runResultEl.hidden = false;
+        } else {
+            runResultEl.hidden = true;
+            runResultEl.textContent = '';
+        }
+    }
+
+    const showCheckBtn = Boolean(
+        isRunning ||
+        (proj && proj.sendable <= 0) ||
+        (notifyBroadcastState.notice && notifyBroadcastState.notice.tone === 'error' && !notifyBroadcastState.unknownAction) ||
+        (!status && !isLoading && !notifyBroadcastState.unknownAction)
+    );
+    const showCloseBtn = Boolean(isActive);
+
+    if (checkStatusBtn) {
+        checkStatusBtn.hidden = !showCheckBtn;
+        checkStatusBtn.disabled = isBusy || isLoading;
+    }
+    if (closeBtn) {
+        closeBtn.hidden = !showCloseBtn;
+        closeBtn.disabled = isBusy || isLoading || isRunning || notifyBroadcastState.unknownAction;
+        if (!isBusy) closeBtn.textContent = 'จบรอบนี้';
+    }
+    if (statusActionsEl) {
+        statusActionsEl.hidden = !(showCheckBtn || showCloseBtn);
+    }
+
+    if (sendBtn) {
+        sendBtn.disabled = !canSend;
+        if (!isBusy) {
+            sendBtn.textContent = isActive ? 'ส่งต่อ' : 'ส่ง Email แจ้งเตือน';
+        }
+    }
+
+    refreshNotifyPreviewIfOpen();
+}
+
+function loadNotifyBroadcastStatus(options) {
+    const opts = options || {};
+    if (!isNotifyProductSelected()) {
+        const countEl = document.getElementById('notifyCount');
+        if (countEl) countEl.textContent = '0';
+        const sendBtn = document.getElementById('sendNotifyBtn');
+        if (sendBtn) sendBtn.disabled = true;
+        return Promise.resolve(null);
+    }
+
+    const select = document.getElementById('notifyProductSelect');
+    const productId = select.value;
+    const selectedLabel = select.options[select.selectedIndex]?.text || '';
+    const canonicalProductName = getCanonicalRegistrationProductName(productId) || selectedLabel;
+    const reqSeq = ++notifyBroadcastState.requestSeq;
+
+    notifyBroadcastState.selectedProductId = productId;
+    notifyBroadcastState.loading = true;
+    notifyBroadcastState.status = null;
+    notifyBroadcastState.unknownAction = false;
+    if (!opts.preserveFeedback) {
+        notifyBroadcastState.notice = null;
+        notifyBroadcastState.runResult = null;
+    }
+    renderNotifyState();
+
+    return postToRegistrationBackend({ action: 'broadcastStatus', productName: canonicalProductName })
+        .then(res => {
+            if (reqSeq !== notifyBroadcastState.requestSeq || notifyBroadcastState.selectedProductId !== productId || !isNotifyProductSelected()) {
+                return null;
+            }
+            notifyBroadcastState.loading = false;
+            if (!res || res.success !== true) {
+                const errCode = res && res.error;
+                if (String(errCode || '').trim() === 'Unknown action') {
+                    notifyBroadcastState.unknownAction = true;
+                    notifyBroadcastState.notice = { text: 'ต้องอัปเดต Apps Script ก่อนส่งเมล', tone: 'error' };
+                } else {
+                    notifyBroadcastState.notice = { text: translateBroadcastError(errCode), tone: 'error' };
+                }
+                notifyBroadcastState.status = null;
+                renderNotifyState();
+                return null;
+            }
+            notifyBroadcastState.status = res.status;
+            if (opts.afterDisconnect) {
+                if (res.status && res.status.running) {
+                    notifyBroadcastState.notice = null;
+                } else {
+                    notifyBroadcastState.notice = {
+                        text: 'เช็กสถานะแล้ว ดูจำนวนล่าสุดก่อนทำต่อ',
+                        tone: 'info'
+                    };
+                }
+            } else if (!opts.preserveFeedback) {
+                notifyBroadcastState.notice = null;
+            }
+            renderNotifyState();
+            return res.status;
+        })
+        .catch(error => {
+            if (!sessionStorage.getItem('mofych_admin_key')) return null;
+            if (reqSeq !== notifyBroadcastState.requestSeq || notifyBroadcastState.selectedProductId !== productId || !isNotifyProductSelected()) {
+                return null;
+            }
+            console.error('Status check failed:', error);
+            notifyBroadcastState.loading = false;
+            notifyBroadcastState.status = null;
+            notifyBroadcastState.notice = {
+                text: 'ไม่สามารถเช็กสถานะจากเซิร์ฟเวอร์ได้ กรุณากด "เช็กสถานะ"',
+                tone: 'error'
+            };
+            renderNotifyState();
+            return null;
+        });
+}
+
+function updateNotifyCount() {
+    if (!isNotifyProductSelected()) {
+        const countEl = document.getElementById('notifyCount');
+        if (countEl) countEl.textContent = '0';
+        const sendBtn = document.getElementById('sendNotifyBtn');
+        if (sendBtn) sendBtn.disabled = true;
+        return;
+    }
+    const select = document.getElementById('notifyProductSelect');
+    if (notifyBroadcastState.inFlight) {
+        notifyBroadcastState.selectedProductId = select.value;
+        notifyBroadcastState.status = null;
+        notifyBroadcastState.runResult = null;
+        notifyBroadcastState.notice = {
+            text: 'กำลังทำคำสั่งก่อนหน้า รอสักครู่',
+            tone: 'info'
+        };
+        renderNotifyState();
+        return;
+    }
+    const switchedProduct = notifyBroadcastState.selectedProductId !== select.value;
+    loadNotifyBroadcastStatus({ preserveFeedback: !switchedProduct && Boolean(notifyBroadcastState.runResult) });
+}
+
+function checkNotifyStatus() {
+    if (notifyBroadcastState.inFlight || notifyBroadcastState.loading) return;
+    loadNotifyBroadcastStatus({ preserveFeedback: false });
+}
+
+function getMutationOriginContext() {
+    const select = document.getElementById('notifyProductSelect');
+    const productId = (select && select.value) || notifyBroadcastState.selectedProductId || '';
+    const selectedLabel = select && select.selectedIndex >= 0
+        ? (select.options[select.selectedIndex]?.text || '')
+        : '';
+    const productName = selectedLabel || getCanonicalRegistrationProductName(productId) || 'สินค้าที่เลือก';
+    return { productId, productName };
+}
+
+function handleBroadcastMutationSuccess(res, fallbackToast, origin) {
+    const isSameOpenProduct = isNotifyProductSelected() && notifyBroadcastState.selectedProductId === origin.productId;
+    const runFeedback = res.run ? buildRunResultFeedback(res.run, res.status) : null;
+    const toastMessage = runFeedback ? runFeedback.text : fallbackToast;
+    const toastType = runFeedback
+        ? (runFeedback.tone === 'success' ? 'success' : (runFeedback.tone === 'error' ? 'error' : 'info'))
+        : 'success';
+
+    if (!isSameOpenProduct) {
+        if (toastMessage) showToast(`${origin.productName}: ${toastMessage}`, toastType);
+        if (isNotifyProductSelected()) {
+            notifyBroadcastState.notice = null;
+            return loadNotifyBroadcastStatus({ preserveFeedback: false });
+        }
+        return Promise.resolve(null);
+    }
+
+    if (runFeedback) notifyBroadcastState.runResult = runFeedback;
+    notifyBroadcastState.notice = null;
+    if (res.status) {
+        notifyBroadcastState.status = res.status;
+        renderNotifyState();
+        if (toastMessage) showToast(toastMessage, toastType);
+        return Promise.resolve(res.status);
+    }
+    // หลังส่งเสร็จ status อาจเป็น null ให้แสดงผลจาก run แล้วเช็กสถานะหนึ่งครั้ง
+    notifyBroadcastState.status = null;
+    renderNotifyState();
+    if (toastMessage) showToast(toastMessage, runFeedback && runFeedback.tone === 'error' ? 'error' : 'info');
+    return loadNotifyBroadcastStatus({ preserveFeedback: true });
+}
+
+function handleBroadcastMutationFailure(res, origin) {
+    const errCode = res && res.error;
+    const isUnknownAction = String(errCode || '').trim() === 'Unknown action';
+    const msg = isUnknownAction ? 'ต้องอัปเดต Apps Script ก่อนส่งเมล' : translateBroadcastError(errCode);
+    const isSameOpenProduct = isNotifyProductSelected() && notifyBroadcastState.selectedProductId === origin.productId;
+
+    if (!isSameOpenProduct) {
+        showToast(`${origin.productName}: ${msg}`, 'error');
+        if (isNotifyProductSelected()) {
+            notifyBroadcastState.notice = null;
+            return loadNotifyBroadcastStatus({ preserveFeedback: false });
+        }
+        return Promise.resolve(null);
+    }
+
+    if (isUnknownAction) {
+        notifyBroadcastState.unknownAction = true;
+        notifyBroadcastState.status = null;
+        notifyBroadcastState.notice = { text: msg, tone: 'error' };
+        renderNotifyState();
+        showToast(msg, 'error');
+        return Promise.resolve(null);
+    }
+    notifyBroadcastState.notice = { text: msg, tone: 'error' };
+    showToast(msg, 'error');
+    return loadNotifyBroadcastStatus({ preserveFeedback: true });
+}
+
+function handleBroadcastDisconnect(error, origin) {
+    if (!sessionStorage.getItem('mofych_admin_key')) return Promise.resolve(null);
+    console.error('Broadcast request error:', error);
+    const isSameOpenProduct = isNotifyProductSelected() && notifyBroadcastState.selectedProductId === origin.productId;
+
+    if (!isSameOpenProduct) {
+        showToast(`ยังไม่รู้ผลของ "${origin.productName}" กรุณาเปิดสินค้านั้นเพื่อเช็กสถานะ`, 'error');
+        if (isNotifyProductSelected()) {
+            notifyBroadcastState.notice = null;
+            return loadNotifyBroadcastStatus({ preserveFeedback: false });
+        }
+        return Promise.resolve(null);
+    }
+
+    // ห้ามยิงคำสั่งส่งซ้ำเอง และห้ามขึ้นว่า "กรุณาลองใหม่"
+    notifyBroadcastState.runResult = null;
+    notifyBroadcastState.notice = { text: 'ยังไม่รู้ผลการส่ง กำลังเช็กสถานะ', tone: 'warning' };
+    showToast('ยังไม่รู้ผลการส่ง กำลังเช็กสถานะ', 'info');
+    renderNotifyState();
+    return loadNotifyBroadcastStatus({ afterDisconnect: true });
+}
+
+function beginBroadcastMutation(origin) {
+    notifyBroadcastState.requestSeq += 1;
+    notifyBroadcastState.inFlight = true;
+    notifyBroadcastState.inFlightProductId = origin.productId;
+    notifyBroadcastState.inFlightProductName = origin.productName;
+    notifyBroadcastState.notice = null;
+}
+
+function endBroadcastMutation() {
+    notifyBroadcastState.inFlight = false;
+    notifyBroadcastState.inFlightProductId = '';
+    notifyBroadcastState.inFlightProductName = '';
+}
+
+function submitBroadcastSend(payload, fallbackToast, origin) {
+    const btn = document.getElementById('sendNotifyBtn');
+    beginBroadcastMutation(origin);
+    notifyBroadcastState.runResult = null;
+    if (btn) btn.textContent = 'กำลังส่ง...';
+    renderNotifyState();
+
+    return postToRegistrationBackend(payload)
+        .then(res => {
+            endBroadcastMutation();
+            if (!res || res.success !== true) return handleBroadcastMutationFailure(res, origin);
+            return handleBroadcastMutationSuccess(res, fallbackToast, origin);
+        })
+        .catch(error => {
+            endBroadcastMutation();
+            return handleBroadcastDisconnect(error, origin);
+        });
 }
 
 function sendNotification() {
+    if (notifyBroadcastState.inFlight || notifyBroadcastState.loading || notifyBroadcastState.unknownAction) return;
     const select = document.getElementById('notifyProductSelect');
-    if (!select || !select.value) { showToast('กรุณาเลือกสินค้าที่จะแจ้งเตือน', 'error'); return; }
+    if (!isNotifyProductSelected() || !select || !select.value) {
+        showToast('กรุณาเลือกสินค้าที่จะแจ้งเตือน', 'error');
+        return;
+    }
+
+    const status = notifyBroadcastState.status;
+    if (!status || status.running) return;
+    if (!ensureStatusMatchesSelectedProduct()) return;
+
+    const proj = getNotifyBatchProjection(status);
+    if (proj.sendable <= 0) {
+        showToast('โควตาส่งรอบนี้เต็มแล้ว กรุณารอโควตากลับมา หลังเริ่มใช้ครบ 24 ชั่วโมง', 'error');
+        return;
+    }
+    if (proj.targetCount <= 0) {
+        showToast('ไม่มีรายชื่อที่ต้องส่งในรอบนี้', 'error');
+        return;
+    }
 
     const selectedProductId = select.value;
     const selectedProductName = select.options[select.selectedIndex].text;
-    const regs = getRegistrations().filter(r => r.productId === selectedProductId);
-    const uniqueEmails = new Set(regs.map(r => r.email));
+    const canonicalProductName = getCanonicalRegistrationProductName(selectedProductId) || selectedProductName;
+    const origin = { productId: selectedProductId, productName: selectedProductName };
 
-    if (uniqueEmails.size === 0) { showToast('ไม่มีรายชื่อที่ต้องแจ้งเตือนสำหรับสินค้านี้', 'error'); return; }
-    if (!confirm(`ต้องการส่ง Email แจ้ง "${selectedProductName}" ไปยัง ${uniqueEmails.size} คน?`)) return;
+    if (proj.isActive) {
+        const campaign = status.lastCampaign;
+        const confirmText =
+            `ยืนยันส่งต่อรอบปัจจุบัน?\n` +
+            `สินค้า: ${selectedProductName}\n` +
+            `หัวเรื่อง: ${campaign.subject}\n` +
+            `${proj.batchLine}`;
+        if (!confirm(confirmText)) return;
 
-    const btn = document.getElementById('sendNotifyBtn');
-    btn.disabled = true;
-    btn.textContent = 'กำลังส่ง...';
+        submitBroadcastSend({
+            action: 'broadcastContinue',
+            campaignId: campaign.id
+        }, 'ส่งชุดนี้เสร็จสิ้น', origin);
+        return;
+    }
 
-    // ส่งผ่าน Google Apps Script จริง — ส่ง subject + body ที่ admin แก้ไขไปด้วย
-    const emailSubject = document.getElementById('emailSubject').value.replace(/{product}/g, selectedProductName);
-    const emailBody = document.getElementById('emailBody').value;
+    const rawSubject = document.getElementById('emailSubject').value;
+    const rawBody = document.getElementById('emailBody').value;
+    const openDateVal = document.getElementById('notifyOpenDate')?.value || '';
+    const formattedDate = formatThaiOpenDate(openDateVal);
 
-    /* ⚠ ส่งชื่อมาตรฐานจาก "รหัสสินค้า" ไม่ใช่ข้อความในกล่องเลือก
-       ถ้าชื่อในแคตตาล็อกถูกแก้จนไม่ตรงกับชีต Apps Script จะเลือกแท็บผิด
-       = ประกาศของ Cookie ไปถึงคนที่ฝากแทค Cotton */
-    const payload = {
-        action: 'broadcast',
-        productName: getCanonicalRegistrationProductName(selectedProductId) || selectedProductName,
-        emailSubject: emailSubject,
-        emailBody: emailBody
-    };
+    if ((rawSubject.includes('{date}') || rawBody.includes('{date}')) && !formattedDate) {
+        showToast('กรุณาเลือกวันที่เปิดรอบก่อนส่ง', 'error');
+        document.getElementById('notifyOpenDate')?.focus();
+        return;
+    }
 
-    /* ⭐ อ่านคำตอบจริง ไม่เดาจากจำนวนในเครื่อง
-       ของเดิมขึ้น "สำเร็จ N คน" โดย N มาจากรายชื่อในเครื่อง ต่อให้ฝั่ง Apps Script
-       ส่งไปได้แค่ 3 คนแล้วชนโควตา หน้านี้ก็ยังขึ้นว่าสำเร็จทั้งหมด */
-    postToRegistrationBackend(payload)
+    const resolvedSubject = rawSubject
+        .replace(/{date}/g, () => formattedDate)
+        .replace(/{product}/g, () => canonicalProductName);
+    const resolvedBody = rawBody.replace(/{date}/g, () => formattedDate);
+
+    if (!resolvedSubject.trim() || /[\r\n\u2028\u2029]/.test(resolvedSubject) || resolvedSubject.length > 250) {
+        showToast('กรุณากรอกหัวเรื่อง Email ให้ถูกต้อง (ห้ามว่าง ห้ามขึ้นบรรทัดใหม่ และไม่เกิน 250 ตัวอักษร)', 'error');
+        return;
+    }
+    if (!resolvedBody.trim() || resolvedBody.length > 10000) {
+        showToast('กรุณากรอกเนื้อหา Email ให้ถูกต้อง (ห้ามว่าง และไม่เกิน 10,000 ตัวอักษร)', 'error');
+        return;
+    }
+
+    const prevRoundNote = status.lastCampaign
+        ? '\nหมายเหตุ: การเริ่มเมลใหม่จะส่งให้ทุกคนตั้งแต่ต้น รวมคนที่ได้รับฉบับก่อนด้วย'
+        : '';
+    const confirmText =
+        `ยืนยันส่ง Email แจ้งเตือน?\n` +
+        `สินค้า: ${selectedProductName}\n` +
+        `หัวเรื่อง: ${resolvedSubject}\n` +
+        `${proj.batchLine}${prevRoundNote}`;
+    if (!confirm(confirmText)) return;
+
+    submitBroadcastSend({
+        action: 'broadcastStart',
+        productName: canonicalProductName,
+        emailSubject: resolvedSubject,
+        emailBody: resolvedBody,
+        lastCampaignId: status.lastCampaign ? status.lastCampaign.id : ''
+    }, 'ส่งชุดแรกเสร็จสิ้น', origin);
+}
+
+function resolveNotifyRecipient(campaignId, recipientKey, decision, item) {
+    if (notifyBroadcastState.inFlight || notifyBroadcastState.loading || notifyBroadcastState.unknownAction) return;
+    const status = notifyBroadcastState.status;
+    if (!status || status.running) return;
+    if (!ensureStatusMatchesSelectedProduct()) return;
+
+    if (decision === 'retry') {
+        const label = (item && (item.name || item.email)) || 'รายชื่อนี้';
+        if (!confirm(`ยืนยันให้ "${label}" กลับเข้าคิวส่งใหม่?\nหากส่งออกไปแล้วก่อนหน้านี้ คนนี้อาจได้รับเมลซ้ำ\n(ระบบจะยังไม่ส่งทันที จะส่งเมื่อกด "ส่งต่อ")`)) {
+            return;
+        }
+    }
+
+    const origin = getMutationOriginContext();
+    beginBroadcastMutation(origin);
+    renderNotifyState();
+
+    postToRegistrationBackend({
+        action: 'broadcastResolve',
+        campaignId: campaignId,
+        recipientKey: recipientKey,
+        decision: decision
+    })
         .then(res => {
-            btn.disabled = false;
-            btn.textContent = 'ส่ง Email แจ้งเตือน';
-            if (!res || res.success !== true) throw new Error((res && res.error) || 'ส่งไม่สำเร็จ');
-
-            const sent = typeof res.count === 'number' ? res.count : uniqueEmails.size;
-            const total = typeof res.total === 'number' ? res.total : sent;
-            const failed = Array.isArray(res.failed) ? res.failed : [];
-
-            if (failed.length) {
-                console.warn('ส่งไม่ผ่าน:', failed);
-                showToast(`ส่งได้ ${sent} จาก ${total} คน · ไม่ผ่าน ${failed.length} คน (ดูรายชื่อใน console)`, 'error');
-            } else {
-                showToast(`ส่ง Email แจ้ง "${selectedProductName}" สำเร็จ ${sent} คน ✦`, 'success');
-            }
-            if (typeof res.quotaLeft === 'number' && res.quotaLeft < 20) {
-                showToast(`เหลือโควตาส่งอีเมลวันนี้อีก ${res.quotaLeft} ฉบับ`, 'info');
-            }
+            endBroadcastMutation();
+            if (!res || res.success !== true) return handleBroadcastMutationFailure(res, origin);
+            const msg = decision === 'retry'
+                ? 'บันทึกให้ส่งใหม่แล้ว (ยังไม่ได้ส่งทันที จะส่งเมื่อกด "ส่งต่อ")'
+                : 'บันทึกว่าไม่ต้องส่งซ้ำแล้ว';
+            return handleBroadcastMutationSuccess(res, msg, origin);
         })
         .catch(error => {
-            console.error('Error:', error);
-            btn.disabled = false;
-            btn.textContent = 'ส่ง Email แจ้งเตือน';
-            showToast('เกิดข้อผิดพลาดในการส่ง กรุณาลองใหม่', 'error');
+            endBroadcastMutation();
+            return handleBroadcastDisconnect(error, origin);
+        });
+}
+
+function closeNotifyCampaign() {
+    if (notifyBroadcastState.inFlight || notifyBroadcastState.loading || notifyBroadcastState.unknownAction) return;
+    const status = notifyBroadcastState.status;
+    if (!status || status.running || !status.lastCampaign || status.lastCampaign.state !== 'active') return;
+    if (!ensureStatusMatchesSelectedProduct()) return;
+
+    if (!confirm('ต้องการจบรอบนี้ใช่ไหม?\nคนที่เหลือจะไม่ได้รับเมลฉบับนี้ และถ้าเริ่มส่งเมลใหม่จะส่งทุกคนตั้งแต่ต้น รวมคนที่ได้รับฉบับนี้แล้ว')) {
+        return;
+    }
+
+    const origin = getMutationOriginContext();
+    const closeBtn = document.getElementById('closeCampaignBtn');
+    beginBroadcastMutation(origin);
+    if (closeBtn) closeBtn.textContent = 'กำลังจบรอบ...';
+    renderNotifyState();
+
+    postToRegistrationBackend({
+        action: 'broadcastClose',
+        campaignId: status.lastCampaign.id
+    })
+        .then(res => {
+            endBroadcastMutation();
+            if (!res || res.success !== true) return handleBroadcastMutationFailure(res, origin);
+            notifyBroadcastState.runResult = null;
+            return handleBroadcastMutationSuccess(res, 'จบรอบส่งเมลนี้แล้ว', origin);
+        })
+        .catch(error => {
+            endBroadcastMutation();
+            return handleBroadcastDisconnect(error, origin);
         });
 }
 

@@ -27,7 +27,7 @@
         href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=23">
-    <link rel="stylesheet" href="admin-style.css?v=2">
+    <link rel="stylesheet" href="admin-style.css?v=3">
     <link rel="stylesheet" href="colors-style.css?v=4">
     <link rel="stylesheet" href="admin-pricing.css?v=2">
 </head>
@@ -410,13 +410,35 @@
                             <div class="notify-stats" style="margin-top:8px;">จะส่งถึง: <strong
                                     id="notifyCount">0</strong>
                                 คน</div>
+                            <div id="notifyQuotaInfo" class="notify-meta-line" hidden></div>
+                            <div id="notifyBatchInfo" class="notify-meta-line" hidden></div>
+                            <div id="notifyLastCampaignSummary" class="notify-campaign-summary" hidden></div>
+                            <div id="notifyActivePanel" class="notify-active-panel" hidden>
+                                <div id="notifyActiveStats" class="notify-active-stats"></div>
+                                <div id="notifyNeedsCheckBox" class="notify-needs-check" hidden>
+                                    <div class="notify-needs-check-title">เช็กในเมลที่ส่งแล้วของบัญชีร้านก่อนเลือก</div>
+                                    <div id="notifyNeedsCheckList" class="notify-needs-check-list"></div>
+                                </div>
+                            </div>
+                            <div id="notifyStatusNotice" class="notify-alert" hidden></div>
+                            <div id="notifyRunResult" class="notify-run-result" hidden></div>
+                            <div id="notifyStatusActions" class="notify-status-actions" hidden>
+                                <button type="button" class="btn btn-outline btn-sm" id="notifyCheckStatusBtn" onclick="checkNotifyStatus()" hidden>เช็กสถานะ</button>
+                                <button type="button" class="btn btn-danger btn-sm" id="closeCampaignBtn" onclick="closeNotifyCampaign()" hidden>จบรอบนี้</button>
+                            </div>
                         </div>
 
                         <!-- Template Selector -->
                         <div class="template-tabs">
-                            <button class="template-tab active" onclick="selectTemplate(0)">แบบที่ 1:
+                            <button type="button" class="template-tab active" onclick="selectTemplate(0)">แบบที่ 1:
                                 นับถอยหลัง</button>
-                            <button class="template-tab" onclick="selectTemplate(1)">แบบที่ 2: เปิดรับวันนี้</button>
+                            <button type="button" class="template-tab" onclick="selectTemplate(1)">แบบที่ 2: เปิดรับวันนี้</button>
+                        </div>
+
+                        <!-- Open Date -->
+                        <div class="form-group">
+                            <label class="form-label" for="notifyOpenDate">วันที่เปิดรอบ</label>
+                            <input type="date" id="notifyOpenDate" class="form-input">
                         </div>
 
                         <!-- Editable Email Template -->
@@ -429,15 +451,15 @@
                             <label class="form-label">เนื้อหา Email</label>
                             <textarea id="emailBody" class="form-input" rows="8"
                                 style="resize:vertical;font-size:0.88rem;line-height:1.7;"></textarea>
-                            <span class="form-hint">ตัวแปร: {name} = ชื่อลูกค้า, {product} = ชื่อสินค้าที่เลือก</span>
+                            <span class="form-hint">ตัวแปร: {name} = ชื่อลูกค้า, {product} = ชื่อสินค้าที่เลือก, {date} = วันที่เปิดรอบ</span>
                         </div>
 
                         <div class="notify-preview-wrap">
-                            <button class="btn btn-outline btn-sm" onclick="togglePreview()">ดูตัวอย่าง</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="notifyPreviewBtn" onclick="togglePreview()">ดูตัวอย่าง</button>
                             <div class="notify-preview" id="emailPreview" style="display:none;"></div>
                         </div>
 
-                        <button class="btn btn-primary btn-lg" onclick="sendNotification()" id="sendNotifyBtn"
+                        <button type="button" class="btn btn-primary btn-lg" onclick="sendNotification()" id="sendNotifyBtn"
                             style="width:100%;">
                             ส่ง Email แจ้งเตือน
                         </button>
@@ -614,7 +636,7 @@
     <script src="script.js?v=40"></script>
     <script src="queue-script.js"></script>
     <script src="pricing-data.js?v=10"></script>
-    <script src="admin-script.js?v=4"></script>
+    <script src="admin-script.js?v=5"></script>
     <script src="colors-data.js"></script>
     <script src="fabric-data.js?v=1"></script>
     <script src="colors-script.js?v=5"></script>

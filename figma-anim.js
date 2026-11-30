@@ -20,6 +20,54 @@
 
     var DEG = 180 / Math.PI;
 
+    /* คลังรูปกลาง — สำรับซ้าย (ส่วนที่ 10) กับการ์ดขวา 2 ใบ ใช้คิวเดียวกัน
+       ทุกการ์ดหยิบจาก 2 รูปแรกในคิว รูปที่อยู่บนการ์ดไม่อยู่ในคิว รูปที่เก็บไปต่อท้ายคิว
+       เลยไม่มีรูปซ้ำกันบนจอ และการ์ดใบเดิมจะไม่ได้รูปเดิมซ้ำถ้ามีรูปอื่นที่ใบนั้นไม่ได้ใช้นานกว่า
+       เพิ่ม/ลดรูป = แก้รายการ QUEUE รายการเดียว (รูปตั้งต้นของแต่ละการ์ดอยู่ใน START) */
+    var photos = (function () {
+        var DIR = 'images/cards/loop/loop-';
+        var START = { pcCard1: '01', pcCard2: '08', pcCard3: '05', pcCardC: '04', pcCardD: '11' };
+        var QUEUE = ['07', '03', '10', '06', '02', '09'];
+        /* ดูกี่รูปแรกในคิวตอนหยิบ — 2 = เลือกรูปที่การ์ดใบนั้นใช้ล่าสุดนานกว่า
+           (ถ้าหยิบหัวคิวอย่างเดียว จังหวะสลับจะลงล็อกจนการ์ดใบเดิมได้รูปเดิมวนซ้ำ) */
+        var LOOK = 2;
+
+        function url(n) { return DIR + n + '.webp'; }
+
+        var queue = QUEUE.map(url);
+
+        /* ตัวนับที่เพิ่มทุกครั้งที่หยิบ (ไม่ใช้เวลาเครื่อง) · used[การ์ด][รูป] = ครั้งล่าสุดที่ใบนั้นใช้รูปนี้
+           รูปที่ใบนั้นยังไม่เคยใช้ = ไม่มีค่า ถือว่าเก่าที่สุด · รูปตั้งต้นนับเป็นเคยใช้แล้ว */
+        var tick = 0;
+        var used = {};
+        Object.keys(START).forEach(function (id) {
+            used[id] = {};
+            used[id][url(START[id])] = ++tick;
+        });
+
+        /* โหลดไว้ล่วงหน้าครั้งเดียวต่อรูป (รวมรูปตั้งต้น) ไม่งั้นตอนสลับจะเห็นการ์ดว่างแวบนึง */
+        QUEUE.concat(Object.keys(START).map(function (id) { return START[id]; })).forEach(function (n) {
+            new Image().src = url(n);
+        });
+
+        return {
+            card: function (id) { return url(START[id]); },
+            /* หยิบรูปให้การ์ด id จาก LOOK รูปแรกในคิว เอาออกจากคิวทันที · คิวว่างได้ undefined */
+            take: function (id) {
+                var seen = used[id] || (used[id] = {});
+                var best = 0;
+                for (var i = 1; i < Math.min(LOOK, queue.length); i++) {
+                    if ((seen[queue[i]] || 0) < (seen[queue[best]] || 0)) best = i;
+                }
+                var src = queue.splice(best, 1)[0];
+                if (src) seen[src] = ++tick;
+                return src;
+            },
+            /* คืนรูปไปต่อท้ายคิว */
+            give: function (src) { if (src) queue.push(src); }
+        };
+    }());
+
     /* ============================================================
        ส่วนที่ 1 — เชือก
 
@@ -466,22 +514,15 @@
         ];
         if (cards.some(function (c) { return !c; })) return;
 
-        /* รูปที่หมุนเวียน — ไฟล์ที่ figma-webimg.py ย่อไว้แล้ว
-           เพิ่ม/ลดได้ตามใจ ยิ่งเยอะยิ่งไม่ซ้ำ */
-        var PHOTOS = [
-            'images/figma/main-web/web/e16c04262b23.webp',
-            'images/figma/main-web/web/86e7a1779d30.webp',
-            'images/figma/main-web/web/a78dbcb21fdd.webp',
-            'images/figma/main-web/web/c508a2308f73.webp',
-            'images/figma/main-web/web/e74e939d386a.webp'
-        ];
+        /* รูปมาจากคลังกลาง (photos ด้านบน) ใช้คิวเดียวกับการ์ดขวา
+           ใบนี้ถืออยู่ใบละรูป ตอนเปลี่ยนจะหยิบรูปใหม่ก่อนแล้วค่อยคืนรูปเดิมต่อท้ายคิว */
+        var held = [];         /* รูปที่ใบ i ถืออยู่ (ว่างถ้าใบนั้นไม่มี image) */
         /* ค้างโชว์ใบบนสุดนานขึ้น (เจ้าของงานสั่ง 2026-08-20) จาก 3.8 เป็น 7 วิ
            เวลาที่ "ค้างนิ่ง" จริง = EVERY ลบเวลาที่ใช้สับ (TUCK 860ms) = ~6.1 วิ */
         var EVERY = 7000;      /* สับทุกกี่ ms */
         var MOVE = 620;        /* ต้องเท่ากับ --deck-move ใน CSS (ขาขึ้น) */
         var TUCK = 860;        /* ต้องเท่ากับ --deck-tuck ใน CSS (ขาลง) */
 
-        var next = 0;          /* รูปถัดไปในคิว */
         var slot = [1, 2, 3];  /* ใบที่ i อยู่ช่องไหน */
 
         function photo(card) { return card.querySelector('.card-photo'); }
@@ -490,14 +531,12 @@
             cards.forEach(function (c, i) { c.dataset.slot = slot[i]; });
         }
 
-        /* โหลดรูปไว้ล่วงหน้า ไม่งั้นตอนสลับจะเห็นการ์ดว่างแวบนึง */
-        PHOTOS.forEach(function (src) { new Image().src = src; });
-
         cards.forEach(function (c, i) {
             var im = photo(c);
-            if (im) im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', PHOTOS[i % PHOTOS.length]);
+            if (!im) return;
+            held[i] = photos.card(c.id);
+            im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', held[i]);
         });
-        next = cards.length % PHOTOS.length;
         paint();
 
         function step() {
@@ -557,9 +596,11 @@
 
                 /* ใบที่เพิ่งลงไปช่อง 3 โดนบังแล้ว เปลี่ยนรูปตรงนี้ */
                 var im = photo(cards[top]);
-                if (im) {
-                    im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', PHOTOS[next]);
-                    next = (next + 1) % PHOTOS.length;
+                var src = im && photos.take(cards[top].id);   /* หยิบรูปใหม่ก่อน ไม่งั้นได้รูปเดิมกลับมาทันที */
+                if (src) {
+                    im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', src);
+                    photos.give(held[top]);
+                    held[top] = src;
                 }
             }, TUCK);
         }
@@ -996,20 +1037,14 @@
        ============================================================ */
     (function cardPhotos() {
 
-        /* ตั้งค่าลดการเคลื่อนไหว = ไม่ต้องวนรูป ค้างรูปที่ Figma วางไว้ */
+        /* ตั้งค่าลดการเคลื่อนไหว = ไม่ต้องวนรูป ค้างรูปตั้งต้นในไฟล์การ์ด */
         if (REDUCE) return;
 
         var XLINK = 'http://www.w3.org/1999/xlink';
 
-        /* คลังรูปชุดเดียวกับสำรับซ้าย (ส่วนที่ 10) — ไฟล์ที่ figma-webimg.py ย่อไว้แล้ว
-           เริ่มที่รูปอื่นก่อน เพราะทั้งสองใบตั้งต้นด้วย e16c... ที่ Figma ฝังมา */
-        var PHOTOS = [
-            'images/figma/main-web/web/a78dbcb21fdd.webp',
-            'images/figma/main-web/web/c508a2308f73.webp',
-            'images/figma/main-web/web/86e7a1779d30.webp',
-            'images/figma/main-web/web/e74e939d386a.webp',
-            'images/figma/main-web/web/e16c04262b23.webp'
-        ];
+        /* ใช้คลังรูปกลาง (photos ด้านบน) คิวเดียวกับสำรับซ้าย ทุกการ์ดหยิบจาก 2 รูปแรกในคิว
+           รูปที่อยู่บนการ์ดไม่อยู่ในคิว รูปที่เก็บไปต่อท้ายคิว
+           รูปตั้งต้น: C = loop-04, D = loop-11 (ไม่อยู่ในคิวตั้งแต่แรก) */
 
         var FADE = 900;       /* ต้องเท่ากับ --ph-time ใน CSS */
         var EVERY = 3900;     /* เว้นกี่ ms ค่อยสลับใบถัดไป = ใบเดิมเปลี่ยนทุก ~7.8 วิ */
@@ -1020,20 +1055,18 @@
             if (!el) return;
             var a = el.querySelector('.card-photo--a');
             var b = el.querySelector('.card-photo--b');
-            if (a && b) cards.push({ el: el, a: a, b: b });
+            if (a && b) cards.push({ el: el, a: a, b: b, cur: photos.card(id) });
         });
         if (!cards.length) return;
 
-        /* โหลดไว้ล่วงหน้า ไม่งั้นรูปแรกของแต่ละใบจะจางเข้ามาแบบยังโหลดไม่เสร็จ */
-        PHOTOS.forEach(function (src) { new Image().src = src; });
-
         function put(im, src) { im.setAttributeNS(XLINK, 'href', src); }
 
-        var next = 0, turn = 0;
+        var turn = 0;
 
         function swap(c) {
-            var src = PHOTOS[next];
-            next = (next + 1) % PHOTOS.length;
+            /* คิวว่าง = คงรูปเดิม ไม่เริ่มจาง */
+            var src = photos.take(c.el.id);
+            if (!src) return;
 
             put(c.b, src);
             c.el.classList.add('is-swap');
@@ -1048,6 +1081,9 @@
                     c.el.classList.remove('is-swap');
                     void c.el.offsetWidth;   /* บังคับให้คิดค่าใหม่ทันที ก่อนคืน transition */
                     c.el.classList.remove('is-cut');
+                    /* จางเสร็จแล้ว ไม่มีใครเห็นรูปเดิม ค่อยคืนต่อท้ายคิว */
+                    photos.give(c.cur);
+                    c.cur = src;
                 }, 80);
             }, FADE);
         }

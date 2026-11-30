@@ -402,7 +402,7 @@ function adminDeleteReg(id) {
         .then(res => {
             if (!res || res.success !== true) throw new Error((res && res.error) || 'ลบไม่สำเร็จ');
             return fetchRegistrations().then(() => {
-                showToast('ลบรายการสำเร็จ (พร้อมส่งอีเมลแจ้งยกเลิก)', 'info');
+                showToast('ลบรายการสำเร็จ', 'info');
             });
         })
         .catch(err => {
@@ -605,7 +605,7 @@ function getNotifyBatchProjection(status) {
         targetCount,
         batchCount,
         remainAfter,
-        quotaLine: `โควตาเหลือ ${quotaLeft} คน (กันไว้ ${reserve} คนสำหรับเมลฝากแทคและยกเลิก)`,
+        quotaLine: `โควตาเหลือ ${quotaLeft} คน (กันไว้ ${reserve} คนสำหรับเมลลิงก์ยืนยันการยกเลิก)`,
         batchLine: `รอบนี้ส่งได้ ${sendPart} · จะเหลืออีก ${remainPart}`
     };
 }

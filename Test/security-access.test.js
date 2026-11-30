@@ -222,6 +222,10 @@ function run(mutate = false) {
   const check = fn => { fn(); assertions++; };
   const fixed = load('google-apps-script-fixed.js', registrationSeed, mutate);
   check(() => assert.deepEqual(fixed.globals.filter(name => !name.endsWith('_')), ['confirmCancelToken', 'doGet', 'doPost']));
+  check(() => assert.equal(fixed.globals.includes('sendConfirmEmail_'), false));
+  check(() => assert.equal(fixed.globals.includes('sendCancelEmail_'), false));
+  check(() => assert.equal(fixed.sandbox.sendConfirmEmail_, undefined));
+  check(() => assert.equal(fixed.sandbox.sendCancelEmail_, undefined));
   const fixedActions = [
     { action: 'verifyAdmin' }, { action: 'getRegistrations' },
     { action: 'broadcast', productName: PRODUCTS[0], emailSubject: 'Test', emailBody: 'Test' }
@@ -269,12 +273,12 @@ function run(mutate = false) {
   const saved = post(fixed, newReg);
   check(() => assert.deepEqual(saved.saved, PRODUCTS));
   check(() => assert.deepEqual(saved.duplicates, []));
-  check(() => assert.equal(fixed.state.mail.length, beforeMail + 1));
+  check(() => assert.equal(fixed.state.mail.length, beforeMail));
   const duplicate = post(fixed, { ...newReg, email: 'new@example.test' });
   check(() => assert.deepEqual(duplicate.saved, []));
   check(() => assert.deepEqual(duplicate.duplicates, PRODUCTS));
   check(() => assert.equal(fixed.sheets.get('ฝากแทค').rows.length, beforeRows + 1));
-  check(() => assert.equal(fixed.state.mail.length, beforeMail + 1));
+  check(() => assert.equal(fixed.state.mail.length, beforeMail));
 
   const attackName = '<img src=x onerror=1>';
   const cancelSeed = {
@@ -326,9 +330,7 @@ function run(mutate = false) {
   check(() => assert.equal(cancelApp.sheets.get('ฝากแทค').rows.length, cancelRowsBefore - 2));
   check(() => assert.equal(cancelApp.state.lockWaits[0], 10000));
   check(() => assert.equal(cancelApp.state.lockReleases, 1));
-  check(() => assert.equal(cancelApp.state.mail.length, 2));
-  check(() => assert.equal(cancelApp.state.mail[1].htmlBody.includes(attackName), false));
-  check(() => assert.equal(cancelApp.state.mail[1].htmlBody.includes('&lt;img src=x onerror=1&gt;'), true));
+  check(() => assert.equal(cancelApp.state.mail.length, 1));
   check(() => assert.deepEqual(callConfirm(cancelApp, token), { success: false, expired: true }));
   check(() => assert.equal(cancelApp.sheets.get('ฝากแทค').rows.length, cancelRowsBefore - 2));
   check(() => assert.deepEqual(callConfirm(cancelApp, 'wrong-token'), { success: false, expired: true }));
@@ -353,8 +355,7 @@ function run(mutate = false) {
   check(() => assert.equal(adminDeleteApp.sheets.get('ฝากแทค').rows.length, adminRowsBefore - 2));
   check(() => assert.equal(adminDeleteApp.state.lockWaits[0], 10000));
   check(() => assert.equal(adminDeleteApp.state.lockReleases, 1));
-  check(() => assert.equal(adminDeleteApp.state.mail.length, 1));
-  check(() => assert.equal(adminDeleteApp.state.mail[0].subject.includes('ยืนยันการยกเลิกฝากแทค'), false));
+  check(() => assert.equal(adminDeleteApp.state.mail.length, 0));
 
   const payloadAdminApp = load('google-apps-script-fixed.js', cancelSeed, mutate);
   payloadAdminApp.state.key = KEY;
@@ -401,12 +402,49 @@ function run(mutate = false) {
   check(() => assert.equal(missingUrlApp.state.mail.length, 0));
 
   const htmlApp = load('google-apps-script-fixed.js', {}, mutate);
-  post(htmlApp, { action: 'register', name: attackName, email: 'attack@example.test', productNames: [PRODUCTS[0]] });
-  check(() => assert.equal(htmlApp.state.mail[0].htmlBody.includes(attackName), false));
-  check(() => assert.equal(htmlApp.state.mail[0].htmlBody.includes('&lt;img src=x onerror=1&gt;'), true));
   htmlApp.sandbox.sendBroadcastEmail_('attack@example.test', attackName, attackName, 'Test', '<p>{name} {product}</p>');
-  check(() => assert.equal(htmlApp.state.mail[1].htmlBody.includes(attackName), false));
-  check(() => assert.equal(htmlApp.state.mail[1].htmlBody.includes('<p>&lt;img src=x onerror=1&gt; &lt;img src=x onerror=1&gt;</p>'), true));
+  check(() => assert.equal(htmlApp.state.mail.length, 1));
+  check(() => assert.equal(htmlApp.state.mail[0].htmlBody.includes(attackName), false));
+  check(() => assert.equal(htmlApp.state.mail[0].htmlBody.includes('<p>&lt;img src=x onerror=1&gt; &lt;img src=x onerror=1&gt;</p>'), true));
+
+  for (const noMailMode of ['mailFailure', 'zeroQuota']) {
+    const noMailSeed = {
+      'ฝากแทค': [
+        ['ชื่อ', 'Email', 'สินค้า', 'วันที่'],
+        ['Alice Example', 'alice.one@example.test', PRODUCTS[0], '2026-09-01'],
+        ['Bob Example', 'bob.two@example.test', PRODUCTS[0], '2026-09-02']
+      ]
+    };
+    const noMailApp = load('google-apps-script-fixed.js', noMailSeed, mutate);
+    noMailApp.state.key = KEY;
+    const reqCancelRes = post(noMailApp, { action: 'deleteReg', email: 'alice.one@example.test', productName: PRODUCTS[0] });
+    check(() => assert.deepEqual(reqCancelRes, { success: true, pending: true }));
+    check(() => assert.equal(noMailApp.state.mail.length, 1));
+    const existingToken = /action=confirmCancel&amp;token=([a-f0-9]+)/.exec(noMailApp.state.mail[0].htmlBody)[1];
+
+    const mailCallsBefore = noMailApp.state.mailSendLockStates.length;
+    const mailLenBefore = noMailApp.state.mail.length;
+    if (noMailMode === 'mailFailure') noMailApp.state.mailFailure = true;
+    else noMailApp.state.quota = 0;
+
+    const regRes = post(noMailApp, { action: 'register', name: 'Cara Example', email: 'cara@example.test', productNames: [PRODUCTS[0]] });
+    check(() => assert.deepEqual(regRes.saved, [PRODUCTS[0]]));
+    check(() => assert.equal(noMailApp.sheets.get('ฝากแทค').rows.length, 4));
+    check(() => assert.equal(noMailApp.state.mailSendLockStates.length, mailCallsBefore));
+    check(() => assert.equal(noMailApp.state.mail.length, mailLenBefore));
+
+    const confirmRes = callConfirm(noMailApp, existingToken);
+    check(() => assert.deepEqual(confirmRes, { success: true, removed: 1 }));
+    check(() => assert.equal(noMailApp.sheets.get('ฝากแทค').rows.length, 3));
+    check(() => assert.equal(noMailApp.state.mailSendLockStates.length, mailCallsBefore));
+    check(() => assert.equal(noMailApp.state.mail.length, mailLenBefore));
+
+    const admDelRes = post(noMailApp, { action: 'deleteReg', adminKey: KEY, email: 'bob.two@example.test', productName: PRODUCTS[0] });
+    check(() => assert.deepEqual(admDelRes, { success: true, message: 'ลบสำเร็จ', removed: 1 }));
+    check(() => assert.equal(noMailApp.sheets.get('ฝากแทค').rows.length, 2));
+    check(() => assert.equal(noMailApp.state.mailSendLockStates.length, mailCallsBefore));
+    check(() => assert.equal(noMailApp.state.mail.length, mailLenBefore));
+  }
 
   const queue = load('google-apps-script-queue.js', queueSeed, mutate);
   const queueActions = [

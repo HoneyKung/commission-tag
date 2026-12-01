@@ -469,7 +469,7 @@ body.est {
     display: none;
 }
 
-/* ---------- ตัวเลือกแบบมีรูป ---------- */
+/* ---------- ตัวเลือกแบบมีคำอธิบาย ---------- */
 .pick-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -523,14 +523,6 @@ body.est {
 .pick input:focus-visible + label {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
-}
-
-.pick img {
-    width: 100%;
-    aspect-ratio: 240 / 190;
-    object-fit: contain;
-    background: linear-gradient(160deg, #ffffff, rgba(153, 157, 255, .14));
-    border: 1px solid var(--rule-soft);
 }
 
 .pick strong {
@@ -1367,16 +1359,5 @@ body.est {
     .pick-grid,
     .pick-grid--lg {
         grid-template-columns: 1fr;
-    }
-
-    .pick label {
-        display: grid;
-        grid-template-columns: 104px 1fr;
-        align-items: center;
-        column-gap: 11px;
-    }
-
-    .pick img {
-        grid-row: span 2;
     }
 }

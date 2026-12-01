@@ -21,31 +21,31 @@
         // ราคาหน้าม้ารวมงาน 2.5D แล้ว จึงไม่มี bangAttach
         frontHair: [
             {
-                id: 'bald', tier: 0, title: 'ผมเสยหลัง/สกินเฮด', image: 'images/pricing/hair-bald.svg',
+                id: 'bald', tier: 0, title: 'ผมเสยหลัง/สกินเฮด',
                 description: 'ไม่บวกเพิ่ม · ทรงที่เปิดช่วงหน้าผาก',
                 cardDescription: 'เปิดหน้าผาก ไม่มีชิ้นหน้าม้า',
                 publicDescription: 'เปิดใบหน้าได้ชัด เหมาะกับทรงเสยหรือดีไซน์ที่เน้นรายละเอียดบนใบหน้า'
             },
             {
-                id: 'full', tier: 1, title: 'หน้าม้าเต็มแบบเรียบ', image: 'images/pricing/hair-bangs.svg',
+                id: 'full', tier: 1, title: 'หน้าม้าเต็มแบบเรียบ',
                 description: '+200 บาท · ขอบหน้าม้าเรียบหรือมีโค้งเดียว ดูสะอาดตา',
                 cardDescription: 'เย็บชิ้นหน้าม้าแต่เส้นน้อย',
                 publicDescription: 'ให้กรอบหน้าดูนุ่มและเรียบสะอาด เข้ากับตัวละครได้หลายสไตล์'
             },
             {
-                id: 'pointed', tier: 2, title: 'หน้าม้าช่อหญ้า', image: 'images/pricing/hair-detail.svg',
+                id: 'pointed', tier: 2, title: 'หน้าม้าช่อหญ้า',
                 description: '+300 บาท · ปลายผมเป็นช่อ โดยร่องระหว่างช่อไม่ลึกถึงโคนผม',
                 cardDescription: 'เย็บชิ้นหน้าม้าแต่เส้นมาก',
                 publicDescription: 'ปลายผมเป็นช่อช่วยเพิ่มจังหวะและบุคลิก โดยยังคงทรงหน้าม้าที่กระชับ'
             },
             {
-                id: 'parted', tier: 3, title: 'หน้าม้าแสก/โคนผมลึก', image: 'images/pricing/hair-parted.svg',
+                id: 'parted', tier: 3, title: 'หน้าม้าแสก/โคนผมลึก',
                 description: '+400 บาท · มีแนวแสกหรือร่องแบ่งช่อยาวเกือบถึงโคนผม เห็นทิศทางของเส้นผมชัดเจน',
                 cardDescription: 'เย็บชิ้นหน้าม้าแยกหรือแสกสูง',
                 publicDescription: 'แนวแสกและช่อลึกช่วยกำหนดกรอบหน้า และถ่ายทอดทิศทางของเส้นผมได้ชัดขึ้น'
             },
             {
-                id: 'curled', tier: 4, title: 'หน้าม้าหยักศก/ม้วน', image: 'images/pricing/hair-special.svg',
+                id: 'curled', tier: 4, title: 'หน้าม้าหยักศก/ม้วน',
                 description: 'เริ่ม +500 บาท · มีเส้นโค้ง ม้วน หรือลอนที่เป็นส่วนสำคัญของทรงผม',
                 cardDescription: 'เย็บแบบเส้นโค้งหรือลอน',
                 publicDescription: 'เส้นโค้งและลอนช่วยเพิ่มมิติและเอกลักษณ์ให้ทรงผม โดยอ้างอิงรูปทรงจากดีไซน์ตัวละคร'
@@ -57,25 +57,25 @@
         },
         hairDetails: [
             {
-                id: 'side-locks', tier: 2, bundleEligible: true, title: 'ปอยผมข้างหู', image: 'images/pricing/hair-side-locks.svg',
+                id: 'side-locks', tier: 2, bundleEligible: true, title: 'ปอยผมข้างหู',
                 description: 'เติมกรอบหน้าด้านข้าง ช่วยให้ทรงผมดูต่อเนื่องและมีมิติมากขึ้น',
                 cardDescription: 'ชิ้นผมข้างใบหน้าหรือหลังใบหู',
                 publicDescription: 'เติมกรอบหน้าด้านข้าง ช่วยให้ทรงผมดูต่อเนื่องและมีมิติมากขึ้น'
             },
             {
-                id: 'crown-layer', tier: 2, bundleEligible: true, title: 'ชั้นผมบนหัว', image: 'images/pricing/hair-crown.svg',
+                id: 'crown-layer', tier: 2, bundleEligible: true, title: 'ชั้นผมบนหัว',
                 description: 'เพิ่มระดับของเส้นผมเหนือหน้าม้า ช่วยให้ทรงดูมีน้ำหนักและความลึก',
                 cardDescription: 'เพิ่มมิติของผมเย็บเพิ่มอีกชิ้น',
                 publicDescription: 'เพิ่มระดับของเส้นผมเหนือหน้าม้า ช่วยให้ทรงดูมีน้ำหนักและความลึก'
             },
             {
-                id: 'hair-frame', tier: 3, bundleEligible: true, title: 'กรอบผมล้อมใบหน้า', image: 'images/pricing/hair-frame.svg',
+                id: 'hair-frame', tier: 3, bundleEligible: true, title: 'กรอบผมล้อมใบหน้า',
                 description: 'โอบกรอบใบหน้าและเชื่อมทรงผมด้านหน้า–ด้านข้างให้ดูสมบูรณ์ขึ้น',
                 cardDescription: 'ชิ้นผมตามไลน์ผมรอบหัวตลค.',
                 publicDescription: 'โอบกรอบใบหน้าและเชื่อมทรงผมด้านหน้า–ด้านข้างให้ดูสมบูรณ์ขึ้น'
             },
             {
-                id: 'special-structure', tier: 0, customPrice: true, title: 'เปีย/มวย/ลอน/มัด', image: 'images/pricing/hair-special.svg',
+                id: 'special-structure', tier: 0, customPrice: true, title: 'เปีย/มวย/ลอน/มัด',
                 description: 'ประเมินราคา · รูปทรงผมเฉพาะจะประเมินตามภาพอ้างอิงของแต่ละแบบ',
                 cardDescription: 'ชิ้นผมขึ้นรูปทรงพิเศษ',
                 publicDescription: 'รูปทรงผมเฉพาะจะประเมินตามภาพอ้างอิง เพื่อให้ใกล้เคียงดีไซน์ของตัวละคร'

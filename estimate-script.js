@@ -42,7 +42,6 @@
                 <input type="${inputType}" name="${groupName}" id="${groupName}-${esc(item.id)}"
                     value="${esc(item.id)}" ${inputType === 'radio' && index === 0 ? 'checked' : ''}>
                 <label for="${groupName}-${esc(item.id)}">
-                    <img src="${esc(item.image)}" alt="">
                     <strong>${esc(item.title)}</strong>
                     <small>${esc(item.description || item.publicDescription || '')}</small>
                 </label>${priceFieldMarkup(item, groupName)}

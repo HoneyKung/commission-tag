@@ -151,7 +151,7 @@
                 cmpBtn.className = 'fab-cmp-btn' + (cmpOn ? ' is-on' : '');
                 cmpBtn.setAttribute('aria-pressed', cmpOn ? 'true' : 'false');
                 cmpBtn.setAttribute('aria-label', 'เทียบสี ' + groups[group].label + ' ' + labelOf(f));
-                cmpBtn.textContent = 'เทียบ';
+                cmpBtn.textContent = cmpOn ? 'เทียบอยู่' : '+ เทียบ';
                 cmpBtn.addEventListener('click', function () { toggleCompare(group, f.code); });
                 cell.appendChild(cmpBtn);
             }

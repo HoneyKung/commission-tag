@@ -815,7 +815,7 @@ function renderFabricSection(title, items) {
                     <div class="fabric-badge ${badgeClass}">${badgeIcon}</div>
                 </div>
                 <div class="fabric-info">
-                    <div class="fabric-code">${f.name}</div>
+                    <div class="fabric-code">${f.name || f.code}</div>
                 </div>
             </div>`;
     });

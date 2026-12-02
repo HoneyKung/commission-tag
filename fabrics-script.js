@@ -1,6 +1,6 @@
 /* ========================================
    MOFYCH  หน้าเลือกสีผ้าสำหรับลูกค้า
-   อ่าน FABRIC_SKIN FABRIC_HAIR FABRIC_MOCHI_FUR FABRIC_RIBBON จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
+   อ่าน FABRIC_SKIN FABRIC_HAIR FABRIC_MOCHI_FUR FABRIC_RIBBON และ FABRIC_SAMPLE_GROUPS จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
    หน้านี้ไม่มีรหัสแอดมิน เพราะข้อมูลสีผ้าเสิร์ฟสาธารณะอยู่แล้ว
    ======================================== */
 (function () {
@@ -26,7 +26,7 @@
 
     // ชื่อที่ลูกค้าเห็นและที่คัดลอก  รหัสนำหน้าชื่อ แบบที่ลูกค้าในคอมพิมพ์ในบรีฟ
     function labelOf(f) {
-        return f.code + ' ' + f.name;
+        return f.name ? f.code + ' ' + f.name : f.code;
     }
 
     // มีของก่อน หมดไว้ท้าย  ในกลุ่มเดียวกันคงลำดับจากไฟล์ข้อมูล
@@ -69,10 +69,12 @@
             code.textContent = f.code;
             btn.appendChild(code);
 
-            var name = document.createElement('span');
-            name.className = 'fab-chip__name';
-            name.textContent = f.name;
-            btn.appendChild(name);
+            if (f.name) {
+                var name = document.createElement('span');
+                name.className = 'fab-chip__name';
+                name.textContent = f.name;
+                btn.appendChild(name);
+            }
 
             btn.addEventListener('click', function () { toggle(group, f.code); });
             grid.appendChild(btn);
@@ -186,12 +188,11 @@
             tab.classList.toggle('is-on', on);
             panel.hidden = !on;
         });
+        var sampleGroups = typeof FABRIC_SAMPLE_GROUPS !== 'undefined' && Array.isArray(FABRIC_SAMPLE_GROUPS) ? FABRIC_SAMPLE_GROUPS : [];
+        document.getElementById('fabSample').hidden = sampleGroups.indexOf(group) < 0;
     }
 
     function init() {
-        if (typeof FABRIC_DATA_IS_SAMPLE !== 'undefined' && FABRIC_DATA_IS_SAMPLE) {
-            document.getElementById('fabSample').hidden = false;
-        }
         GROUP_KEYS.forEach(function (g) {
             document.getElementById('tab' + groups[g].suffix).addEventListener('click', function () { selectGroup(g); });
         });

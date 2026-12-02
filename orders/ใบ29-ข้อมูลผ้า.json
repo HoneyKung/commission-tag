@@ -1,0 +1,1399 @@
+{
+ "skin": [
+  {
+   "code": "SK-001",
+   "name": "",
+   "hex": "#CDCFE0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-001.webp"
+  },
+  {
+   "code": "SK-002",
+   "name": "สีขาวนวล",
+   "hex": "#D9D3D2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-002.webp"
+  },
+  {
+   "code": "SK-003",
+   "name": "สีครีมอ่อน",
+   "hex": "#DDCBAB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-003.webp"
+  },
+  {
+   "code": "SK-004",
+   "name": "สีชมพูพีชอ่อนๆ",
+   "hex": "#E8BFA8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-004.webp"
+  },
+  {
+   "code": "SK-005",
+   "name": "",
+   "hex": "#D2A0B5",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-005.webp"
+  },
+  {
+   "code": "SK-006",
+   "name": "",
+   "hex": "#D67382",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-006.webp"
+  },
+  {
+   "code": "SK-007",
+   "name": "",
+   "hex": "#C65266",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-007.webp"
+  },
+  {
+   "code": "SK-008",
+   "name": "สีเนื้อ",
+   "hex": "#EECFB9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-008.webp"
+  },
+  {
+   "code": "SK-009",
+   "name": "",
+   "hex": "#D4AFA9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-009.webp"
+  },
+  {
+   "code": "SK-010",
+   "name": "",
+   "hex": "#C32B59",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-010.webp"
+  },
+  {
+   "code": "SK-011",
+   "name": "",
+   "hex": "#D5272B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-011.webp"
+  },
+  {
+   "code": "SK-012",
+   "name": "",
+   "hex": "#990F0C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-012.webp"
+  },
+  {
+   "code": "SK-013",
+   "name": "",
+   "hex": "#871822",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-013.webp"
+  },
+  {
+   "code": "SK-014",
+   "name": "",
+   "hex": "#882D24",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-014.webp"
+  },
+  {
+   "code": "SK-015",
+   "name": "",
+   "hex": "#E6CC48",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-015.webp"
+  },
+  {
+   "code": "SK-016",
+   "name": "สีผิวอมแดง",
+   "hex": "#DDBFB9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-016.webp"
+  },
+  {
+   "code": "SK-017",
+   "name": "",
+   "hex": "#AE621E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-017.webp"
+  },
+  {
+   "code": "SK-018",
+   "name": "",
+   "hex": "#928166",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-018.webp"
+  },
+  {
+   "code": "SK-019",
+   "name": "",
+   "hex": "#6E310C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-019.webp"
+  },
+  {
+   "code": "SK-020",
+   "name": "",
+   "hex": "#49280E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-020.webp"
+  },
+  {
+   "code": "SK-021",
+   "name": "",
+   "hex": "#402915",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-021.webp"
+  },
+  {
+   "code": "SK-022",
+   "name": "",
+   "hex": "#736354",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-022.webp"
+  },
+  {
+   "code": "SK-023",
+   "name": "",
+   "hex": "#32281E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-023.webp"
+  },
+  {
+   "code": "SK-024",
+   "name": "",
+   "hex": "#5E5B55",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-024.webp"
+  },
+  {
+   "code": "SK-025",
+   "name": "สีดำ",
+   "hex": "#030306",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-025.webp"
+  },
+  {
+   "code": "SK-026",
+   "name": "",
+   "hex": "#598C6B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-026.webp"
+  },
+  {
+   "code": "SK-027",
+   "name": "",
+   "hex": "#668A61",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-027.webp"
+  },
+  {
+   "code": "SK-028",
+   "name": "",
+   "hex": "#3A5648",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-028.webp"
+  },
+  {
+   "code": "SK-029",
+   "name": "",
+   "hex": "#727926",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-029.webp"
+  },
+  {
+   "code": "SK-030",
+   "name": "",
+   "hex": "#85B3BA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-030.webp"
+  },
+  {
+   "code": "SK-031",
+   "name": "",
+   "hex": "#B6B4B2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-031.webp"
+  },
+  {
+   "code": "SK-032",
+   "name": "",
+   "hex": "#A09B9C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-032.webp"
+  },
+  {
+   "code": "SK-033",
+   "name": "สีกรมท่า (สีเดียวกับเบอร์ 78)",
+   "hex": "#111320",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-033.webp"
+  },
+  {
+   "code": "SK-034",
+   "name": "",
+   "hex": "#E9592B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-034.webp"
+  },
+  {
+   "code": "SK-035",
+   "name": "",
+   "hex": "#AC92BE",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-035.webp"
+  },
+  {
+   "code": "SK-036",
+   "name": "",
+   "hex": "#8C4B5C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-036.webp"
+  },
+  {
+   "code": "SK-037",
+   "name": "",
+   "hex": "#C29B42",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-037.webp"
+  },
+  {
+   "code": "SK-038",
+   "name": "",
+   "hex": "#A69E8F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-038.webp"
+  },
+  {
+   "code": "SK-039",
+   "name": "",
+   "hex": "#95273C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-039.webp"
+  },
+  {
+   "code": "SK-040",
+   "name": "",
+   "hex": "#87D1D6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-040.webp"
+  },
+  {
+   "code": "SK-041",
+   "name": "",
+   "hex": "#C77D87",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-041.webp"
+  },
+  {
+   "code": "SK-042",
+   "name": "",
+   "hex": "#A15CA8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-042.webp"
+  },
+  {
+   "code": "SK-043",
+   "name": "",
+   "hex": "#DFDEC7",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-043.webp"
+  },
+  {
+   "code": "SK-044",
+   "name": "",
+   "hex": "#D65D5D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-044.webp"
+  },
+  {
+   "code": "SK-045",
+   "name": "สีกรมท่าเข้ม",
+   "hex": "#03020A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-045.webp"
+  },
+  {
+   "code": "SK-046",
+   "name": "",
+   "hex": "#05144A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-046.webp"
+  },
+  {
+   "code": "SK-047",
+   "name": "สีดำถ่าน",
+   "hex": "#1B1A1F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-047.webp"
+  },
+  {
+   "code": "SK-048",
+   "name": "",
+   "hex": "#87715D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-048.webp"
+  },
+  {
+   "code": "SK-049",
+   "name": "",
+   "hex": "#648881",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-049.webp"
+  },
+  {
+   "code": "SK-050",
+   "name": "",
+   "hex": "#CD2D51",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-050.webp"
+  },
+  {
+   "code": "SK-051",
+   "name": "",
+   "hex": "#237BBA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-051.webp"
+  },
+  {
+   "code": "SK-052",
+   "name": "",
+   "hex": "#2862A1",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-052.webp"
+  },
+  {
+   "code": "SK-053",
+   "name": "",
+   "hex": "#6AB8D1",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-053.webp"
+  },
+  {
+   "code": "SK-054",
+   "name": "",
+   "hex": "#1C5690",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-054.webp"
+  },
+  {
+   "code": "SK-055",
+   "name": "",
+   "hex": "#B39387",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-055.webp"
+  },
+  {
+   "code": "SK-056",
+   "name": "",
+   "hex": "#474C4B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-056.webp"
+  },
+  {
+   "code": "SK-057",
+   "name": "",
+   "hex": "#AAD2D0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-057.webp"
+  },
+  {
+   "code": "SK-058",
+   "name": "",
+   "hex": "#72245B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-058.webp"
+  },
+  {
+   "code": "SK-059",
+   "name": "",
+   "hex": "#5D524F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-059.webp"
+  },
+  {
+   "code": "SK-060",
+   "name": "",
+   "hex": "#350710",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-060.webp"
+  },
+  {
+   "code": "SK-061",
+   "name": "",
+   "hex": "#9F94B2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-061.webp"
+  },
+  {
+   "code": "SK-062",
+   "name": "",
+   "hex": "#774F27",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-062.webp"
+  },
+  {
+   "code": "SK-063",
+   "name": "",
+   "hex": "#A7BA65",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-063.webp"
+  },
+  {
+   "code": "SK-064",
+   "name": "สีกาแฟเข้ม",
+   "hex": "#060405",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-064.webp"
+  },
+  {
+   "code": "SK-065",
+   "name": "",
+   "hex": "#E5B5B0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-065.webp"
+  },
+  {
+   "code": "SK-066",
+   "name": "",
+   "hex": "#EAEA50",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-066.webp"
+  },
+  {
+   "code": "SK-067",
+   "name": "",
+   "hex": "#EDB728",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-067.webp"
+  },
+  {
+   "code": "SK-068",
+   "name": "",
+   "hex": "#E5782D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-068.webp"
+  },
+  {
+   "code": "SK-069",
+   "name": "",
+   "hex": "#D8A8A0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-069.webp"
+  },
+  {
+   "code": "SK-070",
+   "name": "",
+   "hex": "#280F32",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-070.webp"
+  },
+  {
+   "code": "SK-071",
+   "name": "",
+   "hex": "#DFC6C8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-071.webp"
+  },
+  {
+   "code": "SK-072",
+   "name": "",
+   "hex": "#F4B8C0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-072.webp"
+  },
+  {
+   "code": "SK-073",
+   "name": "",
+   "hex": "#D27A86",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-073.webp"
+  },
+  {
+   "code": "SK-074",
+   "name": "",
+   "hex": "#D6C68C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-074.webp"
+  },
+  {
+   "code": "SK-075",
+   "name": "",
+   "hex": "#8AA4B0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-075.webp"
+  },
+  {
+   "code": "SK-076",
+   "name": "",
+   "hex": "#A1BAB6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-076.webp"
+  },
+  {
+   "code": "SK-077",
+   "name": "",
+   "hex": "#5C7C38",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-077.webp"
+  },
+  {
+   "code": "SK-078",
+   "name": "สีกรมท่า (สีเดียวกับเบอร์ 33)",
+   "hex": "#081122",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-078.webp"
+  },
+  {
+   "code": "SK-079",
+   "name": "",
+   "hex": "#9BB82A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-079.webp"
+  },
+  {
+   "code": "SK-080",
+   "name": "",
+   "hex": "#7AA72A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-080.webp"
+  },
+  {
+   "code": "SK-081",
+   "name": "",
+   "hex": "#4E8C49",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-081.webp"
+  },
+  {
+   "code": "SK-082",
+   "name": "",
+   "hex": "#C58968",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-082.webp"
+  },
+  {
+   "code": "SK-083",
+   "name": "",
+   "hex": "#454C23",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-083.webp"
+  },
+  {
+   "code": "SK-084",
+   "name": "",
+   "hex": "#743E17",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-084.webp"
+  },
+  {
+   "code": "SK-085",
+   "name": "",
+   "hex": "#4F5143",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-085.webp"
+  },
+  {
+   "code": "SK-086",
+   "name": "",
+   "hex": "#BED9CD",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-086.webp"
+  },
+  {
+   "code": "SK-087",
+   "name": "",
+   "hex": "#F1C64E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-087.webp"
+  },
+  {
+   "code": "SK-088",
+   "name": "",
+   "hex": "#361C59",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-088.webp"
+  },
+  {
+   "code": "SK-089",
+   "name": "",
+   "hex": "#40493A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-089.webp"
+  },
+  {
+   "code": "SK-090",
+   "name": "",
+   "hex": "#87A9AB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-090.webp"
+  },
+  {
+   "code": "SK-091",
+   "name": "",
+   "hex": "#E6BAAE",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-091.webp"
+  },
+  {
+   "code": "SK-092",
+   "name": "",
+   "hex": "#B2AC7A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-092.webp"
+  },
+  {
+   "code": "SK-093",
+   "name": "",
+   "hex": "#A9825B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-093.webp"
+  },
+  {
+   "code": "SK-094",
+   "name": "",
+   "hex": "#A44E44",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-094.webp"
+  },
+  {
+   "code": "SK-095",
+   "name": "",
+   "hex": "#775F58",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-095.webp"
+  },
+  {
+   "code": "SK-096",
+   "name": "",
+   "hex": "#596974",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-096.webp"
+  },
+  {
+   "code": "SK-097",
+   "name": "",
+   "hex": "#401B37",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-097.webp"
+  },
+  {
+   "code": "SK-098",
+   "name": "",
+   "hex": "#9DC4BB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-098.webp"
+  },
+  {
+   "code": "SK-099",
+   "name": "",
+   "hex": "#9AAC8F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-099.webp"
+  },
+  {
+   "code": "SK-100",
+   "name": "",
+   "hex": "#DC8072",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-100.webp"
+  },
+  {
+   "code": "SK-101",
+   "name": "",
+   "hex": "#B4C28B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-101.webp"
+  },
+  {
+   "code": "SK-102",
+   "name": "",
+   "hex": "#B08E98",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-102.webp"
+  },
+  {
+   "code": "SK-103",
+   "name": "",
+   "hex": "#C27953",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-103.webp"
+  },
+  {
+   "code": "SK-104",
+   "name": "",
+   "hex": "#9AA9B4",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-104.webp"
+  },
+  {
+   "code": "SK-105",
+   "name": "",
+   "hex": "#866638",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-105.webp"
+  },
+  {
+   "code": "SK-106",
+   "name": "",
+   "hex": "#706C52",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-106.webp"
+  },
+  {
+   "code": "SK-107",
+   "name": "",
+   "hex": "#95627D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-107.webp"
+  },
+  {
+   "code": "SK-108",
+   "name": "",
+   "hex": "#EFDC8C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-108.webp"
+  },
+  {
+   "code": "SK-109",
+   "name": "",
+   "hex": "#D87B67",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-109.webp"
+  },
+  {
+   "code": "SK-110",
+   "name": "",
+   "hex": "#348675",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-110.webp"
+  },
+  {
+   "code": "SK-111",
+   "name": "",
+   "hex": "#E795B7",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-111.webp"
+  },
+  {
+   "code": "SK-112",
+   "name": "",
+   "hex": "#244981",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-112.webp"
+  },
+  {
+   "code": "SK-113",
+   "name": "",
+   "hex": "#49311B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-113.webp"
+  },
+  {
+   "code": "SK-114",
+   "name": "",
+   "hex": "#716D6A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-114.webp"
+  },
+  {
+   "code": "SK-115",
+   "name": "",
+   "hex": "#90A4AC",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-115.webp"
+  },
+  {
+   "code": "SK-116",
+   "name": "",
+   "hex": "#7E988D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-116.webp"
+  },
+  {
+   "code": "SK-117",
+   "name": "",
+   "hex": "#CF9143",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-117.webp"
+  },
+  {
+   "code": "SK-118",
+   "name": "",
+   "hex": "#C1A070",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-118.webp"
+  },
+  {
+   "code": "SK-119",
+   "name": "สีเขียวเข้ม",
+   "hex": "#232827",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-119.webp"
+  },
+  {
+   "code": "SK-120",
+   "name": "",
+   "hex": "#B59290",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-120.webp"
+  },
+  {
+   "code": "SK-121",
+   "name": "",
+   "hex": "#A09AAA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-121.webp"
+  },
+  {
+   "code": "SK-122",
+   "name": "",
+   "hex": "#8FA3C6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-122.webp"
+  },
+  {
+   "code": "SK-123",
+   "name": "",
+   "hex": "#6A7C9D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-123.webp"
+  },
+  {
+   "code": "SK-124",
+   "name": "",
+   "hex": "#CDC498",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-124.webp"
+  },
+  {
+   "code": "SK-125",
+   "name": "",
+   "hex": "#8F716E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-125.webp"
+  },
+  {
+   "code": "SK-126",
+   "name": "",
+   "hex": "#828F95",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-126.webp"
+  },
+  {
+   "code": "SK-127",
+   "name": "สีขาวอมชมพูจางๆ",
+   "hex": "#E3D5CC",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-127.webp"
+  },
+  {
+   "code": "SK-128",
+   "name": "",
+   "hex": "#5188BF",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-128.webp"
+  },
+  {
+   "code": "SK-129",
+   "name": "",
+   "hex": "#937E74",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-129.webp"
+  },
+  {
+   "code": "SK-130",
+   "name": "",
+   "hex": "#95939B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-130.webp"
+  },
+  {
+   "code": "SK-131",
+   "name": "",
+   "hex": "#959AA4",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-131.webp"
+  },
+  {
+   "code": "SK-132",
+   "name": "",
+   "hex": "#A4ABA6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-132.webp"
+  },
+  {
+   "code": "SK-133",
+   "name": "",
+   "hex": "#A38F91",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-133.webp"
+  },
+  {
+   "code": "SK-134",
+   "name": "",
+   "hex": "#494949",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-134.webp"
+  },
+  {
+   "code": "SK-135",
+   "name": "",
+   "hex": "#BCB9AA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-135.webp"
+  },
+  {
+   "code": "SK-136",
+   "name": "",
+   "hex": "#C4B69E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-136.webp"
+  },
+  {
+   "code": "SK-137",
+   "name": "",
+   "hex": "#6C6D6A",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-137.webp"
+  },
+  {
+   "code": "SK-138",
+   "name": "",
+   "hex": "#AF8359",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-138.webp"
+  },
+  {
+   "code": "SK-139",
+   "name": "",
+   "hex": "#A5875D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-139.webp"
+  },
+  {
+   "code": "SK-140",
+   "name": "",
+   "hex": "#974815",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-140.webp"
+  },
+  {
+   "code": "SK-141",
+   "name": "",
+   "hex": "#E2607A",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-141.webp"
+  },
+  {
+   "code": "SK-142",
+   "name": "",
+   "hex": "#CE5D65",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-142.webp"
+  },
+  {
+   "code": "SK-143",
+   "name": "",
+   "hex": "#8A2A29",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-143.webp"
+  },
+  {
+   "code": "SK-144",
+   "name": "",
+   "hex": "#6D3A70",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-144.webp"
+  },
+  {
+   "code": "SK-145",
+   "name": "",
+   "hex": "#2F1D15",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-145.webp"
+  },
+  {
+   "code": "SK-146",
+   "name": "",
+   "hex": "#12201B",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-146.webp"
+  },
+  {
+   "code": "SK-147",
+   "name": "",
+   "hex": "#3D5974",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-147.webp"
+  }
+ ],
+ "hair": [
+  {
+   "code": "HR-01",
+   "name": "สีดำ",
+   "hex": "#27201B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-01.webp"
+  },
+  {
+   "code": "HR-02",
+   "name": "สีเทาดำ",
+   "hex": "#726E6D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-02.webp"
+  },
+  {
+   "code": "HR-03",
+   "name": "สีกรมท่า",
+   "hex": "#1C191D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-03.webp"
+  },
+  {
+   "code": "HR-04",
+   "name": "สีกาแฟอมแดง",
+   "hex": "#4F2D17",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-04.webp"
+  },
+  {
+   "code": "HR-05",
+   "name": "สีม่วงไวโอเล็ต",
+   "hex": "#281735",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-05.webp"
+  },
+  {
+   "code": "HR-06",
+   "name": "สีม่วงเข้ม",
+   "hex": "#473548",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-06.webp"
+  },
+  {
+   "code": "HR-07",
+   "name": "สีน้ำตาลแดง",
+   "hex": "#6D3617",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-07.webp"
+  },
+  {
+   "code": "HR-08",
+   "name": "สีน้ำเงินนกยูง",
+   "hex": "#113032",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-08.webp"
+  },
+  {
+   "code": "HR-09",
+   "name": "สีเขียวเข้ม",
+   "hex": "#0E241E",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-09.webp"
+  },
+  {
+   "code": "HR-10",
+   "name": "สีฟ้าหมอก",
+   "hex": "#7A9BB4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-10.webp"
+  },
+  {
+   "code": "HR-11",
+   "name": "สีเขียวหญ้า",
+   "hex": "#286D28",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-11.webp"
+  },
+  {
+   "code": "HR-12",
+   "name": "สีเขียวบ๊วย",
+   "hex": "#95932F",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-12.webp"
+  },
+  {
+   "code": "HR-13",
+   "name": "สีฟ้าสกายบลู",
+   "hex": "#586B9C",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-13.webp"
+  },
+  {
+   "code": "HR-14",
+   "name": "สีฟ้าอ่อน",
+   "hex": "#B1C1D5",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-14.webp"
+  },
+  {
+   "code": "HR-15",
+   "name": "สีฟ้าน้ำ",
+   "hex": "#8AC0C4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-15.webp"
+  },
+  {
+   "code": "HR-16",
+   "name": "สีเขียว",
+   "hex": "#22865D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-16.webp"
+  },
+  {
+   "code": "HR-17",
+   "name": "สีเขียวผลไม้",
+   "hex": "#97C65B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-17.webp"
+  },
+  {
+   "code": "HR-18",
+   "name": "สีน้ำเงินไพลิน",
+   "hex": "#3469A4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-18.webp"
+  },
+  {
+   "code": "HR-19",
+   "name": "สีม่วง",
+   "hex": "#774D83",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-19.webp"
+  },
+  {
+   "code": "HR-20",
+   "name": "สีม่วงอ่อน",
+   "hex": "#C4ADC6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-20.webp"
+  },
+  {
+   "code": "HR-21",
+   "name": "สีแดงใบเมเปิ้ล",
+   "hex": "#B46941",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-21.webp"
+  },
+  {
+   "code": "HR-22",
+   "name": "สีส้ม",
+   "hex": "#D56536",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-22.webp"
+  },
+  {
+   "code": "HR-23",
+   "name": "สีฟ้า",
+   "hex": "#44AEC3",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-23.webp"
+  },
+  {
+   "code": "HR-24",
+   "name": "สีแดง",
+   "hex": "#CE1721",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-24.webp"
+  },
+  {
+   "code": "HR-25",
+   "name": "สีเขียวทหาร",
+   "hex": "#3B3223",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-25.webp"
+  },
+  {
+   "code": "HR-26",
+   "name": "สีชมพูกุหลาบ",
+   "hex": "#C04470",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-26.webp"
+  },
+  {
+   "code": "HR-27",
+   "name": "สีเทาเข้ม",
+   "hex": "#5A5253",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-27.webp"
+  },
+  {
+   "code": "HR-28",
+   "name": "สีเทา",
+   "hex": "#757278",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-28.webp"
+  },
+  {
+   "code": "HR-29",
+   "name": "สีเทาอ่อน",
+   "hex": "#B4B1B6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-29.webp"
+  },
+  {
+   "code": "HR-30",
+   "name": "สีน้ำตาลคาราเมล",
+   "hex": "#62362A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-30.webp"
+  },
+  {
+   "code": "HR-31",
+   "name": "สีกาแฟ",
+   "hex": "#34241F",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-31.webp"
+  },
+  {
+   "code": "HR-32",
+   "name": "สีน้ำตาลชา",
+   "hex": "#120C0C",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-32.webp"
+  },
+  {
+   "code": "HR-33",
+   "name": "สีน้ำตาลอมส้ม",
+   "hex": "#A45738",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-33.webp"
+  },
+  {
+   "code": "HR-34",
+   "name": "สีน้ำตาลอมเหลือง",
+   "hex": "#A87041",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-34.webp"
+  },
+  {
+   "code": "HR-35",
+   "name": "สีน้ำตาล",
+   "hex": "#804423",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-35.webp"
+  },
+  {
+   "code": "HR-36",
+   "name": "สีกากี",
+   "hex": "#907360",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-36.webp"
+  },
+  {
+   "code": "HR-37",
+   "name": "สีน้ำตาลอูฐ",
+   "hex": "#AF896B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-37.webp"
+  },
+  {
+   "code": "HR-38",
+   "name": "สีส้มอมเหลือง",
+   "hex": "#C37035",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-38.webp"
+  },
+  {
+   "code": "HR-39",
+   "name": "สีแอปริคอท",
+   "hex": "#BAA59D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-39.webp"
+  },
+  {
+   "code": "HR-40",
+   "name": "สีถั่วแดง",
+   "hex": "#C7948A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-40.webp"
+  },
+  {
+   "code": "HR-41",
+   "name": "สีชมพูไล่เฉด",
+   "hex": "#EFA5B1",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-41.webp"
+  },
+  {
+   "code": "HR-42",
+   "name": "สีชมพูพีช",
+   "hex": "#C01749",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-42.webp"
+  },
+  {
+   "code": "HR-43",
+   "name": "สีชมพูอมแดงสด",
+   "hex": "#CA352B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-43.webp"
+  },
+  {
+   "code": "HR-44",
+   "name": "สีชมพู",
+   "hex": "#F18EAD",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-44.webp"
+  },
+  {
+   "code": "HR-45",
+   "name": "สีชมพูซากุระ",
+   "hex": "#DF839B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-45.webp"
+  },
+  {
+   "code": "HR-46",
+   "name": "สีชมพูสไตล์เกาหลี",
+   "hex": "#ED9BA1",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-46.webp"
+  },
+  {
+   "code": "HR-47",
+   "name": "สีชมพูอ่อน",
+   "hex": "#E0C0BC",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-47.webp"
+  },
+  {
+   "code": "HR-48",
+   "name": "สีเหลือง",
+   "hex": "#DCA641",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-48.webp"
+  },
+  {
+   "code": "HR-49",
+   "name": "สีเหลืองเกสรสน",
+   "hex": "#EFCD51",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-49.webp"
+  },
+  {
+   "code": "HR-50",
+   "name": "สีเหลืองลูกเจี๊ยบ",
+   "hex": "#F6C96A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-50.webp"
+  },
+  {
+   "code": "HR-51",
+   "name": "สีขาวนวล",
+   "hex": "#DAC6BB",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-51.webp"
+  },
+  {
+   "code": "HR-52",
+   "name": "สีขาว",
+   "hex": "#D3D0D6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-52.webp"
+  }
+ ]
+}

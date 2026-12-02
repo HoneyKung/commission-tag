@@ -1,0 +1,2911 @@
+{
+ "skin": [
+  {
+   "code": "SK-002",
+   "name": "สีขาวนวล",
+   "hex": "#D9D3D2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-002.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-003",
+   "name": "สีครีมอ่อน",
+   "hex": "#DDCBAB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-003.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-004",
+   "name": "สีชมพูพีชอ่อนๆ",
+   "hex": "#E8BFA8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-004.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-008",
+   "name": "สีเนื้อ",
+   "hex": "#EECFB9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-008.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-016",
+   "name": "สีผิวอมแดง",
+   "hex": "#DDBFB9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-016.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-127",
+   "name": "สีขาวอมชมพูจางๆ",
+   "hex": "#E3D5CC",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-127.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-001",
+   "name": "",
+   "hex": "#CDCFE0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-001.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-005",
+   "name": "",
+   "hex": "#D2A0B5",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-005.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-006",
+   "name": "",
+   "hex": "#D67382",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-006.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-007",
+   "name": "",
+   "hex": "#C65266",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-007.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-009",
+   "name": "",
+   "hex": "#D4AFA9",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-009.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-010",
+   "name": "",
+   "hex": "#C32B59",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-010.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-011",
+   "name": "",
+   "hex": "#D5272B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-011.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-012",
+   "name": "",
+   "hex": "#990F0C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-012.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-013",
+   "name": "",
+   "hex": "#871822",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-013.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-014",
+   "name": "",
+   "hex": "#882D24",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-014.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-015",
+   "name": "",
+   "hex": "#E6CC48",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-015.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-017",
+   "name": "",
+   "hex": "#AE621E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-017.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-018",
+   "name": "",
+   "hex": "#928166",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-018.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-019",
+   "name": "",
+   "hex": "#6E310C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-019.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-020",
+   "name": "",
+   "hex": "#49280E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-020.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-021",
+   "name": "",
+   "hex": "#402915",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-021.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-022",
+   "name": "",
+   "hex": "#736354",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-022.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-023",
+   "name": "",
+   "hex": "#32281E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-023.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-024",
+   "name": "",
+   "hex": "#5E5B55",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-024.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-025",
+   "name": "สีดำ",
+   "hex": "#030306",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-025.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-026",
+   "name": "",
+   "hex": "#598C6B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-026.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-027",
+   "name": "",
+   "hex": "#668A61",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-027.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-028",
+   "name": "",
+   "hex": "#3A5648",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-028.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-029",
+   "name": "",
+   "hex": "#727926",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-029.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-030",
+   "name": "",
+   "hex": "#85B3BA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-030.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-031",
+   "name": "",
+   "hex": "#B6B4B2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-031.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-032",
+   "name": "",
+   "hex": "#A09B9C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-032.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-033",
+   "name": "สีกรมท่า (สีเดียวกับเบอร์ 78)",
+   "hex": "#111320",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-033.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-034",
+   "name": "",
+   "hex": "#E9592B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-034.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-035",
+   "name": "",
+   "hex": "#AC92BE",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-035.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-036",
+   "name": "",
+   "hex": "#8C4B5C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-036.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-037",
+   "name": "",
+   "hex": "#C29B42",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-037.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-038",
+   "name": "",
+   "hex": "#A69E8F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-038.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-039",
+   "name": "",
+   "hex": "#95273C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-039.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-040",
+   "name": "",
+   "hex": "#87D1D6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-040.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-041",
+   "name": "",
+   "hex": "#C77D87",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-041.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-042",
+   "name": "",
+   "hex": "#A15CA8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-042.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-043",
+   "name": "",
+   "hex": "#DFDEC7",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-043.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-044",
+   "name": "",
+   "hex": "#D65D5D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-044.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-045",
+   "name": "สีกรมท่าเข้ม",
+   "hex": "#03020A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-045.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-046",
+   "name": "",
+   "hex": "#05144A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-046.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-047",
+   "name": "สีดำถ่าน",
+   "hex": "#1B1A1F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-047.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-048",
+   "name": "",
+   "hex": "#87715D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-048.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-049",
+   "name": "",
+   "hex": "#648881",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-049.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-050",
+   "name": "",
+   "hex": "#CD2D51",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-050.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-051",
+   "name": "",
+   "hex": "#237BBA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-051.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-052",
+   "name": "",
+   "hex": "#2862A1",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-052.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-053",
+   "name": "",
+   "hex": "#6AB8D1",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-053.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-054",
+   "name": "",
+   "hex": "#1C5690",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-054.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-055",
+   "name": "",
+   "hex": "#B39387",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-055.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-056",
+   "name": "",
+   "hex": "#474C4B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-056.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-057",
+   "name": "",
+   "hex": "#AAD2D0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-057.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-058",
+   "name": "",
+   "hex": "#72245B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-058.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-059",
+   "name": "",
+   "hex": "#5D524F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-059.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-060",
+   "name": "",
+   "hex": "#350710",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-060.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-061",
+   "name": "",
+   "hex": "#9F94B2",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-061.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-062",
+   "name": "",
+   "hex": "#774F27",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-062.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-063",
+   "name": "",
+   "hex": "#A7BA65",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-063.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-064",
+   "name": "สีกาแฟเข้ม",
+   "hex": "#060405",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-064.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-065",
+   "name": "",
+   "hex": "#E5B5B0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-065.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-066",
+   "name": "",
+   "hex": "#EAEA50",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-066.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-067",
+   "name": "",
+   "hex": "#EDB728",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-067.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-068",
+   "name": "",
+   "hex": "#E5782D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-068.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-069",
+   "name": "",
+   "hex": "#D8A8A0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-069.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-070",
+   "name": "",
+   "hex": "#280F32",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-070.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-071",
+   "name": "",
+   "hex": "#DFC6C8",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-071.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-072",
+   "name": "",
+   "hex": "#F4B8C0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-072.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-073",
+   "name": "",
+   "hex": "#D27A86",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-073.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-074",
+   "name": "",
+   "hex": "#D6C68C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-074.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-075",
+   "name": "",
+   "hex": "#8AA4B0",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-075.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-076",
+   "name": "",
+   "hex": "#A1BAB6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-076.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-077",
+   "name": "",
+   "hex": "#5C7C38",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-077.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-078",
+   "name": "สีกรมท่า (สีเดียวกับเบอร์ 33)",
+   "hex": "#081122",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-078.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-079",
+   "name": "",
+   "hex": "#9BB82A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-079.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-080",
+   "name": "",
+   "hex": "#7AA72A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-080.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-081",
+   "name": "",
+   "hex": "#4E8C49",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-081.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-082",
+   "name": "",
+   "hex": "#C58968",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-082.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-083",
+   "name": "",
+   "hex": "#454C23",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-083.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-084",
+   "name": "",
+   "hex": "#743E17",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-084.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-085",
+   "name": "",
+   "hex": "#4F5143",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-085.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-086",
+   "name": "",
+   "hex": "#BED9CD",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-086.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-087",
+   "name": "",
+   "hex": "#F1C64E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-087.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-088",
+   "name": "",
+   "hex": "#361C59",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-088.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-089",
+   "name": "",
+   "hex": "#40493A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-089.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-090",
+   "name": "",
+   "hex": "#87A9AB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-090.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-091",
+   "name": "",
+   "hex": "#E6BAAE",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-091.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-092",
+   "name": "",
+   "hex": "#B2AC7A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-092.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-093",
+   "name": "",
+   "hex": "#A9825B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-093.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-094",
+   "name": "",
+   "hex": "#A44E44",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-094.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-095",
+   "name": "",
+   "hex": "#775F58",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-095.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-096",
+   "name": "",
+   "hex": "#596974",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-096.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-097",
+   "name": "",
+   "hex": "#401B37",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-097.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-098",
+   "name": "",
+   "hex": "#9DC4BB",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-098.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-099",
+   "name": "",
+   "hex": "#9AAC8F",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-099.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-100",
+   "name": "",
+   "hex": "#DC8072",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-100.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-101",
+   "name": "",
+   "hex": "#B4C28B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-101.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-102",
+   "name": "",
+   "hex": "#B08E98",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-102.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-103",
+   "name": "",
+   "hex": "#C27953",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-103.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-104",
+   "name": "",
+   "hex": "#9AA9B4",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-104.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-105",
+   "name": "",
+   "hex": "#866638",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-105.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-106",
+   "name": "",
+   "hex": "#706C52",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-106.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-107",
+   "name": "",
+   "hex": "#95627D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-107.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-108",
+   "name": "",
+   "hex": "#EFDC8C",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-108.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "SK-109",
+   "name": "",
+   "hex": "#D87B67",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-109.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-110",
+   "name": "",
+   "hex": "#348675",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-110.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-111",
+   "name": "",
+   "hex": "#E795B7",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-111.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-112",
+   "name": "",
+   "hex": "#244981",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-112.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-113",
+   "name": "",
+   "hex": "#49311B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-113.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-114",
+   "name": "",
+   "hex": "#716D6A",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-114.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-115",
+   "name": "",
+   "hex": "#90A4AC",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-115.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-116",
+   "name": "",
+   "hex": "#7E988D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-116.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-117",
+   "name": "",
+   "hex": "#CF9143",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-117.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-118",
+   "name": "",
+   "hex": "#C1A070",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-118.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-119",
+   "name": "สีเขียวเข้ม",
+   "hex": "#232827",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-119.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-120",
+   "name": "",
+   "hex": "#B59290",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-120.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-121",
+   "name": "",
+   "hex": "#A09AAA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-121.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-122",
+   "name": "",
+   "hex": "#8FA3C6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-122.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-123",
+   "name": "",
+   "hex": "#6A7C9D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-123.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-124",
+   "name": "",
+   "hex": "#CDC498",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-124.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-125",
+   "name": "",
+   "hex": "#8F716E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-125.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-126",
+   "name": "",
+   "hex": "#828F95",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-126.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-128",
+   "name": "",
+   "hex": "#5188BF",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-128.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "SK-129",
+   "name": "",
+   "hex": "#937E74",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-129.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-130",
+   "name": "",
+   "hex": "#95939B",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-130.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-131",
+   "name": "",
+   "hex": "#959AA4",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-131.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-132",
+   "name": "",
+   "hex": "#A4ABA6",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-132.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-133",
+   "name": "",
+   "hex": "#A38F91",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-133.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-134",
+   "name": "",
+   "hex": "#494949",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-134.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-135",
+   "name": "",
+   "hex": "#BCB9AA",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-135.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-136",
+   "name": "",
+   "hex": "#C4B69E",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-136.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-137",
+   "name": "",
+   "hex": "#6C6D6A",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-137.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "SK-138",
+   "name": "",
+   "hex": "#AF8359",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-138.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-139",
+   "name": "",
+   "hex": "#A5875D",
+   "available": true,
+   "photo": "images/fabrics/skin/sk-139.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-140",
+   "name": "",
+   "hex": "#974815",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-140.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "SK-141",
+   "name": "",
+   "hex": "#E2607A",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-141.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-142",
+   "name": "",
+   "hex": "#CE5D65",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-142.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "SK-143",
+   "name": "",
+   "hex": "#8A2A29",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-143.webp",
+   "tone": "red"
+  },
+  {
+   "code": "SK-144",
+   "name": "",
+   "hex": "#6D3A70",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-144.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "SK-145",
+   "name": "",
+   "hex": "#2F1D15",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-145.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "SK-146",
+   "name": "",
+   "hex": "#12201B",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-146.webp",
+   "tone": "green"
+  },
+  {
+   "code": "SK-147",
+   "name": "",
+   "hex": "#3D5974",
+   "available": false,
+   "photo": "images/fabrics/skin/sk-147.webp",
+   "tone": "blue"
+  }
+ ],
+ "hair": [
+  {
+   "code": "HR-01",
+   "name": "สีดำ",
+   "hex": "#27201B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-01.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "HR-02",
+   "name": "สีเทาดำ",
+   "hex": "#726E6D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-02.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "HR-03",
+   "name": "สีกรมท่า",
+   "hex": "#1C191D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-03.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-04",
+   "name": "สีกาแฟอมแดง",
+   "hex": "#4F2D17",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-04.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-05",
+   "name": "สีม่วงไวโอเล็ต",
+   "hex": "#281735",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-05.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "HR-06",
+   "name": "สีม่วงเข้ม",
+   "hex": "#473548",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-06.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "HR-07",
+   "name": "สีน้ำตาลแดง",
+   "hex": "#6D3617",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-07.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-08",
+   "name": "สีน้ำเงินนกยูง",
+   "hex": "#113032",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-08.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-09",
+   "name": "สีเขียวเข้ม",
+   "hex": "#0E241E",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-09.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-10",
+   "name": "สีฟ้าหมอก",
+   "hex": "#7A9BB4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-10.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-11",
+   "name": "สีเขียวหญ้า",
+   "hex": "#286D28",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-11.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-12",
+   "name": "สีเขียวบ๊วย",
+   "hex": "#95932F",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-12.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-13",
+   "name": "สีฟ้าสกายบลู",
+   "hex": "#586B9C",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-13.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-14",
+   "name": "สีฟ้าอ่อน",
+   "hex": "#B1C1D5",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-14.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-15",
+   "name": "สีฟ้าน้ำ",
+   "hex": "#8AC0C4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-15.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-16",
+   "name": "สีเขียว",
+   "hex": "#22865D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-16.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-17",
+   "name": "สีเขียวผลไม้",
+   "hex": "#97C65B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-17.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-18",
+   "name": "สีน้ำเงินไพลิน",
+   "hex": "#3469A4",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-18.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-19",
+   "name": "สีม่วง",
+   "hex": "#774D83",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-19.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "HR-20",
+   "name": "สีม่วงอ่อน",
+   "hex": "#C4ADC6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-20.webp",
+   "tone": "purple"
+  },
+  {
+   "code": "HR-21",
+   "name": "สีแดงใบเมเปิ้ล",
+   "hex": "#B46941",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-21.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-22",
+   "name": "สีส้ม",
+   "hex": "#D56536",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-22.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-23",
+   "name": "สีฟ้า",
+   "hex": "#44AEC3",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-23.webp",
+   "tone": "blue"
+  },
+  {
+   "code": "HR-24",
+   "name": "สีแดง",
+   "hex": "#CE1721",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-24.webp",
+   "tone": "red"
+  },
+  {
+   "code": "HR-25",
+   "name": "สีเขียวทหาร",
+   "hex": "#3B3223",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-25.webp",
+   "tone": "green"
+  },
+  {
+   "code": "HR-26",
+   "name": "สีชมพูกุหลาบ",
+   "hex": "#C04470",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-26.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-27",
+   "name": "สีเทาเข้ม",
+   "hex": "#5A5253",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-27.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "HR-28",
+   "name": "สีเทา",
+   "hex": "#757278",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-28.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "HR-29",
+   "name": "สีเทาอ่อน",
+   "hex": "#B4B1B6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-29.webp",
+   "tone": "neutral"
+  },
+  {
+   "code": "HR-30",
+   "name": "สีน้ำตาลคาราเมล",
+   "hex": "#62362A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-30.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-31",
+   "name": "สีกาแฟ",
+   "hex": "#34241F",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-31.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-32",
+   "name": "สีน้ำตาลชา",
+   "hex": "#120C0C",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-32.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-33",
+   "name": "สีน้ำตาลอมส้ม",
+   "hex": "#A45738",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-33.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-34",
+   "name": "สีน้ำตาลอมเหลือง",
+   "hex": "#A87041",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-34.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-35",
+   "name": "สีน้ำตาล",
+   "hex": "#804423",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-35.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-36",
+   "name": "สีกากี",
+   "hex": "#907360",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-36.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-37",
+   "name": "สีน้ำตาลอูฐ",
+   "hex": "#AF896B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-37.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-38",
+   "name": "สีส้มอมเหลือง",
+   "hex": "#C37035",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-38.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-39",
+   "name": "สีแอปริคอท",
+   "hex": "#BAA59D",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-39.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-40",
+   "name": "สีถั่วแดง",
+   "hex": "#C7948A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-40.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-41",
+   "name": "สีชมพูไล่เฉด",
+   "hex": "#EFA5B1",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-41.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-42",
+   "name": "สีชมพูพีช",
+   "hex": "#C01749",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-42.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-43",
+   "name": "สีชมพูอมแดงสด",
+   "hex": "#CA352B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-43.webp",
+   "tone": "red"
+  },
+  {
+   "code": "HR-44",
+   "name": "สีชมพู",
+   "hex": "#F18EAD",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-44.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-45",
+   "name": "สีชมพูซากุระ",
+   "hex": "#DF839B",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-45.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-46",
+   "name": "สีชมพูสไตล์เกาหลี",
+   "hex": "#ED9BA1",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-46.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-47",
+   "name": "สีชมพูอ่อน",
+   "hex": "#E0C0BC",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-47.webp",
+   "tone": "pink"
+  },
+  {
+   "code": "HR-48",
+   "name": "สีเหลือง",
+   "hex": "#DCA641",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-48.webp",
+   "tone": "orange"
+  },
+  {
+   "code": "HR-49",
+   "name": "สีเหลืองเกสรสน",
+   "hex": "#EFCD51",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-49.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "HR-50",
+   "name": "สีเหลืองลูกเจี๊ยบ",
+   "hex": "#F6C96A",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-50.webp",
+   "tone": "yellow"
+  },
+  {
+   "code": "HR-51",
+   "name": "สีขาวนวล",
+   "hex": "#DAC6BB",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-51.webp",
+   "tone": "brown"
+  },
+  {
+   "code": "HR-52",
+   "name": "สีขาว",
+   "hex": "#D3D0D6",
+   "available": true,
+   "photo": "images/fabrics/hair/hr-52.webp",
+   "tone": "neutral"
+  }
+ ],
+ "mochiFur": [
+  {
+   "code": "MF-01",
+   "name": "สีขาวธรรมชาติ",
+   "hex": "#ECE8EC",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-01.webp",
+   "_source": "รูป 1 ป้าย 本白",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-02",
+   "name": "สีกรมท่า",
+   "hex": "#0F151F",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-02.webp",
+   "_source": "รูป 2 ป้าย 藏青",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-03",
+   "name": "สีเขียวหญ้า",
+   "hex": "#55A31F",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-03.webp",
+   "_source": "รูป 3 ป้าย 草绿",
+   "tone": "green"
+  },
+  {
+   "code": "MF-04",
+   "name": "สีส้ม",
+   "hex": "#F78C7D",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-04.webp",
+   "_source": "รูป 4 ป้าย 橙色",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-05",
+   "name": "สีแดงสด",
+   "hex": "#D00F18",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-05.webp",
+   "_source": "รูป 5 ป้าย 大红",
+   "tone": "red"
+  },
+  {
+   "code": "MF-06",
+   "name": "สีเขียวถั่ว",
+   "hex": "#A3BDAC",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-06.webp",
+   "_source": "รูป 6 ป้าย 豆绿",
+   "tone": "green"
+  },
+  {
+   "code": "MF-07",
+   "name": "สีชมพูถั่วแดง",
+   "hex": "#D59F9E",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-07.webp",
+   "_source": "รูป 7 ป้าย 豆沙",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-08",
+   "name": "สีชมพู",
+   "hex": "#FCD3E6",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-08.webp",
+   "_source": "รูป 8 ป้าย 粉红",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-09",
+   "name": "สีชมพูเกาหลี",
+   "hex": "#EDB2B2",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-09.webp",
+   "_source": "รูป 9 ป้าย 韩粉",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-10",
+   "name": "สีดำ",
+   "hex": "#060705",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-10.webp",
+   "_source": "รูป 10 ป้าย 黑色",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-11",
+   "name": "สีเหลือง",
+   "hex": "#F5EB8B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-11.webp",
+   "_source": "รูป 11 ป้าย 黄色",
+   "tone": "yellow"
+  },
+  {
+   "code": "MF-12",
+   "name": "สีน้ำตาลอมเหลือง",
+   "hex": "#A56E4B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-12.webp",
+   "_source": "รูป 12 ป้าย 黄棕",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-13",
+   "name": "สีเหลืองขมิ้น",
+   "hex": "#D09224",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-13.webp",
+   "_source": "รูป 13 ป้าย 姜黄",
+   "tone": "orange"
+  },
+  {
+   "code": "MF-14",
+   "name": "สีคาราเมล",
+   "hex": "#5F351E",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-14.webp",
+   "_source": "รูป 14 ป้าย 焦糖",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-15",
+   "name": "สีแดงไวน์",
+   "hex": "#5C070B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-15.webp",
+   "_source": "รูป 15 ป้าย 酒红",
+   "tone": "red"
+  },
+  {
+   "code": "MF-16",
+   "name": "สีน้ำเงินรอยัล",
+   "hex": "#142982",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-16.webp",
+   "_source": "รูป 16 ป้าย 宝蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-17",
+   "name": "สีเทากลาง",
+   "hex": "#AFA6B2",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-17.webp",
+   "_source": "รูป 17 ป้าย 中灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-18",
+   "name": "สีกาแฟ",
+   "hex": "#30231E",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-18.webp",
+   "_source": "รูป 18 ป้าย 咖啡",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-19",
+   "name": "สีกากี",
+   "hex": "#93786A",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-19.webp",
+   "_source": "รูป 19 ป้าย 卡其",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-20",
+   "name": "สีเทาอมฟ้า",
+   "hex": "#667E9B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-20.webp",
+   "_source": "รูป 20 ป้าย 蓝灰",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-21",
+   "name": "สีส้มสด",
+   "hex": "#EB4212",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-21.webp",
+   "_source": "รูป 21 ป้าย 亮橘",
+   "tone": "orange"
+  },
+  {
+   "code": "MF-22",
+   "name": "สีบานเย็น",
+   "hex": "#DD4A82",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-22.webp",
+   "_source": "รูป 22 ป้าย 玫红",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-23",
+   "name": "สีชมพูพลัม",
+   "hex": "#DD6488",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-23.webp",
+   "_source": "รูป 23 ป้าย 梅子色",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-24",
+   "name": "สีครีมเหลือง",
+   "hex": "#DFC9B7",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-24.webp",
+   "_source": "รูป 24 ป้าย 米黄",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-25",
+   "name": "สีครีม",
+   "hex": "#E3D7CF",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-25.webp",
+   "_source": "รูป 25 ป้าย 米色",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-26",
+   "name": "สีเขียวเข้ม",
+   "hex": "#0E2420",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-26.webp",
+   "_source": "รูป 26 ป้าย 墨绿",
+   "tone": "green"
+  },
+  {
+   "code": "MF-27",
+   "name": "สีชมพูเข้ม",
+   "hex": "#E1648A",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-27.webp",
+   "_source": "รูป 27 ป้าย (ไม่มีป้าย)",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-28",
+   "name": "สีชมพูผิว",
+   "hex": "#D5B0B2",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-28.webp",
+   "_source": "รูป 31 ป้าย 皮粉",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-29",
+   "name": "สีแดงอมชมพู",
+   "hex": "#B64F59",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-29.webp",
+   "_source": "รูป 32 ป้าย 皮红",
+   "tone": "red"
+  },
+  {
+   "code": "MF-30",
+   "name": "สีม่วงอ่อน",
+   "hex": "#D8ACDF",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-30.webp",
+   "_source": "รูป 33 ป้าย 浅紫色",
+   "tone": "purple"
+  },
+  {
+   "code": "MF-31",
+   "name": "สีเทาเข้ม",
+   "hex": "#847F91",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-31.webp",
+   "_source": "รูป 34 ป้าย 深灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-32",
+   "name": "สีครีมเข้ม",
+   "hex": "#D4CAC1",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-32.webp",
+   "_source": "รูป 35 ป้าย 深米",
+   "tone": "neutral"
+  },
+  {
+   "code": "MF-33",
+   "name": "สีฟ้าน้ำเข้ม",
+   "hex": "#58D5DC",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-33.webp",
+   "_source": "รูป 36 ป้าย 深水蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-34",
+   "name": "สีชมพูอ่อน",
+   "hex": "#F6A9BE",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-34.webp",
+   "_source": "รูป 37 ป้าย 水粉",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-35",
+   "name": "สีฟ้าน้ำ",
+   "hex": "#A5F4E9",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-35.webp",
+   "_source": "รูป 38 ป้าย 水兰",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-36",
+   "name": "สีฟ้า",
+   "hex": "#BEE3F2",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-36.webp",
+   "_source": "รูป 39 ป้าย 天蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-37",
+   "name": "สีน้ำตาลอูฐ",
+   "hex": "#B9916E",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-37.webp",
+   "_source": "รูป 40 ป้าย 驼色",
+   "tone": "brown"
+  },
+  {
+   "code": "MF-38",
+   "name": "สีแดงแตงโม",
+   "hex": "#EF546B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-38.webp",
+   "_source": "รูป 41 ป้าย 西瓜红",
+   "tone": "red"
+  },
+  {
+   "code": "MF-39",
+   "name": "สีบานเย็นสด",
+   "hex": "#F9427B",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-39.webp",
+   "_source": "รูป 42 ป้าย 西玫红",
+   "tone": "pink"
+  },
+  {
+   "code": "MF-40",
+   "name": "สีฟ้าสด",
+   "hex": "#77C2E4",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-40.webp",
+   "_source": "รูป 43 ป้าย 新天蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "MF-41",
+   "name": "สีแอปริคอท",
+   "hex": "#F7D0B9",
+   "available": true,
+   "photo": "images/fabrics/fur/mf-41.webp",
+   "_source": "รูป 44 ป้าย 杏色",
+   "tone": "brown"
+  }
+ ],
+ "hair2": [
+  {
+   "code": "H2-01",
+   "name": "สีขาวสว่าง",
+   "hex": "#E4E4E3",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-01.webp",
+   "_source": "รูป 1 ป้าย 漂白",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-02",
+   "name": "สีขาวธรรมชาติ",
+   "hex": "#E7E4DC",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-02.webp",
+   "_source": "รูป 2 ป้าย 本白",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-03",
+   "name": "สีเทาเย็น",
+   "hex": "#ADC7C1",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-03.webp",
+   "_source": "รูป 3 ป้าย 冷冽灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-04",
+   "name": "สีเทาควันไฟ",
+   "hex": "#789693",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-04.webp",
+   "_source": "รูป 4 ป้าย 炊烟",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-05",
+   "name": "สีเทาฟอสซิล",
+   "hex": "#6B8F8E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-05.webp",
+   "_source": "รูป 5 ป้าย 化石灰",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-06",
+   "name": "สีเทาเงิน",
+   "hex": "#AEB9B6",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-06.webp",
+   "_source": "รูป 6 ป้าย 银灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-07",
+   "name": "สีเทากลาง",
+   "hex": "#727574",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-07.webp",
+   "_source": "รูป 7 ป้าย 中灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-08",
+   "name": "สีเทาหม่น",
+   "hex": "#4D4F47",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-08.webp",
+   "_source": "รูป 8 ป้าย 青灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-09",
+   "name": "สีดำขนกา",
+   "hex": "#231F1B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-09.webp",
+   "_source": "รูป 9 ป้าย 乌羽",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-10",
+   "name": "สีดำ",
+   "hex": "#101010",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-10.webp",
+   "_source": "รูป 10 ป้าย 黑",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-11",
+   "name": "สีเขียวสะท้อนแสง",
+   "hex": "#BAC027",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-11.webp",
+   "_source": "รูป 11 ป้าย 荧光绿",
+   "tone": "green"
+  },
+  {
+   "code": "H2-12",
+   "name": "สีเขียวแอปเปิ้ล",
+   "hex": "#78C711",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-12.webp",
+   "_source": "รูป 12 ป้าย 青苹果",
+   "tone": "green"
+  },
+  {
+   "code": "H2-13",
+   "name": "สีเขียวมะนาว",
+   "hex": "#AFA320",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-13.webp",
+   "_source": "รูป 13 ป้าย 柠绿",
+   "tone": "green"
+  },
+  {
+   "code": "H2-14",
+   "name": "สีเขียวมะกอก",
+   "hex": "#758F2E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-14.webp",
+   "_source": "รูป 14 ป้าย 焦绿",
+   "tone": "green"
+  },
+  {
+   "code": "H2-15",
+   "name": "สีเขียวมัทฉะ",
+   "hex": "#4B7B0A",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-15.webp",
+   "_source": "รูป 15 ป้าย 抹茶",
+   "tone": "green"
+  },
+  {
+   "code": "H2-16",
+   "name": "สีเขียวมอส",
+   "hex": "#778419",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-16.webp",
+   "_source": "รูป 16 ป้าย 苔藓绿",
+   "tone": "green"
+  },
+  {
+   "code": "H2-17",
+   "name": "สีเขียวป่า",
+   "hex": "#042920",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-17.webp",
+   "_source": "รูป 17 ป้าย 森绿",
+   "tone": "green"
+  },
+  {
+   "code": "H2-18",
+   "name": "สีเทาอมเขียวอ่อน",
+   "hex": "#9FA487",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-18.webp",
+   "_source": "รูป 18 ป้าย 浅绿灰",
+   "tone": "green"
+  },
+  {
+   "code": "H2-19",
+   "name": "สีเขียวถั่วเขียว",
+   "hex": "#6A845E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-19.webp",
+   "_source": "รูป 19 ป้าย 绿豆沙",
+   "tone": "green"
+  },
+  {
+   "code": "H2-20",
+   "name": "สีเขียวต้นหอม",
+   "hex": "#C1D480",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-20.webp",
+   "_source": "รูป 20 ป้าย 葱青",
+   "tone": "green"
+  },
+  {
+   "code": "H2-21",
+   "name": "สีเขียวแคนตาลูป",
+   "hex": "#A3C4B0",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-21.webp",
+   "_source": "รูป 21 ป้าย 哈密瓜",
+   "tone": "green"
+  },
+  {
+   "code": "H2-22",
+   "name": "สีเขียวมิ้นต์",
+   "hex": "#69CDC5",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-22.webp",
+   "_source": "รูป 22 ป้าย 幽绿",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-23",
+   "name": "สีเขียวมรกต",
+   "hex": "#1B8B8C",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-23.webp",
+   "_source": "รูป 23 ป้าย 法翠",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-24",
+   "name": "สีเขียวสน",
+   "hex": "#055E5C",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-24.webp",
+   "_source": "รูป 24 ป้าย 松柏绿",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-25",
+   "name": "สีฟ้ายีนส์",
+   "hex": "#3E6C71",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-25.webp",
+   "_source": "รูป 25 ป้าย 牛仔蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-26",
+   "name": "สีฟ้าปีกผีเสื้อ",
+   "hex": "#195D6D",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-26.webp",
+   "_source": "รูป 26 ป้าย 翅蝶蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-27",
+   "name": "สีฟ้าอ่อน",
+   "hex": "#AED9D7",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-27.webp",
+   "_source": "รูป 27 ป้าย 浅蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-28",
+   "name": "สีฟ้านม",
+   "hex": "#8EC0DE",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-28.webp",
+   "_source": "รูป 28 ป้าย 奶油蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-29",
+   "name": "สีฟ้าหยดน้ำ",
+   "hex": "#7EBECF",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-29.webp",
+   "_source": "รูป 29 ป้าย 水滴蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-30",
+   "name": "สีฟ้า",
+   "hex": "#0DB2D1",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-30.webp",
+   "_source": "รูป 30 ป้าย 天蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-31",
+   "name": "สีฟ้าคราม",
+   "hex": "#1FBDDA",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-31.webp",
+   "_source": "รูป 31 ป้าย 蔚蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-32",
+   "name": "สีฟ้าสด",
+   "hex": "#0896DF",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-32.webp",
+   "_source": "รูป 32 ป้าย 明兰",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-33",
+   "name": "สีฟ้าอมม่วง",
+   "hex": "#487291",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-33.webp",
+   "_source": "รูป 33 ป้าย 紫蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-34",
+   "name": "สีฟ้าเทา",
+   "hex": "#92A7B7",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-34.webp",
+   "_source": "รูป 34 ป้าย 远天蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-35",
+   "name": "สีฟ้าน้ำแข็ง",
+   "hex": "#7490A4",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-35.webp",
+   "_source": "รูป 35 ป้าย 冰魄蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-36",
+   "name": "สีฟ้าใส",
+   "hex": "#63A3CA",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-36.webp",
+   "_source": "รูป 36 ป้าย 晴蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-37",
+   "name": "สีน้ำเงินเข้ม",
+   "hex": "#5F7C8E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-37.webp",
+   "_source": "รูป 37 ป้าย 藏蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-38",
+   "name": "สีน้ำเงินเคลือบ",
+   "hex": "#04478C",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-38.webp",
+   "_source": "รูป 38 ป้าย 景泰蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-39",
+   "name": "สีน้ำเงินลาพิส",
+   "hex": "#021D58",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-39.webp",
+   "_source": "รูป 39 ป้าย 青金石",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-40",
+   "name": "สีคราม",
+   "hex": "#032153",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-40.webp",
+   "_source": "รูป 40 ป้าย 靛蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-41",
+   "name": "สีกรมท่า",
+   "hex": "#24354B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-41.webp",
+   "_source": "รูป 41 ป้าย 藏青",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-42",
+   "name": "สีน้ำเงินเนวี่",
+   "hex": "#080F14",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-42.webp",
+   "_source": "รูป 42 ป้าย 海军蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-43",
+   "name": "สีฟ้าม่วงอ่อน",
+   "hex": "#7F9EC8",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-43.webp",
+   "_source": "รูป 43 ป้าย 桑蓝",
+   "tone": "blue"
+  },
+  {
+   "code": "H2-44",
+   "name": "สีม่วงน้ำเงิน",
+   "hex": "#5E59BA",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-44.webp",
+   "_source": "รูป 44 ป้าย 蓝紫",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-45",
+   "name": "สีม่วงถั่ว",
+   "hex": "#90529F",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-45.webp",
+   "_source": "รูป 45 ป้าย 扁豆紫",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-46",
+   "name": "สีม่วงเผือก",
+   "hex": "#AE97B6",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-46.webp",
+   "_source": "รูป 46 ป้าย 香芋",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-47",
+   "name": "สีม่วงชบา",
+   "hex": "#9178A1",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-47.webp",
+   "_source": "รูป 47 ป้าย 木槿",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-48",
+   "name": "สีม่วงมัลเบอร์รี",
+   "hex": "#5F538E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-48.webp",
+   "_source": "รูป 48 ป้าย 桑葚紫",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-49",
+   "name": "สีม่วงราตรี",
+   "hex": "#5C2182",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-49.webp",
+   "_source": "รูป 49 ป้าย 凝夜紫",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-50",
+   "name": "สีม่วงเทา",
+   "hex": "#6E67AB",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-50.webp",
+   "_source": "รูป 50 ป้าย 紫灰",
+   "tone": "purple"
+  },
+  {
+   "code": "H2-51",
+   "name": "สีเทาขี้เถ้า",
+   "hex": "#ADA4A8",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-51.webp",
+   "_source": "รูป 53 ป้าย 灰烬灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-52",
+   "name": "สีเทาอุ่น",
+   "hex": "#A1A199",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-52.webp",
+   "_source": "รูป 54 ป้าย 卡门灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-53",
+   "name": "สีเทาดีบุก",
+   "hex": "#38322E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-53.webp",
+   "_source": "รูป 56 ป้าย 锡灰",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-54",
+   "name": "สีเหลืองเกสรสน",
+   "hex": "#EFDC5D",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-54.webp",
+   "_source": "รูป 59 ป้าย 松花",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-55",
+   "name": "สีเหลืองมะนาว",
+   "hex": "#FCDB0B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-55.webp",
+   "_source": "รูป 60 ป้าย 柠檬黄",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-56",
+   "name": "สีเหลืองกลาง",
+   "hex": "#F8C52B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-56.webp",
+   "_source": "รูป 61 ป้าย 中黄",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-57",
+   "name": "สีเหลืองกล้วย",
+   "hex": "#D99702",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-57.webp",
+   "_source": "รูป 62 ป้าย 香蕉黄",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-58",
+   "name": "สีเหลืองทอง",
+   "hex": "#BE6A04",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-58.webp",
+   "_source": "รูป 63 ป้าย 黄金黄",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-59",
+   "name": "สีส้มนม",
+   "hex": "#FCB54B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-59.webp",
+   "_source": "รูป 64 ป้าย 奶橘",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-60",
+   "name": "สีส้มจี๊ด",
+   "hex": "#EA6929",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-60.webp",
+   "_source": "รูป 65 ป้าย 金桔",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-61",
+   "name": "สีส้มสด",
+   "hex": "#F2601C",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-61.webp",
+   "_source": "รูป 66 ป้าย 亮橙",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-62",
+   "name": "สีส้มเลือด",
+   "hex": "#CC6D3B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-62.webp",
+   "_source": "รูป 67 ป้าย 血橙",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-63",
+   "name": "สีส้มแซลมอน",
+   "hex": "#F78E45",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-63.webp",
+   "_source": "รูป 68 ป้าย 鲑鱼橙",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-64",
+   "name": "สีส้มลูกพลับ",
+   "hex": "#EC5E33",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-64.webp",
+   "_source": "รูป 69 ป้าย 柿子黄",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-65",
+   "name": "สีส้มแดง",
+   "hex": "#F26B4D",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-65.webp",
+   "_source": "รูป 70 ป้าย 新小红",
+   "tone": "red"
+  },
+  {
+   "code": "H2-66",
+   "name": "สีชมพูแดงหม่น",
+   "hex": "#D07566",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-66.webp",
+   "_source": "รูป 71 ป้าย 疤红",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-67",
+   "name": "สีแดงเบอร์รี",
+   "hex": "#E26D49",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-67.webp",
+   "_source": "รูป 72 ป้าย 莓红",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-68",
+   "name": "สีแดงถั่วแดง",
+   "hex": "#A26350",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-68.webp",
+   "_source": "รูป 73 ป้าย 红豆沙",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-69",
+   "name": "สีแดงปะการัง",
+   "hex": "#EF5336",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-69.webp",
+   "_source": "รูป 74 ป้าย 珊瑚红",
+   "tone": "red"
+  },
+  {
+   "code": "H2-70",
+   "name": "สีแดงเมเปิ้ล",
+   "hex": "#A5030A",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-70.webp",
+   "_source": "รูป 75 ป้าย 丹枫红",
+   "tone": "red"
+  },
+  {
+   "code": "H2-71",
+   "name": "สีแดงชาด",
+   "hex": "#A23929",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-71.webp",
+   "_source": "รูป 76 ป้าย 朱砂",
+   "tone": "red"
+  },
+  {
+   "code": "H2-72",
+   "name": "สีน้ำตาลแดง",
+   "hex": "#9A4636",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-72.webp",
+   "_source": "รูป 77 ป้าย 红棕",
+   "tone": "red"
+  },
+  {
+   "code": "H2-73",
+   "name": "สีแดงพุทรา",
+   "hex": "#591810",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-73.webp",
+   "_source": "รูป 78 ป้าย 枣红",
+   "tone": "red"
+  },
+  {
+   "code": "H2-74",
+   "name": "สีน้ำตาลอมม่วง",
+   "hex": "#541F24",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-74.webp",
+   "_source": "รูป 79 ป้าย 紫棕",
+   "tone": "red"
+  },
+  {
+   "code": "H2-75",
+   "name": "สีขาวนม",
+   "hex": "#BBB5A6",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-75.webp",
+   "_source": "รูป 80 ป้าย 奶白",
+   "tone": "neutral"
+  },
+  {
+   "code": "H2-76",
+   "name": "สีอัลมอนด์",
+   "hex": "#CFB8A5",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-76.webp",
+   "_source": "รูป 82 ป้าย 杏仁",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-77",
+   "name": "สีขาวนมอ่อน",
+   "hex": "#D2C39F",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-77.webp",
+   "_source": "รูป 83 ป้าย 轻乳白",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-78",
+   "name": "สีขาวหินอ่อน",
+   "hex": "#F2C98B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-78.webp",
+   "_source": "รูป 84 ป้าย 汉白玉",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-79",
+   "name": "สีเหลืองข้าวฟ่าง",
+   "hex": "#EAC778",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-79.webp",
+   "_source": "รูป 85 ป้าย 小米黄",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-80",
+   "name": "สีเหลืองครีม",
+   "hex": "#D8BA65",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-80.webp",
+   "_source": "รูป 86 ป้าย 奶油黄",
+   "tone": "yellow"
+  },
+  {
+   "code": "H2-81",
+   "name": "สีกาแฟนม",
+   "hex": "#C8A57E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-81.webp",
+   "_source": "รูป 87 ป้าย 奶咖",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-82",
+   "name": "สีลาเต้",
+   "hex": "#CD874E",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-82.webp",
+   "_source": "รูป 88 ป้าย 拿铁",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-83",
+   "name": "สีน้ำตาลบิสกิต",
+   "hex": "#A67B58",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-83.webp",
+   "_source": "รูป 89 ป้าย 饼棕",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-84",
+   "name": "สีน้ำตาลเกาลัด",
+   "hex": "#BA7C46",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-84.webp",
+   "_source": "รูป 90 ป้าย 栗子棕",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-85",
+   "name": "สีน้ำตาลชา",
+   "hex": "#9E6A4A",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-85.webp",
+   "_source": "รูป 91 ป้าย 茶褐",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-86",
+   "name": "สีน้ำตาลป่าน",
+   "hex": "#928062",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-86.webp",
+   "_source": "รูป 92 ป้าย 剑麻黄",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-87",
+   "name": "สีน้ำตาลกะลา",
+   "hex": "#887A6D",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-87.webp",
+   "_source": "รูป 93 ป้าย 椰壳棕",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-88",
+   "name": "สีน้ำตาลไม้จันทน์",
+   "hex": "#C2682B",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-88.webp",
+   "_source": "รูป 94 ป้าย 檀褐",
+   "tone": "orange"
+  },
+  {
+   "code": "H2-89",
+   "name": "สีกาแฟเข้ม",
+   "hex": "#50301A",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-89.webp",
+   "_source": "รูป 95 ป้าย 深咖",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-90",
+   "name": "สีดำไม้มะเกลือ",
+   "hex": "#261D14",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-90.webp",
+   "_source": "รูป 96 ป้าย 乌木",
+   "tone": "brown"
+  },
+  {
+   "code": "H2-91",
+   "name": "สีขาวอมพีช",
+   "hex": "#E2C6C6",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-91.webp",
+   "_source": "รูป 97 ป้าย 桃白",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-92",
+   "name": "สีชมพูบ๊วย",
+   "hex": "#B6A5B0",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-92.webp",
+   "_source": "รูป 98 ป้าย 冰梅粉",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-93",
+   "name": "สีชมพูหม่น",
+   "hex": "#EBB7A4",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-93.webp",
+   "_source": "รูป 99 ป้าย 粉黛",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-94",
+   "name": "สีชมพูดอกท้อ",
+   "hex": "#FBBDD0",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-94.webp",
+   "_source": "รูป 100 ป้าย 桃花粉",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-95",
+   "name": "สีพีช",
+   "hex": "#CD8A81",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-95.webp",
+   "_source": "รูป 101 ป้าย 水蜜桃",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-96",
+   "name": "สีชมพูกุหลาบ",
+   "hex": "#F791BF",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-96.webp",
+   "_source": "รูป 102 ป้าย 蔷薇粉",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-97",
+   "name": "สีชมพูแก้วมังกร",
+   "hex": "#EC4085",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-97.webp",
+   "_source": "รูป 103 ป้าย 火龙果",
+   "tone": "pink"
+  },
+  {
+   "code": "H2-98",
+   "name": "สีชมพูราสเบอร์รี",
+   "hex": "#BF024A",
+   "available": true,
+   "photo": "images/fabrics/hair2/h2-98.webp",
+   "_source": "รูป 104 ป้าย 树莓粉",
+   "tone": "pink"
+  }
+ ],
+ "ribbon": [
+  {
+   "code": "RB-01",
+   "name": "สีขาว",
+   "hex": "#FFFFFF",
+   "available": true,
+   "tone": "neutral"
+  },
+  {
+   "code": "RB-02",
+   "name": "สีชมพู",
+   "hex": "#F06292",
+   "available": true,
+   "tone": "pink"
+  },
+  {
+   "code": "RB-03",
+   "name": "สีแดง",
+   "hex": "#D32F2F",
+   "available": true,
+   "tone": "red"
+  },
+  {
+   "code": "RB-04",
+   "name": "สีส้ม",
+   "hex": "#FF8A3D",
+   "available": true,
+   "tone": "orange"
+  },
+  {
+   "code": "RB-05",
+   "name": "สีเหลือง",
+   "hex": "#FDD835",
+   "available": true,
+   "tone": "yellow"
+  },
+  {
+   "code": "RB-06",
+   "name": "สีเขียว",
+   "hex": "#2E7D32",
+   "available": true,
+   "tone": "green"
+  },
+  {
+   "code": "RB-07",
+   "name": "สีน้ำเงินเข้ม",
+   "hex": "#0E00A8",
+   "available": true,
+   "tone": "blue"
+  },
+  {
+   "code": "RB-08",
+   "name": "สีม่วง",
+   "hex": "#7B1FA2",
+   "available": true,
+   "tone": "purple"
+  }
+ ]
+}

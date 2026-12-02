@@ -2,18 +2,18 @@
     'use strict';
 
     window.MOFYCH_PRICING = {
-        version: 'cotton-longbody-20-v27',
+        version: 'cotton-longbody-20-v28',
         modelName: 'Cotton Doll · Long Body 20 cm',
-        basePrice: 1800,
+        basePrice: 1600,
         baseDescription: 'ตัวเปล่า ปักรายละเอียดบนใบหน้า และทรงผมเสย/ไม่มีหน้าม้า',
         targetMargin: 0.25,
         wageComparisons: [80, 100, 120],
         hairBands: {
-            0: { min: 0, max: 0, label: 'ไม่มีหน้าม้า', publicLabel: '1,800 บาท' },
-            1: { min: 100, max: 100, label: 'หน้าม้าเรียบ', publicLabel: '1,900 บาท' },
-            2: { min: 200, max: 200, label: 'หน้าม้าช่อหญ้า', publicLabel: '2,000 บาท' },
-            3: { min: 300, max: 300, label: 'หน้าม้าแสก/โคนผมลึก', publicLabel: '2,100 บาท' },
-            4: { min: 400, max: null, label: 'ทรงผมพิเศษ', publicLabel: 'เริ่ม 2,200 บาท' }
+            0: { min: 0, max: 0, label: 'ไม่มีหน้าม้า', publicLabel: '1,600 บาท' },
+            1: { min: 100, max: 100, label: 'หน้าม้าเรียบ', publicLabel: '1,700 บาท' },
+            2: { min: 200, max: 200, label: 'หน้าม้าช่อหญ้า', publicLabel: '1,800 บาท' },
+            3: { min: 300, max: 300, label: 'หน้าม้าแสก/โคนผมลึก', publicLabel: '1,900 บาท' },
+            4: { min: 400, max: null, label: 'ทรงผมพิเศษ', publicLabel: 'เริ่ม 2,000 บาท' }
         },
         frontHair: [
             {
@@ -165,7 +165,7 @@
             }
         },
         defaults: {
-            salePrice: 1800,
+            salePrice: 1600,
             materials: {
                 skinFabric: 7.5,
                 hairFabric: 18.75,

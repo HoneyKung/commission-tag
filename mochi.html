@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MOFYCH — ประเมินราคาส่วนเพิ่มก้อนขนโมจิ</title>
-    <meta name="description" content="ลองเลือกส่วนเพิ่มของก้อนขนโมจิ ยอดยังไม่รวมราคาตัว">
+    <title>MOFYCH — ประเมินราคาก้อนขนโมจิ</title>
+    <meta name="description" content="ลองเลือกทรงผมและรายละเอียดของก้อนขนโมจิ เพื่อดูราคาประเมินเบื้องต้น">
     <link rel="icon" href="logo/Logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +41,13 @@
             <div class="est-head">
                 <p class="est-eyebrow">ก้อนขนโมจิ</p>
                 <h1>ลองประกอบ<em>ราคาก้อนขนโมจิ</em></h1>
-                <p>เลือกทรงผมและรายละเอียดที่ใกล้เคียงกับแบบ เพื่อดูราคาส่วนเพิ่ม ยอดนี้ยังไม่รวมราคาตัว</p>
+                <p>เลือกทรงผมและรายละเอียดที่ใกล้เคียงกับแบบ เพื่อดูราคาประเมินเบื้องต้น ก้อนขนโมจิเริ่มต้น 1,000 บาท</p>
 
                 <div class="est-base tk">
                     <div class="tk__in">
                         <span>ก้อนขนโมจิ</span>
-                        <strong>รวมในราคาตัวแล้ว</strong>
-                        <small>หู 1 คู่ (ไม่ใช่ลายวัวหรือสองสี) · หางสีเดียว 1 หาง · อุ้งมือ 2 อุ้ง</small>
+                        <strong>เริ่มต้น 1,000.-</strong>
+                        <small>รวมแล้ว: หู 1 คู่ (ไม่ใช่ลายวัวหรือสองสี) · หางสีเดียว 1 หาง · อุ้งมือ 2 อุ้ง</small>
                     </div>
                 </div>
             </div>
@@ -65,7 +65,7 @@
 
                 <fieldset class="est-card">
                     <legend><b>02</b> เพิ่มมิติของทรงผม</legend>
-                    <p class="est-help">สามรายการแรกคิดราคาเหมารวม: 1 อย่าง +100 บาท · 2 อย่าง +180 บาท · ครบ 3 อย่าง +250 บาท ส่วนเปีย/มวย/ลอน/มัด กรอกราคาที่ตกลงกันได้เลย</p>
+                    <p class="est-help">สามรายการแรกคิดราคาเหมารวม: 1 อย่าง +50 บาท · 2 อย่าง +130 บาท · ครบ 3 อย่าง +200 บาท ส่วนเปีย/มวย/ลอน/มัด กรอกราคาที่ตกลงกันได้เลย</p>
                     <div class="pick-grid" id="hairDetailChoices"></div>
                 </fieldset>
 
@@ -108,7 +108,7 @@
                             <span>หางที่เกิน 1 หาง<em>+80 / หาง</em></span>
                             <input type="number" data-count-extra="extraTails" min="0" max="10" value="0" aria-label="จำนวนหางที่เกิน 1 หาง">
                         </label>
-                        <!-- ปีกไม่มีราคาตายตัว — ติ๊กแล้วช่องราคาถึงจะโผล่ ยังไม่กรอก = รอประเมินราคา
+                        <!-- ปีกไม่มีราคาตายตัว — ติ๊กแล้วช่องราคาถึงจะโผล่ ยังไม่กรอก = ยอดเป็น "เริ่ม"
                              checkbox กับช่องราคาต้องอยู่คนละ label ไม่งั้นคลิกช่องราคาแล้วติ๊กหลุด -->
                         <div class="addon addon--price">
                             <label class="addon__pick"><input type="checkbox" data-extra="wings"><span>ปีก<em>ประเมินราคา</em></span></label>
@@ -168,16 +168,16 @@
                 </div>
                 <button type="button" id="closeCardPreview" aria-label="ปิดตัวอย่างการ์ด">×</button>
             </div>
-            <img id="cardPreviewImage" alt="ตัวอย่างการ์ดราคาส่วนเพิ่มก้อนขนโมจิ MOFYCH">
-            <a class="est-btn est-btn--primary" id="cardDownloadLink" download="mofych-mochi-addons.png">ดาวน์โหลด PNG</a>
+            <img id="cardPreviewImage" alt="ตัวอย่างการ์ดประเมินราคาก้อนขนโมจิ MOFYCH">
+            <a class="est-btn est-btn--primary" id="cardDownloadLink" download="mofych-mochi-estimate.png">ดาวน์โหลด PNG</a>
         </div>
     </div>
 
     <!-- แถบราคาลอยติดขอบล่างจอ — est-bar--addon ให้ป้ายเต็มแถวบนจอแคบ ปุ่มใช้ id เดิมให้สคริปต์ผูกได้ -->
     <div class="est-bar est-bar--addon">
         <div class="est-bar__in">
-            <p class="est-bar__label">ส่วนเพิ่ม ยังไม่รวมราคาตัว</p>
-            <p class="est-bar__price" id="resultPrice">0 บาท</p>
+            <p class="est-bar__label">ราคาประเมินเบื้องต้น</p>
+            <p class="est-bar__price" id="resultPrice">1,000 บาท</p>
             <div class="est-bar__act">
                 <button type="button" class="est-btn est-btn--primary" id="downloadEstimate">สร้างการ์ดภาพ</button>
                 <button type="button" class="est-bar__clear" id="resetEstimate"
@@ -186,7 +186,7 @@
         </div>
     </div>
 
-    <script src="mochi-pricing-data.js?v=2"></script>
+    <script src="mochi-pricing-data.js?v=3"></script>
     <script src="estimate-script.js?v=25"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>

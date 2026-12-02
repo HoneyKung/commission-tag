@@ -97,24 +97,27 @@
                         <label class="addon"><input type="checkbox" data-extra="extraHairColor"><span>สีผมมากกว่า 1 สี<em>+100</em></span></label>
                         <label class="addon"><input type="checkbox" data-extra="extraEmbroidery"><span>ปักนอกเหนือจากลายเริ่มต้น (หน้าสัตว์ อุ้งมือ หน้าตัว)<em>+50</em></span></label>
                         <label class="addon addon--num">
-                            <span>หูที่เกิน 1 คู่<em>+160 / คู่</em></span>
+                            <span>หูที่เกิน 1 คู่<em>+140 / คู่</em></span>
                             <input type="number" data-count-extra="extraEars" min="0" max="10" value="0" aria-label="จำนวนหูที่เกิน 1 คู่">
                         </label>
                         <label class="addon addon--num">
-                            <span>เขา<em>+160 / คู่</em></span>
+                            <span>เขา<em>+140 / คู่</em></span>
                             <input type="number" data-count-extra="horns" min="0" max="10" value="0" aria-label="จำนวนเขา (คู่)">
                         </label>
                         <label class="addon addon--num">
                             <span>หางที่เกิน 1 หาง<em>+80 / หาง</em></span>
                             <input type="number" data-count-extra="extraTails" min="0" max="10" value="0" aria-label="จำนวนหางที่เกิน 1 หาง">
                         </label>
-                        <!-- ปีกไม่มีราคาตายตัว — ติ๊กแล้วช่องราคาถึงจะโผล่ ยังไม่กรอก = ยอดเป็น "เริ่ม"
-                             checkbox กับช่องราคาต้องอยู่คนละ label ไม่งั้นคลิกช่องราคาแล้วติ๊กหลุด -->
-                        <div class="addon addon--price">
-                            <label class="addon__pick"><input type="checkbox" data-extra="wings"><span>ปีก<em>ประเมินราคา</em></span></label>
-                            <label class="addon__price">
-                                <span>ราคาที่ตกลง</span>
-                                <input type="number" data-price-for="extra-wings" min="0" step="10" value="0" aria-label="ราคาปีก">
+                        <label class="addon"><input type="checkbox" data-extra="wings"><span>ปีก<em>+100</em></span></label>
+                        <!-- ช่องจำนวนกับช่องตำแหน่งต้องอยู่คนละ <label> (เหตุผลเดียวกับปักเพิ่มนอกใบหน้า) ห้ามซ้อน label หรือใส่ input สองช่องใน label เดียว -->
+                        <div class="addon addon--magnet">
+                            <label class="addon__num">
+                                <span>แม่เหล็กเพิ่มเติม<em>+20 / จุด</em></span>
+                                <input type="number" id="magnetPoints" min="0" max="20" value="0" aria-label="จำนวนจุดแม่เหล็กเพิ่มเติม">
+                            </label>
+                            <label class="addon__note" id="magnetNoteWrap" hidden>
+                                <span>ใส่ตรงไหน</span>
+                                <input type="text" id="magnetNote" maxlength="40" autocomplete="off">
                             </label>
                         </div>
                     </div>
@@ -186,7 +189,7 @@
         </div>
     </div>
 
-    <script src="mochi-pricing-data.js?v=3"></script>
+    <script src="mochi-pricing-data.js?v=4"></script>
     <script src="estimate-script.js?v=25"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>

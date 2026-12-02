@@ -5,7 +5,7 @@
        โครงเดียวกับ pricing-data.js เฉพาะค่าที่ estimate-script.js ใช้
        ห้ามมีข้อมูลแอดมิน (targetMargin, wageComparisons, internalNote) และแอดมินไม่โหลดไฟล์นี้ */
     window.MOFYCH_PRICING = {
-        version: 'mochi-v2',
+        version: 'mochi-v3',
         modelName: 'ก้อนขนโมจิ',
         basePrice: 1000,
         cardTypeLabel: 'พวงกุญแจ',
@@ -116,20 +116,19 @@
                 label: 'ปักนอกเหนือจากลายเริ่มต้น', price: 50,
                 publicDescription: 'ลายเริ่มต้นคือหน้าสัตว์ อุ้งมือ และหน้าตัว'
             },
-            // ปีกไม่มีราคาตายตัว: ยังไม่กรอก = ยังประเมินไม่จบ (ไม่บวกเงิน ยอดเป็น "เริ่ม")
             wings: {
-                label: 'ปีก', price: 0, customPrice: true,
-                publicDescription: 'ประเมินราคาจากภาพอ้างอิง'
+                label: 'ปีก', price: 100,
+                publicDescription: 'เพิ่มปีก 1 คู่'
             }
         },
         // ของเสริมที่นับเป็นจำนวน: ราคา = จำนวน x price (ช่อง data-count-extra ใน mochi.html)
         countExtras: {
             extraEars: {
-                label: 'หูเพิ่ม', price: 160, unit: 'คู่',
+                label: 'หูเพิ่ม', price: 140, unit: 'คู่',
                 publicDescription: 'เพิ่มหูนอกเหนือจากหู 1 คู่'
             },
             horns: {
-                label: 'เขา', price: 160, unit: 'คู่',
+                label: 'เขา', price: 140, unit: 'คู่',
                 publicDescription: 'เพิ่มเขา คิดราคาเป็นคู่'
             },
             extraTails: {

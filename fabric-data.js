@@ -10,14 +10,18 @@
 const FABRIC_SAMPLE_GROUPS = ['mochiFur', 'ribbon'];
 
 const FABRIC_SKIN = [
-    { code: "SK-001", name: "", hex: "#CDCFE0", available: true, photo: "images/fabrics/skin/sk-001.webp" },
+    // ชุดเบส (รูปเดี่ยวจากเจ้าของ) ไว้บนสุด  เจ้าของสั่ง 2 ธ.ค. 2569
     { code: "SK-002", name: "สีขาวนวล", hex: "#D9D3D2", available: true, photo: "images/fabrics/skin/sk-002.webp" },
     { code: "SK-003", name: "สีครีมอ่อน", hex: "#DDCBAB", available: true, photo: "images/fabrics/skin/sk-003.webp" },
     { code: "SK-004", name: "สีชมพูพีชอ่อนๆ", hex: "#E8BFA8", available: true, photo: "images/fabrics/skin/sk-004.webp" },
+    { code: "SK-008", name: "สีเนื้อ", hex: "#EECFB9", available: true, photo: "images/fabrics/skin/sk-008.webp" },
+    { code: "SK-016", name: "สีผิวอมแดง", hex: "#DDBFB9", available: true, photo: "images/fabrics/skin/sk-016.webp" },
+    { code: "SK-127", name: "สีขาวอมชมพูจางๆ", hex: "#E3D5CC", available: true, photo: "images/fabrics/skin/sk-127.webp" },
+    // ตารางผ้าเบอร์ 1-147
+    { code: "SK-001", name: "", hex: "#CDCFE0", available: true, photo: "images/fabrics/skin/sk-001.webp" },
     { code: "SK-005", name: "", hex: "#D2A0B5", available: true, photo: "images/fabrics/skin/sk-005.webp" },
     { code: "SK-006", name: "", hex: "#D67382", available: true, photo: "images/fabrics/skin/sk-006.webp" },
     { code: "SK-007", name: "", hex: "#C65266", available: true, photo: "images/fabrics/skin/sk-007.webp" },
-    { code: "SK-008", name: "สีเนื้อ", hex: "#EECFB9", available: true, photo: "images/fabrics/skin/sk-008.webp" },
     { code: "SK-009", name: "", hex: "#D4AFA9", available: true, photo: "images/fabrics/skin/sk-009.webp" },
     { code: "SK-010", name: "", hex: "#C32B59", available: true, photo: "images/fabrics/skin/sk-010.webp" },
     { code: "SK-011", name: "", hex: "#D5272B", available: true, photo: "images/fabrics/skin/sk-011.webp" },
@@ -25,7 +29,6 @@ const FABRIC_SKIN = [
     { code: "SK-013", name: "", hex: "#871822", available: true, photo: "images/fabrics/skin/sk-013.webp" },
     { code: "SK-014", name: "", hex: "#882D24", available: true, photo: "images/fabrics/skin/sk-014.webp" },
     { code: "SK-015", name: "", hex: "#E6CC48", available: true, photo: "images/fabrics/skin/sk-015.webp" },
-    { code: "SK-016", name: "สีผิวอมแดง", hex: "#DDBFB9", available: true, photo: "images/fabrics/skin/sk-016.webp" },
     { code: "SK-017", name: "", hex: "#AE621E", available: true, photo: "images/fabrics/skin/sk-017.webp" },
     { code: "SK-018", name: "", hex: "#928166", available: true, photo: "images/fabrics/skin/sk-018.webp" },
     { code: "SK-019", name: "", hex: "#6E310C", available: true, photo: "images/fabrics/skin/sk-019.webp" },
@@ -136,7 +139,6 @@ const FABRIC_SKIN = [
     { code: "SK-124", name: "", hex: "#CDC498", available: true, photo: "images/fabrics/skin/sk-124.webp" },
     { code: "SK-125", name: "", hex: "#8F716E", available: true, photo: "images/fabrics/skin/sk-125.webp" },
     { code: "SK-126", name: "", hex: "#828F95", available: true, photo: "images/fabrics/skin/sk-126.webp" },
-    { code: "SK-127", name: "สีขาวอมชมพูจางๆ", hex: "#E3D5CC", available: true, photo: "images/fabrics/skin/sk-127.webp" },
     { code: "SK-128", name: "", hex: "#5188BF", available: true, photo: "images/fabrics/skin/sk-128.webp" },
     { code: "SK-129", name: "", hex: "#937E74", available: true, photo: "images/fabrics/skin/sk-129.webp" },
     { code: "SK-130", name: "", hex: "#95939B", available: true, photo: "images/fabrics/skin/sk-130.webp" },

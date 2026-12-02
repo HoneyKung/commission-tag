@@ -5,9 +5,9 @@
    ======================================== */
 
 // สีผิวกับสีผมเป็นผ้าจริง (รูปจากเจ้าของ 2 ธ.ค. 2569)  สีผิวรหัสตามเบอร์ในตารางผ้าของร้าน  ชื่อใส่เฉพาะเบอร์ที่มีชื่อ
-// ผ้าขนนุ่มพิเศษกับริบบิ้นยังเป็นสีตัวอย่างชั่วคราว  หน้า fabrics.html ขึ้นป้ายข้อมูลตัวอย่างเฉพาะหมวดที่อยู่ในรายการนี้
+// ผ้าขนนุ่มพิเศษเป็นผ้าจริง (รูปจากเจ้าของ 2 ธ.ค. 2569 ชื่อแปลจากป้ายร้าน) เหลือริบบิ้นที่ยังเป็นตัวอย่าง  หน้า fabrics.html ขึ้นป้ายข้อมูลตัวอย่างเฉพาะหมวดที่อยู่ในรายการนี้
 // แต่ละสีใส่ photo เป็นพาธรูปผ้าจริงได้  หน้า fabrics.html ใช้รูปก่อน hex
-const FABRIC_SAMPLE_GROUPS = ['mochiFur', 'ribbon'];
+const FABRIC_SAMPLE_GROUPS = ['ribbon'];
 
 const FABRIC_SKIN = [
     // ชุดเบส (รูปเดี่ยวจากเจ้าของ) ไว้บนสุด  เจ้าของสั่ง 2 ธ.ค. 2569
@@ -217,14 +217,47 @@ const FABRIC_HAIR = [
 ];
 
 const FABRIC_MOCHI_FUR = [
-    { code: "MF-01", name: "สีขาว", hex: "#FFFFFF", available: true },
-    { code: "MF-02", name: "สีครีม", hex: "#FFF3DC", available: true },
-    { code: "MF-03", name: "สีเหลืองอ่อน", hex: "#FFE082", available: true },
-    { code: "MF-04", name: "สีส้ม", hex: "#FF8A3D", available: true },
-    { code: "MF-05", name: "สีชมพู", hex: "#F48FB1", available: true },
-    { code: "MF-06", name: "สีน้ำตาลอ่อน", hex: "#C68E5B", available: true },
-    { code: "MF-07", name: "สีน้ำตาล", hex: "#8B5A2B", available: true },
-    { code: "MF-08", name: "สีน้ำตาลเข้ม", hex: "#5D3A1A", available: true },
+    { code: "MF-01", name: "สีขาวธรรมชาติ", hex: "#ECE8EC", available: true, photo: "images/fabrics/fur/mf-01.webp" },
+    { code: "MF-02", name: "สีกรมท่า", hex: "#0F151F", available: true, photo: "images/fabrics/fur/mf-02.webp" },
+    { code: "MF-03", name: "สีเขียวหญ้า", hex: "#55A31F", available: true, photo: "images/fabrics/fur/mf-03.webp" },
+    { code: "MF-04", name: "สีส้ม", hex: "#F78C7D", available: true, photo: "images/fabrics/fur/mf-04.webp" },
+    { code: "MF-05", name: "สีแดงสด", hex: "#D00F18", available: true, photo: "images/fabrics/fur/mf-05.webp" },
+    { code: "MF-06", name: "สีเขียวถั่ว", hex: "#A3BDAC", available: true, photo: "images/fabrics/fur/mf-06.webp" },
+    { code: "MF-07", name: "สีชมพูถั่วแดง", hex: "#D59F9E", available: true, photo: "images/fabrics/fur/mf-07.webp" },
+    { code: "MF-08", name: "สีชมพู", hex: "#FCD3E6", available: true, photo: "images/fabrics/fur/mf-08.webp" },
+    { code: "MF-09", name: "สีชมพูเกาหลี", hex: "#EDB2B2", available: true, photo: "images/fabrics/fur/mf-09.webp" },
+    { code: "MF-10", name: "สีดำ", hex: "#060705", available: true, photo: "images/fabrics/fur/mf-10.webp" },
+    { code: "MF-11", name: "สีเหลือง", hex: "#F5EB8B", available: true, photo: "images/fabrics/fur/mf-11.webp" },
+    { code: "MF-12", name: "สีน้ำตาลอมเหลือง", hex: "#A56E4B", available: true, photo: "images/fabrics/fur/mf-12.webp" },
+    { code: "MF-13", name: "สีเหลืองขมิ้น", hex: "#D09224", available: true, photo: "images/fabrics/fur/mf-13.webp" },
+    { code: "MF-14", name: "สีคาราเมล", hex: "#5F351E", available: true, photo: "images/fabrics/fur/mf-14.webp" },
+    { code: "MF-15", name: "สีแดงไวน์", hex: "#5C070B", available: true, photo: "images/fabrics/fur/mf-15.webp" },
+    { code: "MF-16", name: "สีน้ำเงินรอยัล", hex: "#142982", available: true, photo: "images/fabrics/fur/mf-16.webp" },
+    { code: "MF-17", name: "สีเทากลาง", hex: "#AFA6B2", available: true, photo: "images/fabrics/fur/mf-17.webp" },
+    { code: "MF-18", name: "สีกาแฟ", hex: "#30231E", available: true, photo: "images/fabrics/fur/mf-18.webp" },
+    { code: "MF-19", name: "สีกากี", hex: "#93786A", available: true, photo: "images/fabrics/fur/mf-19.webp" },
+    { code: "MF-20", name: "สีเทาอมฟ้า", hex: "#667E9B", available: true, photo: "images/fabrics/fur/mf-20.webp" },
+    { code: "MF-21", name: "สีส้มสด", hex: "#EB4212", available: true, photo: "images/fabrics/fur/mf-21.webp" },
+    { code: "MF-22", name: "สีบานเย็น", hex: "#DD4A82", available: true, photo: "images/fabrics/fur/mf-22.webp" },
+    { code: "MF-23", name: "สีชมพูพลัม", hex: "#DD6488", available: true, photo: "images/fabrics/fur/mf-23.webp" },
+    { code: "MF-24", name: "สีครีมเหลือง", hex: "#DFC9B7", available: true, photo: "images/fabrics/fur/mf-24.webp" },
+    { code: "MF-25", name: "สีครีม", hex: "#E3D7CF", available: true, photo: "images/fabrics/fur/mf-25.webp" },
+    { code: "MF-26", name: "สีเขียวเข้ม", hex: "#0E2420", available: true, photo: "images/fabrics/fur/mf-26.webp" },
+    { code: "MF-27", name: "สีชมพูเข้ม", hex: "#E1648A", available: true, photo: "images/fabrics/fur/mf-27.webp" },
+    { code: "MF-28", name: "สีชมพูผิว", hex: "#D5B0B2", available: true, photo: "images/fabrics/fur/mf-28.webp" },
+    { code: "MF-29", name: "สีแดงอมชมพู", hex: "#B64F59", available: true, photo: "images/fabrics/fur/mf-29.webp" },
+    { code: "MF-30", name: "สีม่วงอ่อน", hex: "#D8ACDF", available: true, photo: "images/fabrics/fur/mf-30.webp" },
+    { code: "MF-31", name: "สีเทาเข้ม", hex: "#847F91", available: true, photo: "images/fabrics/fur/mf-31.webp" },
+    { code: "MF-32", name: "สีครีมเข้ม", hex: "#D4CAC1", available: true, photo: "images/fabrics/fur/mf-32.webp" },
+    { code: "MF-33", name: "สีฟ้าน้ำเข้ม", hex: "#58D5DC", available: true, photo: "images/fabrics/fur/mf-33.webp" },
+    { code: "MF-34", name: "สีชมพูอ่อน", hex: "#F6A9BE", available: true, photo: "images/fabrics/fur/mf-34.webp" },
+    { code: "MF-35", name: "สีฟ้าน้ำ", hex: "#A5F4E9", available: true, photo: "images/fabrics/fur/mf-35.webp" },
+    { code: "MF-36", name: "สีฟ้า", hex: "#BEE3F2", available: true, photo: "images/fabrics/fur/mf-36.webp" },
+    { code: "MF-37", name: "สีน้ำตาลอูฐ", hex: "#B9916E", available: true, photo: "images/fabrics/fur/mf-37.webp" },
+    { code: "MF-38", name: "สีแดงแตงโม", hex: "#EF546B", available: true, photo: "images/fabrics/fur/mf-38.webp" },
+    { code: "MF-39", name: "สีบานเย็นสด", hex: "#F9427B", available: true, photo: "images/fabrics/fur/mf-39.webp" },
+    { code: "MF-40", name: "สีฟ้าสด", hex: "#77C2E4", available: true, photo: "images/fabrics/fur/mf-40.webp" },
+    { code: "MF-41", name: "สีแอปริคอท", hex: "#F7D0B9", available: true, photo: "images/fabrics/fur/mf-41.webp" },
 ];
 
 const FABRIC_RIBBON = [

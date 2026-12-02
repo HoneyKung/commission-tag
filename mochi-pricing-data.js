@@ -5,7 +5,7 @@
        โครงเดียวกับ pricing-data.js เฉพาะค่าที่ estimate-script.js ใช้
        ห้ามมีข้อมูลแอดมิน (targetMargin, wageComparisons, internalNote) และแอดมินไม่โหลดไฟล์นี้ */
     window.MOFYCH_PRICING = {
-        version: 'mochi-v3',
+        version: 'mochi-v4',
         modelName: 'ก้อนขนโมจิ',
         basePrice: 1000,
         cardTypeLabel: 'พวงกุญแจ',
@@ -119,6 +119,10 @@
             wings: {
                 label: 'ปีก', price: 100,
                 publicDescription: 'เพิ่มปีก 1 คู่'
+            },
+            firstDiscount: {
+                label: 'ส่วนลดตัวแรก', price: -100,
+                publicDescription: 'ตัวที่สองราคาปกติ'
             }
         },
         // ของเสริมที่นับเป็นจำนวน: ราคา = จำนวน x price (ช่อง data-count-extra ใน mochi.html)

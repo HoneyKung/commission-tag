@@ -224,13 +224,15 @@
             // customPrice ที่ยังไม่มีราคาเลย (ปีก) ไม่บวกเงิน ไม่ขึ้น "+0 บาท"
             const open = Boolean(extra.customPrice) && !price;
             if (open) extraOpen = true;
+            // ราคาติดลบคือส่วนลด (ส่วนลดตัวแรกของหน้าโมจิ) จึงไม่เติมเครื่องหมาย + นำหน้า
+            const priceText = open ? '' : `${price < 0 ? price : '+' + price} บาท`;
             exactAdd += price;
-            selections.push(open ? extra.label : `${extra.label} +${price} บาท`);
+            selections.push(priceText ? `${extra.label} ${priceText}` : extra.label);
             if (extra.customPrice) artistAdd += price;
             else extraTotal += price;
             extraDetails.push({
                 title: extra.label,
-                priceLabel: open ? '' : `+${price} บาท`,
+                priceLabel: priceText,
                 description: extra.publicDescription || ''
             });
         });

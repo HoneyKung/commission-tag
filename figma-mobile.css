@@ -1,0 +1,321 @@
+/* ============================================================
+   MOFYCH — หน้าแรกแบบมือถือ + หยุดอนิเมชันนอกจอ
+   โหลดต่อจาก figma-anim.css ใน index.template.html
+   ============================================================ */
+
+/* ---------- หยุดอนิเมชันนอกจอ (ทุกขนาดจอ) ----------
+   figma-anim.js ใส่คลาส .is-off ให้โซนที่อยู่นอกจอ (เผื่อขอบ ~200px)
+   ใช้รายการ selector ชุดเดียวกับ .stage.is-switching ใน figma-anim.css */
+.stage .is-off.auline,
+.stage .is-off .auline,
+.stage .is-off .spinring,
+.stage .is-off.tiltcard,
+.stage .is-off.b-drift,
+.stage .is-off .b-drift,
+.stage .is-off.bgstar,
+.stage .is-off .bgstar,
+.stage .is-off.shootstar,
+.stage .is-off .shootstar,
+.stage .is-off.card,
+.stage .is-off .goldshine i,
+.stage .is-off .wordshine i,
+.stage .is-off .wordspark,
+.stage .is-off#pcBg1,
+.stage .is-off#pcBg2,
+.stage .is-off#pcCloud1 .ly,
+.stage .is-off#pcCloudBottom,
+.stage .is-off#pcTopStar,
+.stage .is-off#pcLogoHead .ly,
+.stage .is-off#pcRope.rope-hint-glow [id="Ellipse 31_2"] circle {
+    animation-play-state: paused;
+}
+
+/* ============================================================
+   โหมดมือถือ (<= 767px) — คอลัมน์เดียวกว้าง 680 (x 620..1300)
+   768px ขึ้นไปไม่แตะแม้แต่พิกเซลเดียว
+   ============================================================ */
+@media (max-width: 767px) {
+    html {
+        overflow-x: clip;
+    }
+
+    /* เลื่อนเวทีให้กึ่งกลางเฟรม (x=960) อยู่กลางจอตาม --fit */
+    .stage {
+        left: calc(50% - 960px * var(--fit, 1));
+    }
+
+    /* ---------- พื้นหลัง hero ขยายครอบคลุมถึงฟอร์ม (y 0..1500) ---------- */
+    #pcHeroBg .ly {
+        transform-origin: 0 0;
+        transform: scaleY(1.442);
+    }
+
+    #pcHeroBgMenu .ly {
+        transform-origin: 0 0;
+        transform: scaleY(1.18);
+    }
+
+    /* ---------- ของประดับที่ไม่จำเป็นหรือกว้างล้นคอลัมน์บนมือถือ ---------- */
+    #pcCard1,
+    #pcCard2,
+    #pcCard3,
+    #pcCardC,
+    #pcCardD,
+    #tiltC,
+    #tiltD,
+    #pcStampInk,
+    #pcStampStick,
+    #pcPen,
+    #pcCloud1,
+    #pcGoldLine {
+        display: none;
+    }
+
+    /* ปิดแอนิเมชันแผ่นพื้นหลังใหญ่เพื่อลดภาระบนมือถือ */
+    #pcBg1,
+    #pcBg2 {
+        animation: none;
+    }
+
+    /* ---------- ของประดับในโซน hero ---------- */
+    #pcDotRing {
+        left: 490px;
+        top: 240px;
+    }
+
+    #pcStarLine {
+        left: 260px;
+        top: -30px;
+    }
+
+    #pcBg2 {
+        left: 400px;
+        top: 380px;
+    }
+
+    #pcBg1 {
+        left: 420px;
+        top: 520px;
+    }
+
+    #pcCloud2 {
+        left: 860px;
+        top: -46.2px;
+    }
+
+    #pcSpin {
+        left: -280px;
+        top: 540px;
+    }
+
+    #pcHeroStars {
+        left: 400px;
+        top: -20px;
+    }
+
+    #pcStarDrop {
+        left: 180px;
+        top: -20px;
+    }
+
+    /* ---------- (ก) เชือก + โลโก้ + ปุ่มสำรวจชิ้นงาน / ซีนเมนู ---------- */
+    #pcRope {
+        left: 626px;
+    }
+
+    #ropeHit {
+        left: 631px;
+    }
+
+    #pcLogoHead {
+        left: 847.3px;
+        top: 80.5px;
+        transform-origin: 112.7px 107.6px;
+    }
+
+    #pcLogoWord {
+        left: 371px;
+        top: -95px;
+    }
+
+    #pcBrand {
+        left: 371px;
+        top: -95px;
+    }
+
+    #pcHeroMenu {
+        left: 380px;
+        top: -65px;
+    }
+
+    /* ---------- (ข) ฟอร์มลงชื่อฝากแทคทั้งใบ (กว้าง 634.8 กลางคอลัมน์ 680) ---------- */
+    #pcForm {
+        left: -435.4px;
+        top: 633px;
+    }
+
+    #pcSeal {
+        left: 1048.7px;
+        top: 1217.5px;
+    }
+
+    #pcTopStar {
+        left: -435.4px;
+        top: 633px;
+    }
+
+    #pcAdmin {
+        left: -520px;
+        top: 775px;
+    }
+
+    .stage[data-scene='menu'] #pcForm,
+    .stage[data-scene='menu'] #pcSeal {
+        transform: translate(0px, 40px) rotate(11deg) scale(0.84);
+    }
+
+    .stage[data-scene='menu'] #pcAdmin {
+        transform: translate(-20px, 40px);
+    }
+
+    /* ---------- (ค) Cotton Doll และ (ง) OC โมจิ ---------- */
+    #products {
+        top: 1475px;
+    }
+
+    #pcProduct {
+        top: 435px;
+    }
+
+    #lyProductBg {
+        transform-origin: 0 1040px;
+        transform: scaleY(1.22);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 36.12%, #000 41%);
+        mask-image: linear-gradient(to bottom, transparent 36.12%, #000 41%);
+    }
+
+    #pcWordCotton {
+        left: 435px;
+        top: -410px;
+        z-index: 3;
+    }
+
+    #pcWordCotton text {
+        font-size: 140px;
+        stroke-width: 3.4px;
+        white-space: normal !important;
+    }
+
+    #pcPhoto2 .ly,
+    #pcPhoto3 .ly {
+        width: 1440px;
+        height: 2159.25px;
+    }
+
+    #pcPhoto2 {
+        left: 365px;
+        top: 505px;
+    }
+
+    #pcPhoto3 {
+        left: 535px;
+        top: 385px;
+    }
+
+    #pcProdStar1 {
+        left: 580px;
+        top: -400px;
+    }
+
+    #pcCount1 {
+        left: 377px;
+        top: 492px;
+        z-index: 3;
+    }
+
+    #pcCount2 {
+        left: -264px;
+        top: 775px;
+        z-index: 3;
+    }
+
+    #pcStar11 {
+        left: 270px;
+        top: 345px;
+    }
+
+    #pcWordOcMochi {
+        left: -400px;
+        top: 455px;
+    }
+
+    #pcWordOcMochi text {
+        font-size: 140px;
+    }
+
+    #pcProdStar2 {
+        left: -400px;
+        top: 440px;
+    }
+
+    /* ---------- (จ) ตรวจสอบ / แก้ไขฝากแทค (ขยาย 470.7 -> 634.8 เท่าฟอร์ม) ---------- */
+    #lookup {
+        left: 642.6px;
+        top: 2680px;
+        width: 470.7px;
+        transform-origin: 0 0;
+        transform: scale(1.34863);
+    }
+
+    /* ---------- (ฉ) MOFYCH ท้ายหน้า (ยึดขอบล่างเวทีให้ไหลตาม #lookup) ---------- */
+    #pcEditBg {
+        top: auto;
+        bottom: 0;
+        height: var(--scene-main);
+        pointer-events: none;
+    }
+
+    #pcEditBg .ly {
+        top: 0;
+        height: var(--scene-main);
+    }
+
+    #pcMofych {
+        top: auto;
+        bottom: 130px;
+        height: 1583.45px;
+        pointer-events: none;
+    }
+
+    #pcMofych .ly {
+        left: 432px;
+        top: 0;
+        width: 1056px;
+        height: 1583.45px;
+    }
+
+    #pcCloudBottom {
+        left: 488px;
+        top: auto;
+        bottom: 20px;
+        width: 944px;
+        height: 196px;
+        pointer-events: none;
+    }
+
+    /* ---------- เมนูลอยและแจ้งเตือนบนจอเล็ก ---------- */
+    .dock {
+        width: 300px;
+    }
+
+    .toast-container {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .toast {
+        max-width: calc(100vw - 24px);
+        font-size: 15px;
+        padding: 5px 16px;
+    }
+}

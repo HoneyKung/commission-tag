@@ -301,9 +301,11 @@
             if (clientX != null) {
                 /* .stage ถูกย่อด้วย scale(--fit) → ต้องหารกลับก่อนเทียบพิกัดเฟรม */
                 var r = stage.getBoundingClientRect();
-                var f = r.width / 1920;
+                var f = parseFloat(getComputedStyle(document.documentElement)
+                    .getPropertyValue('--fit')) || (r.width / (stage.offsetWidth || 1920));
                 if (f) {
-                    var v = (((clientX - r.left) / f) - P1X) * KICK_GAIN;
+                    var starX = pc.offsetLeft + (P1X - 122);
+                    var v = (((clientX - r.left) / f) - starX) * KICK_GAIN;
                     w1 += v > KICK_MAX ? KICK_MAX : (v < -KICK_MAX ? -KICK_MAX : v);
                 }
             } else {
@@ -540,6 +542,8 @@
         paint();
 
         function step() {
+            if (document.hidden || cards[0].classList.contains('is-off') ||
+                cards[0].getClientRects().length === 0) return;
             /* หาใบที่อยู่ช่อง 1 กับช่อง 2 ก่อน เพื่อใส่ท่าให้ถูกใบ */
             var top = slot.indexOf(1), mid = slot.indexOf(2);
 
@@ -706,7 +710,7 @@
         var IN = 520, OUT = 400;         /* ต้องตรงกับ star-in / star-out ใน CSS */
         var LINE_ODDS = 0.18;            /* โอกาสได้ดาวแบบเส้น (ตัวอย่างมี 1 ใน 6) */
         var FAR = 150;                   /* ห้ามเกิดใกล้ดวงที่ยังอยู่ในโซนเดียวกันเกินกว่านี้ */
-        var EDGE = 300;                  /* เผื่อขอบจอกี่ px ค่อยหยุดปล่อยดาวในโซนที่พ้นไป */
+        var EDGE = 200;                  /* เผื่อขอบจอกี่ px ค่อยหยุดปล่อยดาวในโซนที่พ้นไป */
 
         /* ขนาดเป็น "ชั้น" ไม่ใช่ช่วงต่อเนื่อง
            ดูจากไฟล์ตัวอย่าง: กว้าง 68 / 45 / 23 / 23 / 23 / 20
@@ -857,9 +861,11 @@
         /* โซนที่เลื่อนพ้นจอไปแล้วหยุดปล่อยดาว — ดวงที่ค้างอยู่ปล่อยให้หมดอายุเอง
            ไม่งั้นทั้งหน้ามีดาววิ่งอยู่ 17 ดวงตลอดเวลาทั้งที่มองเห็นทีละโซน */
         function onScreen(z) {
-            var top = z.area[1] * fit, bot = z.area[3] * fit;
-            return bot > window.scrollY - EDGE &&
-                top < window.scrollY + window.innerHeight + EDGE;
+            if (z.el.getClientRects().length === 0) return false;
+            if (z.el.closest && z.el.closest('.is-off')) return false;
+            var rect = z.el.getBoundingClientRect();
+            var top = rect.top + z.area[1] * fit, bot = rect.top + z.area[3] * fit;
+            return bot > -EDGE && top < window.innerHeight + EDGE;
         }
 
         /* ปล่อยเป็นสายพาน ไม่ใช่ล็อกช่องแล้วรอช่องว่าง
@@ -1019,7 +1025,10 @@
         }
 
         (function tick() {
-            spawn();
+            if (!document.hidden && !box.classList.contains('is-off') &&
+                box.getClientRects().length > 0) {
+                spawn();
+            }
             setTimeout(tick, span(EVERY[0], EVERY[1]));
         }());
     }());
@@ -1090,7 +1099,9 @@
 
         setInterval(function () {
             /* ไม่ต้องทำงานตอนไม่มีใครดู — .is-live คือ hero ยังอยู่บนจอ (ส่วนที่ 9) */
-            if (document.hidden || !stage.classList.contains('is-live')) return;
+            if (document.hidden || !stage.classList.contains('is-live') ||
+                cards[0].el.classList.contains('is-off') ||
+                cards[0].el.getClientRects().length === 0) return;
             swap(cards[turn]);
             turn = (turn + 1) % cards.length;
         }, EVERY);
@@ -1147,7 +1158,9 @@
         window.addEventListener('scroll', function () {
             /* เลื่อนพ้น hero ไปแล้วไม่ต้องคิดต่อ — .is-live คือ hero ยังอยู่บนจอ (ส่วนที่ 9)
                ค่าค้างไว้เท่าเดิม พอเลื่อนกลับขึ้นมาก็ไล่ตามให้ทันเอง */
-            if (!stage.classList.contains('is-live')) return;
+            if (!stage.classList.contains('is-live') ||
+                el.classList.contains('is-off') ||
+                el.getClientRects().length === 0) return;
             want = target();
             if (!running) {
                 running = true;
@@ -1419,6 +1432,71 @@
         new IntersectionObserver(function (es) {
             stage.classList.toggle('is-live', es[0].isIntersecting);
         }, { rootMargin: '600px' }).observe(mark);
+    }());
+
+    /* ============================================================
+       ส่วนที่ 25 — หยุดอนิเมชันนอกจอด้วย IntersectionObserver (ทุกขนาดจอ)
+
+       แบ่งเป็น 3 โซน: hero · สินค้า · ตรวจสอบและท้ายหน้า
+       โซนที่ไม่อยู่ในจอ (เผื่อขอบ 200px) จะถูกใส่คลาส .is-off
+       ============================================================ */
+    (function offscreenZones() {
+        if (!window.IntersectionObserver) return;
+
+        function toggleList(ids, cls, on) {
+            for (var i = 0; i < ids.length; i++) {
+                var el = document.getElementById(ids[i]);
+                if (el) el.classList.toggle(cls, on);
+            }
+        }
+
+        function watchZone(targets, onVisibleChange) {
+            var els = targets.filter(Boolean);
+            if (!els.length) return;
+            var flags = [];
+            for (var i = 0; i < els.length; i++) flags.push(false);
+            var io = new IntersectionObserver(function (entries) {
+                for (var j = 0; j < entries.length; j++) {
+                    var idx = els.indexOf(entries[j].target);
+                    if (idx >= 0) flags[idx] = entries[j].isIntersecting;
+                }
+                var visible = false;
+                for (var k = 0; k < flags.length; k++) {
+                    if (flags[k]) { visible = true; break; }
+                }
+                onVisibleChange(visible);
+            }, { rootMargin: '200px' });
+            for (var m = 0; m < els.length; m++) io.observe(els[m]);
+        }
+
+        var heroIds = [
+            'pcRope', 'pcBrand', 'pcLogoWord', 'pcLogoHead',
+            'pcHeroStars', 'pcStarDrop', 'pcCard1', 'pcCard2', 'pcCard3',
+            'pcForm', 'pcCardC', 'pcCardD', 'pcSpin', 'pcBg1', 'pcBg2',
+            'pcCloud1', 'pcTopStar', 'pcStarLine'
+        ];
+        watchZone([
+            document.getElementById('ropeHit'),
+            document.getElementById('pcPaper')
+        ], function (visible) {
+            toggleList(heroIds, 'is-off', !visible);
+        });
+
+        watchZone([
+            document.getElementById('products'),
+            document.querySelector('#pcPhoto2 rect'),
+            document.getElementById('countLeft'),
+            document.querySelector('#pcWordOcMochi text')
+        ], function (visible) {
+            toggleList(['pcProduct', 'pcCount1', 'pcCount2'], 'is-off', !visible);
+        });
+
+        watchZone([
+            document.getElementById('lookup'),
+            document.getElementById('pcCloudBottom')
+        ], function (visible) {
+            toggleList(['lookup', 'pcCloudBottom', 'pcMofych', 'pcEditBg'], 'is-off', !visible);
+        });
     }());
 
 }());

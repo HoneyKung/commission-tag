@@ -27,6 +27,7 @@
 
        อยากให้เร็ว/ช้ากว่านี้ แก้เลขนี้ตัวเดียวพอ (หน่วยเป็นพิกัดเฟรม Figma) */
     var HERO_EXIT = 487;
+    var MOBILE_HERO_EXIT = 1250;
 
     /* ---------- ย่อทั้งหน้าให้พอดีจอ ----------
        เฟรม Figma กว้าง 1920 แต่พื้นที่จริงของเบราว์เซอร์มักไม่ถึง
@@ -35,10 +36,35 @@
 
        ใช้ clientWidth เพราะไม่รวมแถบเลื่อนแนวตั้ง จะได้ไม่ล้นออกด้านข้าง */
     var FRAME_W = 1920;
+    var MOBILE_COL_W = 680;
+    var MOBILE_LOOKUP_SCALE = 634.8 / 470.7;
+    var MOBILE_MIN_H = 3310;
+    var MOBILE_FOOTER_H = 290;
+    var mobileMQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
+    function isMobile() {
+        return !!(mobileMQ && mobileMQ.matches);
+    }
 
     function applyFit() {
-        var f = document.documentElement.clientWidth / FRAME_W;
+        var cw = document.documentElement.clientWidth;
+        var f;
+        if (isMobile()) {
+            f = cw / MOBILE_COL_W;
+            document.documentElement.style.setProperty('--fit', f);
+            var lookup = document.getElementById('lookup');
+            var h = lookup
+                ? Math.max(MOBILE_MIN_H, Math.ceil(lookup.offsetTop + lookup.offsetHeight * MOBILE_LOOKUP_SCALE + MOBILE_FOOTER_H))
+                : MOBILE_MIN_H;
+            stage.style.height = h + 'px';
+            stage.style.left = (cw / 2 - 960 * f) + 'px';
+            if (fitBox) fitBox.style.height = (h * f) + 'px';
+            return;
+        }
+        f = cw / FRAME_W;
         document.documentElement.style.setProperty('--fit', f);
+        stage.style.height = '';
+        stage.style.left = '';
         /* ความสูงหน้าเท่ากันทั้งสองซีนแล้ว (เลิกดันเซกชันล่าง) */
         if (fitBox) fitBox.style.height = (2879 * f) + 'px';
     }
@@ -46,6 +72,18 @@
         applyFit();
         onScroll();
     });
+    if (mobileMQ && mobileMQ.addEventListener) {
+        mobileMQ.addEventListener('change', function () {
+            applyFit();
+            onScroll();
+        });
+    }
+    var lookupBox = document.getElementById('lookup');
+    if (lookupBox && window.ResizeObserver) {
+        new ResizeObserver(function () {
+            if (isMobile()) applyFit();
+        }).observe(lookupBox);
+    }
     applyFit();
 
     /* ---------- เชือก: สลับซีน ---------- */
@@ -118,7 +156,7 @@
            ซึ่งย่อไปแล้วตาม --fit → ต้องคูณก่อนเทียบ ไม่งั้นไม่มีวันถึงเกณฑ์ */
         var f = parseFloat(getComputedStyle(document.documentElement)
             .getPropertyValue('--fit')) || 1;
-        var heroH = HERO_EXIT * f;
+        var heroH = (isMobile() ? MOBILE_HERO_EXIT : HERO_EXIT) * f;
 
         /* ทั้ง dock และการยุบซีนเมนูใช้เส้นเดียวกัน = เกิดพร้อมกันเสมอ
            ห้ามบวก innerHeight เพราะ hero ที่ย่อแล้วมักเตี้ยกว่า viewport
@@ -183,10 +221,12 @@
         /* ดูจาก "กลางจอ" ว่าตอนนี้กำลังอ่านเซกชันไหนอยู่
            ถ้าดูจากขอบบนจะเปลี่ยนช้าไป — ตอนที่บล็อกค้นหาเต็มจอแล้ว
            ขอบบนยังค้างอยู่ในโซนสินค้า ป้ายก็ยังยื่นผิดช่อง */
+        var topProduct = isMobile() ? 1475 : SECTION_TOP.product;
+        var topEdit = isMobile() ? 2650 : SECTION_TOP.edit;
         var y = window.scrollY + window.innerHeight / 2;
         var n = 0;                                  // 0 = ยังอยู่ใน hero ไม่มีป้ายไหนยื่น
-        if (y >= SECTION_TOP.edit * f) n = 2;
-        else if (y >= SECTION_TOP.product * f) n = 1;
+        if (y >= topEdit * f) n = 2;
+        else if (y >= topProduct * f) n = 1;
 
         [1, 2, 3, 4].forEach(function (i) {
             var on = i === n;
@@ -337,6 +377,7 @@
        script.js ผูก DOMContentLoaded ไว้ก่อนไฟล์นี้ → renderProductSelect() เสร็จแล้ว */
     document.addEventListener('DOMContentLoaded', function () {
         paintCounters();
+        applyFit();
         onScroll();
     });
 
@@ -365,7 +406,13 @@
 
     /* ข้อมูลจาก Google Sheets มาถึงทีหลัง (fetchRegistrations) → เขียนตัวนับใหม่ */
     wrap('renderProducts', paintCounters);
-    wrap('displayResults', paintRows);
+    wrap('toggleForgotEmail', function () {
+        if (isMobile()) applyFit();
+    });
+    wrap('displayResults', function () {
+        paintRows();
+        if (isMobile()) applyFit();
+    });
     /* showAddMore ของเดิมใช้ scrollIntoView ซึ่งไม่รู้จัก transform เหมือนกัน
        ปล่อยให้มันทำงานตามเดิมแล้วค่อยเลื่อนซ้ำให้ถูกที่ */
     wrap('showAddMore', function () { goTo('#hero'); });

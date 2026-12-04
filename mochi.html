@@ -15,7 +15,7 @@
          Piazzolla ต้องระบุ opsz,wght@30,800 เพื่อให้ได้ทรงพาดหัวเหมือน Figma -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Kanit:wght@200;300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;800;900&family=Piazzolla:opsz,wght@30,800&display=swap">
-    <link rel="stylesheet" href="estimate-style.css?v=20">
+    <link rel="stylesheet" href="estimate-style.css?v=21">
     <link rel="stylesheet" href="mf-dock.css?v=4">
 </head>
 
@@ -95,7 +95,16 @@
                     <legend><b>05</b> ของเสริม</legend>
                     <div class="addon-grid">
                         <label class="addon"><input type="checkbox" data-extra="extraHairColor"><span>สีผมมากกว่า 1 สี<em>+100</em></span></label>
-                        <label class="addon"><input type="checkbox" data-extra="extraEmbroidery"><span>ปักนอกเหนือจากลายเริ่มต้น (หน้าสัตว์ อุ้งมือ หน้าตัว)<em>+50</em></span></label>
+                        <!-- ราคาไม่ตายตัว ใช้แบบเดียวกับ ปักเพิ่มนอกใบหน้า ใน estimate.html: checkbox กับช่องราคาอยู่คนละ <label>
+                             หมายเหตุกิ๊ฟเป็นข้อความของร้าน (เจ้าของ 4 ธ.ค. 2569) ไม่แก้ชื่อรายการ -->
+                        <div class="addon addon--price">
+                            <label class="addon__pick"><input type="checkbox" data-extra="extraEmbroidery"><span>ปักนอกเหนือจากลายเริ่มต้น (หน้าสัตว์ อุ้งมือ หน้าตัว)<em>ขั้นต่ำ +50</em></span></label>
+                            <small class="addon__hint">หมายเหตุ: กิ๊ฟติดผม ทั้งแบบปักลงผมและแบบชิ้นผ้าติดผม คิดรวมในช่องนี้</small>
+                            <label class="addon__price">
+                                <span>ราคาที่ตกลง</span>
+                                <input type="number" data-price-for="extra-extraEmbroidery" min="50" step="10" value="50" aria-label="ราคางานปักนอกเหนือจากลายเริ่มต้น">
+                            </label>
+                        </div>
                         <label class="addon addon--num">
                             <span>หูที่เกิน 1 คู่<em>+140 / คู่</em></span>
                             <input type="number" data-count-extra="extraEars" min="0" max="10" value="0" aria-label="จำนวนหูที่เกิน 1 คู่">
@@ -196,7 +205,7 @@
         </div>
     </div>
 
-    <script src="mochi-pricing-data.js?v=6"></script>
+    <script src="mochi-pricing-data.js?v=7"></script>
     <script src="estimate-script.js?v=26"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>

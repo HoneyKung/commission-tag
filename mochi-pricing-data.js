@@ -5,7 +5,7 @@
        โครงเดียวกับ pricing-data.js เฉพาะค่าที่ estimate-script.js ใช้
        ห้ามมีข้อมูลแอดมิน (targetMargin, wageComparisons, internalNote) และแอดมินไม่โหลดไฟล์นี้ */
     window.MOFYCH_PRICING = {
-        version: 'mochi-v5',
+        version: 'mochi-v6',
         modelName: 'ก้อนขนโมจิ',
         basePrice: 1000,
         cardTypeLabel: 'พวงกุญแจ',
@@ -113,7 +113,7 @@
                 publicDescription: 'เพิ่มสีผมเพื่อถ่ายทอดลายและเอกลักษณ์ของตัวละคร'
             },
             extraEmbroidery: {
-                label: 'ปักนอกเหนือจากลายเริ่มต้น', price: 50,
+                label: 'ปักนอกเหนือจากลายเริ่มต้น', price: 50, customPrice: true, minPrice: 50,
                 publicDescription: 'ลายเริ่มต้นคือหน้าสัตว์ อุ้งมือ และหน้าตัว'
             },
             wings: {

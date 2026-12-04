@@ -182,11 +182,14 @@
            'สั้น' ราคา 0 การบวกนอกเงื่อนไขจึงไม่กระทบยอดใดๆ */
         if (back.customPrice) artistAdd += backPrice;
         else hairTotal += backPrice;
-        hairDetails.push({
-            title: back.title,
-            priceLabel: backPrice ? `+${backPrice} บาท` : '',
-            description: cardText(back)
-        });
+        // หน้าที่มีผมด้านหลังให้เลือกตัวเดียว (หน้าโมจิ เอาส่วนนี้ออก) ไม่ขึ้นแถวผมหลังบนการ์ด
+        if (config.backHair.length > 1) {
+            hairDetails.push({
+                title: back.title,
+                priceLabel: backPrice ? `+${backPrice} บาท` : '',
+                description: cardText(back)
+            });
+        }
 
         const skinCount = Math.max(0, Number(document.getElementById('extraSkinColors').value) || 0);
         if (skinCount) {

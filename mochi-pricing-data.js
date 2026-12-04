@@ -5,7 +5,7 @@
        โครงเดียวกับ pricing-data.js เฉพาะค่าที่ estimate-script.js ใช้
        ห้ามมีข้อมูลแอดมิน (targetMargin, wageComparisons, internalNote) และแอดมินไม่โหลดไฟล์นี้ */
     window.MOFYCH_PRICING = {
-        version: 'mochi-v6',
+        version: 'mochi-v7',
         modelName: 'ก้อนขนโมจิ',
         basePrice: 1000,
         cardTypeLabel: 'พวงกุญแจ',
@@ -80,17 +80,8 @@
             }
         ],
         backHair: [
-            { id: 'short', tier: 0, price: 0, title: 'ผมหลังสั้น', description: '', cardDescription: 'ผมหลังสั้น ตัดแต่งได้', publicDescription: '' },
-            {
-                id: 'wig-long', tier: 0, price: 220, title: 'ต่อวิกผมยาว',
-                cardDescription: 'เย็บวิกผมยาวในชั้นผมผ้า',
-                publicDescription: 'เพิ่มความยาวและการทิ้งตัวของเส้นผม เหมาะกับตัวละครที่มีผมยาวพลิ้ว'
-            },
-            {
-                id: 'fabric-long', tier: 0, price: 0, customPrice: true, title: 'ผมยาวจากผ้าทั้งชิ้น',
-                cardDescription: 'ชิ้นผ้าผมยาวตามรูป',
-                publicDescription: 'ให้ทรงผมยาวเป็นชิ้นผ้าเต็มรูป พร้อมปรับน้ำหนักและการตกตัวตามดีไซน์'
-            }
+            // เจ้าของ 4 ธ.ค. 2569 เอาส่วนผมด้านหลังออกจากหน้าโมจิ เหลือค่าเริ่มต้นตัวเดียวให้ estimate-script.js ใช้ (ไม่ขึ้นบนหน้าและการ์ด)
+            { id: 'short', tier: 0, price: 0, title: 'ผมหลังสั้น', description: '', cardDescription: 'ผมหลังสั้น ตัดแต่งได้', publicDescription: '' }
         ],
         patchwork: [
             { id: 'none', price: 0, title: 'ไม่มีงานต่อลาย', publicDescription: '' },

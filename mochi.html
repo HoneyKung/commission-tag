@@ -69,13 +69,12 @@
                     <div class="pick-grid" id="hairDetailChoices"></div>
                 </fieldset>
 
-                <fieldset class="est-card">
-                    <legend><b>03</b> ผมด้านหลัง</legend>
-                    <div class="row-grid" id="backHairChoices"></div>
-                </fieldset>
+                <!-- เอาส่วน ผมด้านหลัง ออก (เจ้าของ 4 ธ.ค. 2569) estimate-script.js ยังต้องหา #backHairChoices จึงเหลือกล่องซ่อนไว้
+                     ข้อมูล backHair ใน mochi-pricing-data.js เหลือแค่ผมหลังสั้นราคา 0 และไม่ขึ้นบนการ์ด -->
+                <div id="backHairChoices" hidden></div>
 
                 <fieldset class="est-card">
-                    <legend><b>04</b> สีผิวและงานต่อลาย</legend>
+                    <legend><b>03</b> สีผิวและงานต่อลาย</legend>
                     <div class="field-grid">
                         <label class="field">
                             <span>จำนวนสีผิวที่เพิ่ม</span>
@@ -92,7 +91,7 @@
                 </fieldset>
 
                 <fieldset class="est-card">
-                    <legend><b>05</b> ของเสริม</legend>
+                    <legend><b>04</b> ของเสริม</legend>
                     <div class="addon-grid">
                         <label class="addon"><input type="checkbox" data-extra="extraHairColor"><span>สีผมมากกว่า 1 สี<em>+100</em></span></label>
                         <!-- ราคาไม่ตายตัว ใช้แบบเดียวกับ ปักเพิ่มนอกใบหน้า ใน estimate.html: checkbox กับช่องราคาอยู่คนละ <label>
@@ -136,7 +135,7 @@
                 </fieldset>
 
                 <fieldset class="est-card">
-                    <legend><b>06</b> ส่วนลด</legend>
+                    <legend><b>05</b> ส่วนลด</legend>
                     <div class="addon-grid">
                         <label class="addon"><input type="checkbox" data-extra="firstDiscount"><span>ส่วนลดตัวแรก (ตัวที่สองราคาปกติ)<em>-100</em></span></label>
                     </div>
@@ -208,8 +207,8 @@
         </div>
     </div>
 
-    <script src="mochi-pricing-data.js?v=7"></script>
-    <script src="estimate-script.js?v=27"></script>
+    <script src="mochi-pricing-data.js?v=8"></script>
+    <script src="estimate-script.js?v=28"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>
 

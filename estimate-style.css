@@ -796,14 +796,13 @@ body.est {
     padding: 0 13px 11px;
 }
 
-/* หมายเหตุของร้านใต้รายการ (กิ๊ฟติดผมในหน้าโมจิ) เห็นตลอด ไม่ต้องติ๊กก่อน */
-.addon__hint {
-    display: block;
-    padding: 0 13px 10px 41px;
-    color: var(--gray);
-    font-size: 13px;
-    font-weight: 300;
-    line-height: 1.5;
+/* ช่องหมายเหตุที่ร้านพิมพ์เองในกล่องกรอกราคา (ปักนอกเหนือของหน้าโมจิ) โผล่เมื่อติ๊กเหมือนช่องราคา */
+.addon--price .addon__note {
+    display: none;
+}
+
+.addon--price:has(input[type="checkbox"]:checked) .addon__note {
+    display: flex;
 }
 
 /* แม่เหล็กเพิ่มเติม — จำนวนกับตำแหน่งอยู่คนละ label ใช้แนวเดียวกับ .addon--price

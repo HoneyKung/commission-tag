@@ -230,10 +230,14 @@
             selections.push(priceText ? `${extra.label} ${priceText}` : extra.label);
             if (extra.customPrice) artistAdd += price;
             else extraTotal += price;
+            // หมายเหตุที่ร้านพิมพ์เอง (ถ้ารายการนั้นมีช่อง data-note-for) ขึ้นบนการ์ดใต้ชื่อ แบบตำแหน่งแม่เหล็ก
+            const noteInput = form.querySelector(`[data-note-for="extra-${input.dataset.extra}"]`);
+            const note = noteInput ? noteInput.value.replace(/\s+/g, ' ').trim() : '';
             extraDetails.push({
                 title: extra.label,
                 priceLabel: priceText,
-                description: extra.publicDescription || ''
+                description: extra.publicDescription || '',
+                note
             });
         });
 
@@ -529,16 +533,16 @@
         if (items.length <= quota) return items;
         /* รายการที่มี note (ตำแหน่งแม่เหล็ก) ต้องได้แถวของตัวเองท้ายสุด ไม่ถูกยุบเข้าบรรทัดสรุป
            ที่เหลือยุบให้พอดีแถวที่เหลือ ไม่มี note = เหมือนเดิมทุกตัว */
-        const noted = items.find(item => item.note);
-        const rows = noted ? items.filter(item => item !== noted) : items;
-        const room = noted ? quota - 1 : quota;
+        const noted = items.filter(item => item.note);
+        const rows = items.filter(item => !item.note);
+        const room = quota - noted.length;
         const rest = rows.slice(room - 1);
         const out = rows.slice(0, room - 1).concat({
             title: `เพิ่มเติมอีก ${rest.length} รายการ`,
             description: rest.map(item => item.title).join(' · '),
             priceLabel: ''
         });
-        return noted ? out.concat(noted) : out;
+        return out.concat(noted);
     }
 
     /* ทรงกรอบภาพจริงจาก path «dollframe» ใน Frame 3.svg — สี่เหลี่ยมที่มุมเว้าเป็นวงโค้งทั้ง 4 มุม

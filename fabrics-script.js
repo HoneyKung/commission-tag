@@ -54,6 +54,17 @@
         return f.name ? f.code + ' ' + f.name : f.code;
     }
 
+    function zhOf(f) {
+        return f && typeof FABRIC_ZH !== 'undefined' && FABRIC_ZH && Object.prototype.hasOwnProperty.call(FABRIC_ZH, f.code)
+            ? FABRIC_ZH[f.code]
+            : '';
+    }
+
+    function briefLabelOf(f) {
+        var zh = zhOf(f);
+        return zh ? labelOf(f) + ' (' + zh + ')' : labelOf(f);
+    }
+
     // มีของก่อน หมดไว้ท้าย  ในกลุ่มเดียวกันคงลำดับจากไฟล์ข้อมูล
     function ordered(list) {
         var avail = list.filter(function (f) { return f.available; });
@@ -140,6 +151,15 @@
                 name.className = 'fab-chip__name';
                 name.textContent = f.name;
                 btn.appendChild(name);
+            }
+
+            var zh = zhOf(f);
+            if (zh) {
+                var zhEl = document.createElement('span');
+                zhEl.className = 'fab-chip__name';
+                zhEl.lang = 'zh-Hans';
+                zhEl.textContent = zh;
+                btn.appendChild(zhEl);
             }
 
             btn.addEventListener('click', function () { toggle(group, f.code); });
@@ -296,15 +316,18 @@
         syncTrayHeight();
     }
 
+    function pickedItems(group) {
+        return groups[group].picked.map(function (code) { return byCode(group, code); }).filter(Boolean);
+    }
+
     function pickedLabels(group) {
-        return groups[group].picked.map(function (code) { return byCode(group, code); })
-            .filter(Boolean).map(labelOf);
+        return pickedItems(group).map(labelOf);
     }
 
     function briefText() {
         var lines = [];
         GROUP_KEYS.forEach(function (g) {
-            var labels = pickedLabels(g);
+            var labels = pickedItems(g).map(briefLabelOf);
             if (labels.length) lines.push(groups[g].label + ' : ' + labels.join(', '));
         });
         return lines.join('\n');

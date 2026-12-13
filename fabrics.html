@@ -59,6 +59,8 @@
                 aria-selected="false" aria-controls="panelHair2">สีผมขนแน่นพิเศษ</button>
             <button type="button" class="fab-tab" role="tab" id="tabMochiFur" data-group="mochiFur"
                 aria-selected="false" aria-controls="panelMochiFur">ผ้าขนนุ่มพิเศษ</button>
+            <button type="button" class="fab-tab" role="tab" id="tabMochiFurShort" data-group="mochiFurShort"
+                aria-selected="false" aria-controls="panelMochiFurShort">ผ้าขนนุ่มพิเศษขนสั้น</button>
             <button type="button" class="fab-tab" role="tab" id="tabRibbon" data-group="ribbon"
                 aria-selected="false" aria-controls="panelRibbon">ริบบิ้นกรอสเกรน</button>
         </div>
@@ -78,6 +80,9 @@
         </section>
         <section class="fab-panel" id="panelMochiFur" role="tabpanel" aria-labelledby="tabMochiFur" hidden>
             <div class="fab-grid" id="gridMochiFur"></div>
+        </section>
+        <section class="fab-panel" id="panelMochiFurShort" role="tabpanel" aria-labelledby="tabMochiFurShort" hidden>
+            <div class="fab-grid" id="gridMochiFurShort"></div>
         </section>
         <section class="fab-panel" id="panelRibbon" role="tabpanel" aria-labelledby="tabRibbon" hidden>
             <div class="fab-grid" id="gridRibbon"></div>
@@ -131,6 +136,7 @@
             <p class="fab-tray__row"><b>สีผม</b><span id="trayHair">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__row" id="rowHair2" hidden><b>สีผมขนแน่นพิเศษ</b><span id="trayHair2">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__row" id="rowMochiFur" hidden><b>ผ้าขนนุ่มพิเศษ</b><span id="trayMochiFur">ยังไม่ได้เลือก</span></p>
+            <p class="fab-tray__row" id="rowMochiFurShort" hidden><b>ผ้าขนนุ่มพิเศษขนสั้น</b><span id="trayMochiFurShort">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__row" id="rowRibbon" hidden><b>ริบบิ้นกรอสเกรน</b><span id="trayRibbon">ยังไม่ได้เลือก</span></p>
             <p class="fab-tray__hint" id="trayHint" hidden></p>
         </div>
@@ -144,8 +150,8 @@
             aria-label="ข้อความบรีฟสีผ้า กดค้างเพื่อคัดลอก"></textarea>
     </aside>
 
-    <script src="fabric-data.js?v=6"></script>
-    <script src="fabrics-script.js?v=5"></script>
+    <script src="fabric-data.js?v=7"></script>
+    <script src="fabrics-script.js?v=6"></script>
     <script src="mf-dock.js?v=6"></script>
 </body>
 

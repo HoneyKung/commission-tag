@@ -1,12 +1,13 @@
 /* ========================================
    MOFYCH Fabric Color Database
    สีผ้าสำหรับ commission ตุ๊กตา
-   แยกหมวด: สีผิว (skin) / สีผม (hair) / สีผมขนแน่นพิเศษ (hair2) / ผ้าขนนุ่มพิเศษ (mochi fur) / ริบบิ้นกรอสเกรน (ribbon)
+   แยกหมวด: สีผิว (skin) / สีผม (hair) / สีผมขนแน่นพิเศษ (hair2) / ผ้าขนนุ่มพิเศษ (mochi fur) / ผ้าขนนุ่มพิเศษขนสั้น (mochi fur short) / ริบบิ้นกรอสเกรน (ribbon)
    ======================================== */
 
 // สีผิว (รูปจากเจ้าของ 14 ธ.ค. 2569) กับสีผม (รูปจากเจ้าของ 2 ธ.ค. 2569) เป็นผ้าจริง  สีผิวรหัสตามเบอร์ในตารางผ้าของร้าน  ชื่อใส่เฉพาะเบอร์ที่มีชื่อ
 // ผ้าผมขนแน่นพิเศษ (FABRIC_HAIR_V2) รูปจากเจ้าของ 2 ธ.ค. 2569 ชื่อแปลจากป้ายร้าน และ tone คือหมวดสีที่หัวงานจัดจากรูป แก้ได้รายสี
 // ผ้าขนนุ่มพิเศษเป็นผ้าจริง (รูปจากเจ้าของ 2 ธ.ค. 2569 ชื่อแปลจากป้ายร้าน) เหลือริบบิ้นที่ยังเป็นตัวอย่าง  หน้า fabrics.html ขึ้นป้ายข้อมูลตัวอย่างเฉพาะหมวดที่อยู่ในรายการนี้
+// ผ้าขนนุ่มพิเศษขนสั้น (FABRIC_MOCHI_FUR_SHORT) รูปจากเจ้าของ 14 ธ.ค. 2569 รหัสตามเบอร์บนป้ายร้าน ชื่อแปลจากป้ายร้าน
 // แต่ละสีใส่ photo เป็นพาธรูปผ้าจริงได้  หน้า fabrics.html ใช้รูปก่อน hex
 const FABRIC_SAMPLE_GROUPS = ['ribbon'];
 
@@ -19,12 +20,12 @@ const FABRIC_SKIN = [
     { code: "SK-016", name: "สีผิวอมแดง", hex: "#D8C6B4", available: true, photo: "images/fabrics/skin-v2/sk-016.webp", tone: "pink" },
     { code: "SK-127", name: "สีขาวอมชมพูจางๆ", hex: "#EAE1D3", available: true, photo: "images/fabrics/skin-v2/sk-127.webp", tone: "neutral" },
     // ตารางผ้าเบอร์ 1-200 (ตารางที่ร้านซื้อจริง เจ้าของส่งใหม่ 14 ธ.ค. 2569)
-    { code: "SK-001", name: "", hex: "#CCD0E0", available: true, photo: "images/fabrics/skin-v2/sk-001.webp", tone: "neutral" },
-    { code: "SK-005", name: "", hex: "#D6B5BF", available: true, photo: "images/fabrics/skin-v2/sk-005.webp", tone: "pink" },
+    { code: "SK-001", name: "สีขาวสว่าง", hex: "#CCD0E0", available: true, photo: "images/fabrics/skin-v2/sk-001.webp", tone: "neutral" },
+    { code: "SK-005", name: "สีชมพูเข้ม", hex: "#D6B5BF", available: true, photo: "images/fabrics/skin-v2/sk-005.webp", tone: "pink" },
     { code: "SK-006", name: "", hex: "#C86F77", available: true, photo: "images/fabrics/skin-v2/sk-006.webp", tone: "pink" },
     { code: "SK-007", name: "", hex: "#B05260", available: true, photo: "images/fabrics/skin-v2/sk-007.webp", tone: "red" },
-    { code: "SK-009", name: "", hex: "#D7BFB9", available: true, photo: "images/fabrics/skin-v2/sk-009.webp", tone: "pink" },
-    { code: "SK-010", name: "", hex: "#B93E5E", available: true, photo: "images/fabrics/skin-v2/sk-010.webp", tone: "pink" },
+    { code: "SK-009", name: "สีชมพูอ่อน", hex: "#D7BFB9", available: true, photo: "images/fabrics/skin-v2/sk-009.webp", tone: "pink" },
+    { code: "SK-010", name: "สีบานเย็น", hex: "#B93E5E", available: true, photo: "images/fabrics/skin-v2/sk-010.webp", tone: "pink" },
     { code: "SK-011", name: "", hex: "#CF4440", available: true, photo: "images/fabrics/skin-v2/sk-011.webp", tone: "red" },
     { code: "SK-012", name: "", hex: "#82191E", available: true, photo: "images/fabrics/skin-v2/sk-012.webp", tone: "red" },
     { code: "SK-013", name: "", hex: "#751F25", available: true, photo: "images/fabrics/skin-v2/sk-013.webp", tone: "red" },
@@ -413,6 +414,55 @@ const FABRIC_MOCHI_FUR = [
     { code: "MF-39", name: "สีบานเย็นสด", hex: "#F9427B", available: true, photo: "images/fabrics/fur/mf-39.webp", tone: "pink" },
     { code: "MF-40", name: "สีฟ้าสด", hex: "#77C2E4", available: true, photo: "images/fabrics/fur/mf-40.webp", tone: "blue" },
     { code: "MF-41", name: "สีแอปริคอท", hex: "#F7D0B9", available: true, photo: "images/fabrics/fur/mf-41.webp", tone: "brown" },
+];
+
+const FABRIC_MOCHI_FUR_SHORT = [
+    { code: "MS-01", name: "สีขาวธรรมชาติ", hex: "#D4D1DD", available: true, photo: "images/fabrics/fur-short/ms-01.webp", tone: "neutral" },
+    { code: "MS-02", name: "สีขาวนม", hex: "#D3C7B8", available: true, photo: "images/fabrics/fur-short/ms-02.webp", tone: "neutral" },
+    { code: "MS-03", name: "สีเหลืองนม", hex: "#D8CCA7", available: true, photo: "images/fabrics/fur-short/ms-03.webp", tone: "yellow" },
+    { code: "MS-04", name: "สีครีม", hex: "#D6C9C0", available: true, photo: "images/fabrics/fur-short/ms-04.webp", tone: "brown" },
+    { code: "MS-05", name: "สีฟ้าเบบี้บลู", hex: "#C4CEE5", available: true, photo: "images/fabrics/fur-short/ms-05.webp", tone: "blue" },
+    { code: "MS-06", name: "สีเหลืองลูกเจี๊ยบ", hex: "#E5D9B0", available: true, photo: "images/fabrics/fur-short/ms-06.webp", tone: "yellow" },
+    { code: "MS-07", name: "สีเขียวถั่ว", hex: "#9DA48E", available: true, photo: "images/fabrics/fur-short/ms-07.webp", tone: "green" },
+    { code: "MS-08", name: "สีเทาเข้ม", hex: "#86858A", available: true, photo: "images/fabrics/fur-short/ms-08.webp", tone: "neutral" },
+    { code: "MS-09", name: "สีชมพูผิว", hex: "#BB8F85", available: true, photo: "images/fabrics/fur-short/ms-09.webp", tone: "pink" },
+    { code: "MS-10", name: "สีเทาอมฟ้า", hex: "#949AAC", available: true, photo: "images/fabrics/fur-short/ms-10.webp", tone: "blue" },
+    { code: "MS-11", name: "สีชมพูกุ้ง", hex: "#DCAB9F", available: true, photo: "images/fabrics/fur-short/ms-11.webp", tone: "pink" },
+    { code: "MS-12", name: "สีชมพูพีชอ่อน", hex: "#E8BFAF", available: true, photo: "images/fabrics/fur-short/ms-12.webp", tone: "pink" },
+    { code: "MS-13", name: "สีชมพูส้ม", hex: "#DB9884", available: true, photo: "images/fabrics/fur-short/ms-13.webp", tone: "orange" },
+    { code: "MS-14", name: "สีชมพูอ่อน", hex: "#D9A79F", available: true, photo: "images/fabrics/fur-short/ms-14.webp", tone: "pink" },
+    { code: "MS-15", name: "สีม่วงอ่อน", hex: "#A898BE", available: true, photo: "images/fabrics/fur-short/ms-15.webp", tone: "purple" },
+    { code: "MS-16", name: "สีชมพูเข้ม", hex: "#D399A7", available: true, photo: "images/fabrics/fur-short/ms-16.webp", tone: "pink" },
+    { code: "MS-17", name: "สีเหลือง", hex: "#EBCD7B", available: true, photo: "images/fabrics/fur-short/ms-17.webp", tone: "yellow" },
+    { code: "MS-18", name: "สีฟ้าน้ำ", hex: "#ADCBC9", available: true, photo: "images/fabrics/fur-short/ms-18.webp", tone: "blue" },
+    { code: "MS-19", name: "สีฟ้าทะเลสาบ", hex: "#8BBDC2", available: true, photo: "images/fabrics/fur-short/ms-19.webp", tone: "blue" },
+    { code: "MS-20", name: "สีเหลืองขมิ้น", hex: "#D27F0E", available: true, photo: "images/fabrics/fur-short/ms-20.webp", tone: "yellow" },
+    { code: "MS-21", name: "สีชมพูลูกท้อ", hex: "#E66B73", available: true, photo: "images/fabrics/fur-short/ms-21.webp", tone: "pink" },
+    { code: "MS-22", name: "สีเทาอ่อน", hex: "#9E9A9D", available: true, photo: "images/fabrics/fur-short/ms-22.webp", tone: "neutral" },
+    { code: "MS-23", name: "สีเหลืองทอง", hex: "#F6C267", available: true, photo: "images/fabrics/fur-short/ms-23.webp", tone: "yellow" },
+    { code: "MS-24", name: "สีกากี", hex: "#594031", available: true, photo: "images/fabrics/fur-short/ms-24.webp", tone: "brown" },
+    { code: "MS-25", name: "สีคาราเมล", hex: "#774220", available: true, photo: "images/fabrics/fur-short/ms-25.webp", tone: "brown" },
+    { code: "MS-26", name: "สีดำ", hex: "#19191B", available: true, photo: "images/fabrics/fur-short/ms-26.webp", tone: "neutral" },
+    { code: "MS-27", name: "สีฟ้า", hex: "#66B1D6", available: true, photo: "images/fabrics/fur-short/ms-27.webp", tone: "blue" },
+    { code: "MS-28", name: "สีแดงสด", hex: "#D5231B", available: true, photo: "images/fabrics/fur-short/ms-28.webp", tone: "red" },
+    { code: "MS-29", name: "สีชมพูกระต่าย", hex: "#CF9892", available: true, photo: "images/fabrics/fur-short/ms-29.webp", tone: "pink" },
+    { code: "MS-30", name: "สีชมพูเกาหลี", hex: "#BA9796", available: true, photo: "images/fabrics/fur-short/ms-30.webp", tone: "pink" },
+    { code: "MS-31", name: "สีเขียวแอปเปิ้ล", hex: "#BED68B", available: true, photo: "images/fabrics/fur-short/ms-31.webp", tone: "green" },
+    { code: "MS-32", name: "สีเขียวมัทฉะ", hex: "#B4D9C0", available: true, photo: "images/fabrics/fur-short/ms-32.webp", tone: "green" },
+    { code: "MS-33", name: "สีบานเย็นสด", hex: "#DB3445", available: true, photo: "images/fabrics/fur-short/ms-33.webp", tone: "pink" },
+    { code: "MS-34", name: "สีแดงหมีสตรอว์เบอร์รี", hex: "#731529", available: true, photo: "images/fabrics/fur-short/ms-34.webp", tone: "red" },
+    { code: "MS-35", name: "สีส้ม", hex: "#EAA483", available: true, photo: "images/fabrics/fur-short/ms-35.webp", tone: "orange" },
+    { code: "MS-36", name: "สีน้ำตาล", hex: "#965A35", available: true, photo: "images/fabrics/fur-short/ms-36.webp", tone: "brown" },
+    { code: "MS-37", name: "สีม่วงน้ำเงิน", hex: "#767AAE", available: true, photo: "images/fabrics/fur-short/ms-37.webp", tone: "purple" },
+    { code: "MS-38", name: "สีชมพูอมม่วง", hex: "#AC7783", available: true, photo: "images/fabrics/fur-short/ms-38.webp", tone: "pink" },
+    { code: "MS-39", name: "สีเขียวอะโวคาโด", hex: "#B5AF6E", available: true, photo: "images/fabrics/fur-short/ms-39.webp", tone: "green" },
+    { code: "MS-40", name: "สีบานเย็น", hex: "#A62669", available: true, photo: "images/fabrics/fur-short/ms-40.webp", tone: "pink" },
+    { code: "MS-41", name: "สีเขียวเข้ม", hex: "#283839", available: true, photo: "images/fabrics/fur-short/ms-41.webp", tone: "green" },
+    { code: "MS-42", name: "สีน้ำตาลอูฐ", hex: "#B2764B", available: true, photo: "images/fabrics/fur-short/ms-42.webp", tone: "brown" },
+    { code: "MS-43", name: "สีน้ำเงินรอยัล", hex: "#4B69C0", available: true, photo: "images/fabrics/fur-short/ms-43.webp", tone: "blue" },
+    { code: "MS-44", name: "สีเขียวหญ้า", hex: "#5E8322", available: true, photo: "images/fabrics/fur-short/ms-44.webp", tone: "green" },
+    { code: "MS-45", name: "สีเขียวน้ำทะเล", hex: "#4B8277", available: true, photo: "images/fabrics/fur-short/ms-45.webp", tone: "green" },
+    { code: "MS-46", name: "สีแดงพลัม", hex: "#B9373E", available: true, photo: "images/fabrics/fur-short/ms-46.webp", tone: "red" },
 ];
 
 const FABRIC_RIBBON = [

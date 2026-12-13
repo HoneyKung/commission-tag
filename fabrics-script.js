@@ -1,6 +1,6 @@
 /* ========================================
    MOFYCH  หน้าเลือกสีผ้าสำหรับลูกค้า
-   อ่าน FABRIC_SKIN FABRIC_HAIR FABRIC_HAIR_V2 FABRIC_MOCHI_FUR FABRIC_RIBBON และ FABRIC_SAMPLE_GROUPS จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
+   อ่าน FABRIC_SKIN FABRIC_HAIR FABRIC_HAIR_V2 FABRIC_MOCHI_FUR FABRIC_MOCHI_FUR_SHORT FABRIC_RIBBON และ FABRIC_SAMPLE_GROUPS จาก fabric-data.js ชุดเดียวกับหน้าแอดมิน colors.html
    หน้านี้ไม่มีรหัสแอดมิน เพราะข้อมูลสีผ้าเสิร์ฟสาธารณะอยู่แล้ว
    ======================================== */
 (function () {
@@ -13,13 +13,14 @@
     var MAX_COMPARE = 4;
 
     // ลำดับของ GROUP_KEYS คือลำดับแท็บ แถบสรุป และข้อความคัดลอก  suffix ใช้ประกอบ id ใน fabrics.html
-    // ผ้าขนนุ่มพิเศษกับริบบิ้นกรอสเกรนไม่มีผลกับราคาในหน้านี้
-    var GROUP_KEYS = ['skin', 'hair', 'hair2', 'mochiFur', 'ribbon'];
+    // ผ้าขนนุ่มพิเศษ ผ้าขนนุ่มพิเศษขนสั้น และริบบิ้นกรอสเกรนไม่มีผลกับราคาในหน้านี้
+    var GROUP_KEYS = ['skin', 'hair', 'hair2', 'mochiFur', 'mochiFurShort', 'ribbon'];
     var groups = {
         skin: { label: 'สีผิว', suffix: 'Skin', list: typeof FABRIC_SKIN !== 'undefined' ? FABRIC_SKIN : [], picked: [] },
         hair: { label: 'สีผม', suffix: 'Hair', list: typeof FABRIC_HAIR !== 'undefined' ? FABRIC_HAIR : [], picked: [] },
         hair2: { label: 'สีผมขนแน่นพิเศษ', suffix: 'Hair2', list: typeof FABRIC_HAIR_V2 !== 'undefined' ? FABRIC_HAIR_V2 : [], picked: [] },
         mochiFur: { label: 'ผ้าขนนุ่มพิเศษ', suffix: 'MochiFur', list: typeof FABRIC_MOCHI_FUR !== 'undefined' ? FABRIC_MOCHI_FUR : [], picked: [] },
+        mochiFurShort: { label: 'ผ้าขนนุ่มพิเศษขนสั้น', suffix: 'MochiFurShort', list: typeof FABRIC_MOCHI_FUR_SHORT !== 'undefined' ? FABRIC_MOCHI_FUR_SHORT : [], picked: [] },
         ribbon: { label: 'ริบบิ้นกรอสเกรน', suffix: 'Ribbon', list: typeof FABRIC_RIBBON !== 'undefined' ? FABRIC_RIBBON : [], picked: [] }
     };
 
@@ -331,8 +332,8 @@
             var labels = pickedLabels(g);
             count += labels.length;
             document.getElementById('tray' + groups[g].suffix).textContent = labels.length ? labels.join(', ') : 'ยังไม่ได้เลือก';
-            // แถวผิวกับผมแสดงเสมอ  แถวผมขนแน่นพิเศษและสองกลุ่มโมจิซ่อนจนกว่าจะเลือกสี
-            if (g === 'hair2' || g === 'mochiFur' || g === 'ribbon') {
+            // แถวผิวกับผมแสดงเสมอ  แถวผมขนแน่นพิเศษ กลุ่มผ้าขนนุ่มพิเศษ และริบบิ้นซ่อนจนกว่าจะเลือกสี
+            if (g === 'hair2' || g === 'mochiFur' || g === 'mochiFurShort' || g === 'ribbon') {
                 document.getElementById('row' + groups[g].suffix).hidden = !labels.length;
             }
         });

@@ -1,0 +1,802 @@
+[
+ {
+  "code": "R1-01",
+  "name": "",
+  "hex": "#E5E7E6",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-01.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R1-02",
+  "name": "",
+  "hex": "#C1C3C4",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-02.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R1-03",
+  "name": "",
+  "hex": "#A6A4A2",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-03.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R1-04",
+  "name": "",
+  "hex": "#7C7B77",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-04.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R1-05",
+  "name": "",
+  "hex": "#E8E4D0",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-05.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R1-06",
+  "name": "",
+  "hex": "#232324",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-06.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R1-07",
+  "name": "",
+  "hex": "#E4D3DC",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-07.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-08",
+  "name": "",
+  "hex": "#E9DBBE",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-08.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R1-09",
+  "name": "",
+  "hex": "#F3D5DF",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-09.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-10",
+  "name": "",
+  "hex": "#BF6668",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-10.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R1-11",
+  "name": "",
+  "hex": "#C0A2A4",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-11.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-12",
+  "name": "",
+  "hex": "#F1A1D9",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-12.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-13",
+  "name": "",
+  "hex": "#DB7F9A",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-13.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-14",
+  "name": "",
+  "hex": "#F79BB0",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-14.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-15",
+  "name": "",
+  "hex": "#EE9AAD",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-15.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-16",
+  "name": "",
+  "hex": "#EF85A1",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-16.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-17",
+  "name": "",
+  "hex": "#FC79B4",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-17.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-18",
+  "name": "",
+  "hex": "#F54E71",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-18.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-19",
+  "name": "",
+  "hex": "#E396AA",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-19.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R1-20",
+  "name": "",
+  "hex": "#F18D9C",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r1-20.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-01",
+  "name": "",
+  "hex": "#DFA1A1",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-01.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-02",
+  "name": "",
+  "hex": "#C4A39C",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-02.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-03",
+  "name": "",
+  "hex": "#BE7A8A",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-03.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-04",
+  "name": "",
+  "hex": "#D56171",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-04.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-05",
+  "name": "",
+  "hex": "#C14E62",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-05.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-06",
+  "name": "",
+  "hex": "#B1526D",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-06.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-07",
+  "name": "",
+  "hex": "#F083BF",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-07.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-08",
+  "name": "",
+  "hex": "#D557A0",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-08.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-09",
+  "name": "",
+  "hex": "#C8568E",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-09.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-10",
+  "name": "",
+  "hex": "#C63460",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-10.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R2-11",
+  "name": "",
+  "hex": "#5C1527",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-11.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-12",
+  "name": "",
+  "hex": "#AB1933",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-12.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-13",
+  "name": "",
+  "hex": "#E8B3A0",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-13.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R2-14",
+  "name": "",
+  "hex": "#F6647D",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-14.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-15",
+  "name": "",
+  "hex": "#AC242A",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-15.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-16",
+  "name": "",
+  "hex": "#FA7B74",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-16.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R2-17",
+  "name": "",
+  "hex": "#F96980",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-17.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-18",
+  "name": "",
+  "hex": "#6B1720",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-18.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-19",
+  "name": "",
+  "hex": "#8D0F20",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-19.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R2-20",
+  "name": "",
+  "hex": "#421524",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r2-20.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R3-01",
+  "name": "",
+  "hex": "#90CFDC",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-01.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-02",
+  "name": "",
+  "hex": "#97B1DC",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-02.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-03",
+  "name": "",
+  "hex": "#5EBBEF",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-03.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-04",
+  "name": "",
+  "hex": "#B1D2CC",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-04.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R3-05",
+  "name": "",
+  "hex": "#72CFC5",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-05.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R3-06",
+  "name": "",
+  "hex": "#50CBB7",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-06.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R3-07",
+  "name": "",
+  "hex": "#0F96E0",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-07.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-08",
+  "name": "",
+  "hex": "#559CA9",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-08.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-09",
+  "name": "",
+  "hex": "#5F99D5",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-09.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-10",
+  "name": "",
+  "hex": "#33ABFC",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-10.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-11",
+  "name": "",
+  "hex": "#3B6EA2",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-11.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-12",
+  "name": "",
+  "hex": "#18B2EF",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-12.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-13",
+  "name": "",
+  "hex": "#0E8D8F",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-13.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R3-14",
+  "name": "",
+  "hex": "#2C60D8",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-14.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-15",
+  "name": "",
+  "hex": "#2437B2",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-15.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-16",
+  "name": "",
+  "hex": "#4064AE",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-16.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-17",
+  "name": "",
+  "hex": "#244074",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-17.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-18",
+  "name": "",
+  "hex": "#232941",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-18.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R3-19",
+  "name": "",
+  "hex": "#E3E4F7",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-19.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R3-20",
+  "name": "",
+  "hex": "#C3ACEE",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r3-20.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-01",
+  "name": "",
+  "hex": "#927F96",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-01.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-02",
+  "name": "",
+  "hex": "#807C94",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-02.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-03",
+  "name": "",
+  "hex": "#7D8AE7",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-03.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R4-04",
+  "name": "",
+  "hex": "#5781EF",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-04.webp",
+  "tone": "blue"
+ },
+ {
+  "code": "R4-05",
+  "name": "",
+  "hex": "#9C81D6",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-05.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-06",
+  "name": "",
+  "hex": "#8560B1",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-06.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-07",
+  "name": "",
+  "hex": "#6B57D3",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-07.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-08",
+  "name": "",
+  "hex": "#7D48B5",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-08.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-09",
+  "name": "",
+  "hex": "#624469",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-09.webp",
+  "tone": "purple"
+ },
+ {
+  "code": "R4-10",
+  "name": "",
+  "hex": "#ACD5BE",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-10.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-11",
+  "name": "",
+  "hex": "#C1CB92",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-11.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-12",
+  "name": "",
+  "hex": "#68900F",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-12.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-13",
+  "name": "",
+  "hex": "#1B924F",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-13.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-14",
+  "name": "",
+  "hex": "#549E75",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-14.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-15",
+  "name": "",
+  "hex": "#939C75",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-15.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-16",
+  "name": "",
+  "hex": "#204634",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-16.webp",
+  "tone": "green"
+ },
+ {
+  "code": "R4-17",
+  "name": "",
+  "hex": "#F0D084",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-17.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R4-18",
+  "name": "",
+  "hex": "#DCD772",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-18.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R4-19",
+  "name": "",
+  "hex": "#E4D13E",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-19.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R4-20",
+  "name": "",
+  "hex": "#F69F29",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r4-20.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-01",
+  "name": "",
+  "hex": "#FE7C0F",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-01.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-02",
+  "name": "",
+  "hex": "#C19D43",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-02.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R5-03",
+  "name": "",
+  "hex": "#DDA34C",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-03.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-04",
+  "name": "",
+  "hex": "#FDC69D",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-04.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-05",
+  "name": "",
+  "hex": "#FEAC82",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-05.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-06",
+  "name": "",
+  "hex": "#701B31",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-06.webp",
+  "tone": "red"
+ },
+ {
+  "code": "R5-07",
+  "name": "",
+  "hex": "#F8EBC2",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-07.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R5-08",
+  "name": "",
+  "hex": "#AA7D61",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-08.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-09",
+  "name": "",
+  "hex": "#D4B1A3",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-09.webp",
+  "tone": "pink"
+ },
+ {
+  "code": "R5-10",
+  "name": "",
+  "hex": "#967C78",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-10.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-11",
+  "name": "",
+  "hex": "#B9AAA7",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-11.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R5-12",
+  "name": "",
+  "hex": "#EDE1A3",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-12.webp",
+  "tone": "yellow"
+ },
+ {
+  "code": "R5-13",
+  "name": "",
+  "hex": "#EEC482",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-13.webp",
+  "tone": "orange"
+ },
+ {
+  "code": "R5-14",
+  "name": "",
+  "hex": "#CFB692",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-14.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-15",
+  "name": "",
+  "hex": "#BF9C6E",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-15.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-16",
+  "name": "",
+  "hex": "#856D55",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-16.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-17",
+  "name": "",
+  "hex": "#6C5D59",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-17.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-18",
+  "name": "",
+  "hex": "#77502B",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-18.webp",
+  "tone": "brown"
+ },
+ {
+  "code": "R5-19",
+  "name": "",
+  "hex": "#36302B",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-19.webp",
+  "tone": "neutral"
+ },
+ {
+  "code": "R5-20",
+  "name": "",
+  "hex": "#392828",
+  "available": true,
+  "photo": "images/fabrics/ribbon/r5-20.webp",
+  "tone": "brown"
+ }
+]
